@@ -75,9 +75,17 @@ Source: Global Firepower 2026 (globalfirepower.com). Unit counts are rounded est
 💬 Where does YOUR country rank? Comment below 👇
 🔔 Subscribe for more countryball battles and rankings.
 
-#countryballs #strongestmilitary #top10
+#countryballs #strongestmilitary #top10 #military2026 #globalfirepower #militarypower #polandball #countryball #usavsrussia #geography #ranking #pakistan
 ```
 The **first 3 hashtags** appear above the title, so keep `#countryballs #strongestmilitary #top10` first.
+
+### Hashtag rules per platform
+| Platform | How many | Set |
+|---|---|---|
+| YouTube (long video) | 8–12 (**never more than 15**: above 15, YouTube ignores all of them) | the 12 above |
+| YouTube Shorts | 3–5 | `#shorts #countryballs #military #top10 #geography` |
+| TikTok | 4–6 | `#countryballs #military #top10 #geography #fyp #edutok` |
+| Instagram Reels / Facebook | about 5 (Instagram now caps hashtags) | `#countryballs #military #top10 #geography #polandball` |
 
 ## 5. Tags (under 500 characters; paste into Tags)
 ```
