@@ -105,6 +105,56 @@ def flag(code, W, H):
     elif code == "deu":
         for i, c in enumerate(["#000000", "#DD0000", "#FFCE00"]):
             d.rectangle([0, i * H / 3, W, (i + 1) * H / 3], fill=c)
+    elif code == "aus":
+        d.rectangle([0, 0, W, H], fill="#012169")
+        uj = flag("gbr", int(W / 2), int(H / 2)); im.paste(uj, (0, 0))
+        def st7(cx, cy, r, inner=.45):
+            return [(cx + (r if i % 2 == 0 else r * inner) * math.cos(math.radians(-90 + i * 180 / 7)), cy + (r if i % 2 == 0 else r * inner) * math.sin(math.radians(-90 + i * 180 / 7))) for i in range(14)]
+        d.polygon(st7(W * .25, H * .75, H * .15), fill="white")
+        for (x, y, r) in [(.75, .83, .075), (.62, .47, .075), (.75, .2, .075), (.87, .4, .075)]:
+            d.polygon(st7(W * x, H * y, H * r), fill="white")
+        d.polygon(star_pts(W * .81, H * .55, H * .045), fill="white")
+    elif code == "phl":
+        d.rectangle([0, 0, W, H / 2], fill="#0038A8"); d.rectangle([0, H / 2, W, H], fill="#CE1126")
+        d.polygon([(0, 0), (W * .43, H / 2), (0, H)], fill="white")
+        cx, cy, r = W * .15, H / 2, H * .085
+        for k in range(8):
+            a = math.radians(k * 45)
+            d.polygon([(cx + math.cos(a - .18) * r * 1.2, cy + math.sin(a - .18) * r * 1.2), (cx + math.cos(a) * r * 2.3, cy + math.sin(a) * r * 2.3), (cx + math.cos(a + .18) * r * 1.2, cy + math.sin(a + .18) * r * 1.2)], fill="#FCD116")
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill="#FCD116")
+        for (x, y) in [(.05, .1), (.05, .9), (.36, .5)]:
+            d.polygon(star_pts(W * x, H * y, H * .05), fill="#FCD116")
+    elif code == "bra":
+        d.rectangle([0, 0, W, H], fill="#009C3B")
+        d.polygon([(W * .08, H / 2), (W / 2, H * .08), (W * .92, H / 2), (W / 2, H * .92)], fill="#FFDF00")
+        r = H * .25; d.ellipse([W / 2 - r, H / 2 - r, W / 2 + r, H / 2 + r], fill="#002776")
+        d.arc([W / 2 - r * 1.9, H / 2 - r * .5, W / 2 + r * 1.5, H / 2 + r * 2.8], 228, 300, fill="white", width=max(2, int(H * .04)))
+        for (x, y) in [(.45, .58), (.52, .64), (.56, .55), (.48, .68), (.6, .62)]:
+            d.polygon(star_pts(W * x, H * y, H * .02), fill="white")
+    elif code == "lie":
+        d.rectangle([0, 0, W, H / 2], fill="#002B7F"); d.rectangle([0, H / 2, W, H], fill="#CE1126")
+        cx, cy, s = W * .24, H * .24, H * .14
+        d.polygon([(cx - s, cy + s * .5), (cx - s, cy - s * .4), (cx - s * .5, cy), (cx, cy - s * .7), (cx + s * .5, cy), (cx + s, cy - s * .4), (cx + s, cy + s * .5)], fill="#FFD83D")
+    elif code == "lux":
+        for i, c in enumerate(["#EF3340", "white", "#00A3E0"]):
+            d.rectangle([0, i * H / 3, W, (i + 1) * H / 3], fill=c)
+    elif code == "irl":
+        for i, c in enumerate(["#169B62", "white", "#FF883E"]):
+            d.rectangle([i * W / 3, 0, (i + 1) * W / 3, H], fill=c)
+    elif code == "che":
+        d.rectangle([0, 0, W, H], fill="#DA291C"); a, b = H * .1, H * .32
+        d.rectangle([W / 2 - a, H / 2 - b, W / 2 + a, H / 2 + b], fill="white"); d.rectangle([W / 2 - b, H / 2 - a, W / 2 + b, H / 2 + a], fill="white")
+    elif code in ("nor", "isl"):
+        bg, c1, c2 = ("#BA0C2F", "white", "#00205B") if code == "nor" else ("#02529C", "white", "#DC1E35")
+        d.rectangle([0, 0, W, H], fill=bg); x = W * .36
+        d.rectangle([x - H * .16, 0, x + H * .16, H], fill=c1); d.rectangle([0, H / 2 - H * .16, W, H / 2 + H * .16], fill=c1)
+        d.rectangle([x - H * .08, 0, x + H * .08, H], fill=c2); d.rectangle([0, H / 2 - H * .08, W, H / 2 + H * .08], fill=c2)
+    elif code == "sgp":
+        d.rectangle([0, 0, W, H / 2], fill="#EF3340"); d.rectangle([0, H / 2, W, H], fill="white")
+        cx, cy, r = W * .2, H * .25, H * .16
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill="white"); d.ellipse([cx - r * .6, cy - r * 1.05, cx + r * 1.4, cy + r * .95], fill="#EF3340")
+        for k in range(5):
+            a = math.radians(-90 + k * 72); d.polygon(star_pts(cx + r * .9 + math.cos(a) * r * .55, cy + math.sin(a) * r * .55, r * .17), fill="white")
     return im
 
 
@@ -218,6 +268,18 @@ def accessory(d, img, kind, R, cx, cy, look=(0, 0)):
     elif kind == "chef":
         d.ellipse([cx - R * .55, cy - R * 1.45, cx + R * .55, cy - R * .85], fill="white", outline="black", width=lw)
         d.rectangle([cx - R * .42, cy - R * 1.0, cx + R * .42, cy - R * .78], fill="white", outline="black", width=lw)
+    elif kind == "bushhat":
+        d.ellipse([cx - R * 1.15, cy - R * .92, cx + R * 1.15, cy - R * .62], fill="#7a5a3a", outline="black", width=lw)
+        d.chord([cx - R * .62, cy - R * 1.35, cx + R * .62, cy - R * .6], 180, 360, fill="#8b6b48", outline="black", width=lw)
+        d.rectangle([cx - R * .62, cy - R * .9, cx + R * .62, cy - R * .8], fill="#4a3424")
+        for k in range(5):
+            x = cx - R * .9 + k * R * .45; y0 = cy - R * .72
+            d.line([x, y0, x, y0 + R * .28], fill="#333", width=max(1, lw // 2)); d.ellipse([x - R * .04, y0 + R * .26, x + R * .04, y0 + R * .36], fill="#c9a26b", outline="black")
+    elif kind == "crown":
+        y = cy - R * .82
+        d.polygon([(cx - R * .5, y), (cx - R * .55, y - R * .45), (cx - R * .25, y - R * .2), (cx, y - R * .55), (cx + R * .25, y - R * .2), (cx + R * .55, y - R * .45), (cx + R * .5, y)], fill="#FFD83D", outline="black")
+        for x in (-.55, 0, .55):
+            d.ellipse([cx + R * x - R * .07, y - R * (.55 if x == 0 else .45) - R * .07, cx + R * x + R * .07, y - R * (.55 if x == 0 else .45) + R * .07], fill="#E8392B", outline="black")
     elif kind == "cap":
         d.chord([cx - R * .8, cy - R * 1.15, cx + R * .8, cy - R * .45], 180, 360, fill="#2d3e2a", outline="black", width=lw)
         d.polygon([(cx + R * .2, cy - R * .8), (cx + R * 1.15, cy - R * .78), (cx + R * 1.05, cy - R * .7), (cx + R * .2, cy - R * .7)], fill="#1f2b1d", outline="black")
@@ -234,7 +296,7 @@ def ball(code, R, look=(0, 0), mood="normal", acc=None, squash=1.0, eye_scale=1.
     rx, ry = r * (2 - squash) ** .5, r * squash
     # flag sized to ball bbox (slightly wider than tall like real flags)
     fw, fh = int(2 * rx), int(2 * ry)
-    f = flag(code, int(fh * 1.5), fh).resize((fw, fh), Image.LANCZOS) if code in ("usa", "gbr", "kor", "chn", "tur", "pak") else flag(code, fw, fh)
+    f = flag(code, int(fh * 1.5), fh).resize((fw, fh), Image.LANCZOS) if code in ("usa", "gbr", "kor", "chn", "tur", "pak", "aus", "phl", "bra", "lie", "sgp", "nor", "isl") else flag(code, fw, fh)
     flag_full = Image.new("RGB", (Wc, Hc), "white")
     flag_full.paste(f, (int(cx - rx), int(cy - ry)))
     mask = Image.new("L", (Wc, Hc), 0)

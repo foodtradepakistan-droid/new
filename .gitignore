@@ -17,3 +17,9 @@ cb/shorts/*.mp4
 cb/shorts/*_card.png
 cb/shorts_build/
 cb/sheet_shorts.jpg
+cb/econ_*.wav
+cb/econ_info.json
+cb/econ_err.log
+cb/econ_tts.log
+cb/sheet_out.jpg
+cb/test_*.png

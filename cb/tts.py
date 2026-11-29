@@ -2,13 +2,15 @@
 import json, re, subprocess, os
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
-from script import L, C
+import os, importlib
+_m = importlib.import_module(os.environ.get('SCRIPT', 'script')); L, C = _m.L, _m.C
+PFX = os.environ.get('PFX', '')
 
 SR = 24000
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")
 os.makedirs("lines", exist_ok=True)
 
-SAY = [("Türkiye", "Tur-kee-yay"), ("F-35B", "F thirty-five B"), ("F-35", "F thirty-five"), ("JF-17", "J F seventeen"),
+SAY = [("I M F", "I M F"), ("G'day", "G day"), ("Salamat", "Sah-lah-maht"), ("po!", "poh!"), ("Liechtenstein", "Lick-ten-stine"), ("Türkiye", "Tur-kee-yay"), ("F-35B", "F thirty-five B"), ("F-35", "F thirty-five"), ("JF-17", "J F seventeen"),
        ("K2", "K two"), ("K9", "K nine"), ("K-pop", "K pop"), ("Cavour", "Kavoor"), ("E.U.", "E U"), ("U.S.", "U S"),
        ("Nyet", "Nyet"), ("inshallah", "in-sha-allah"), ("Amerika", "America"), ("Hon hon", "Hohn hohn")]
 
@@ -106,6 +108,6 @@ END = t + 4.0
 voice = np.zeros(int(END * SR) + SR, np.float32)
 for st, a in chunks:
     i = int(st * SR); voice[i:i + len(a)] += a
-sf.write("voice.wav", voice, SR)
-json.dump(dict(end=round(END, 3), lines=timeline), open("timeline.json", "w"))
+sf.write(PFX + "voice.wav", voice, SR)
+json.dump(dict(end=round(END, 3), lines=timeline), open(PFX + "timeline.json", "w"))
 print("TOTAL", round(END, 1), "s")

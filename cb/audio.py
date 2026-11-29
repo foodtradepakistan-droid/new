@@ -52,14 +52,14 @@ for l in tl["lines"]:
     blocks.setdefault(b, [l["start"], l["end"]])
     blocks[b][1] = l["end"]
 order = list(blocks.keys())
-INT = {"hook": 1.0, "explain": 0.35, "top4": 0.85, "outro": 0.9, "usa": 1.0, "rus": 0.95, "chn": 0.9, "ind": 0.85, "pak": 0.7}
+INT = {"twist": 0.8, "deu": 0.8, "hook": 1.0, "explain": 0.35, "top4": 0.85, "outro": 0.9, "usa": 1.0, "rus": 0.95, "chn": 0.9, "ind": 0.85, "pak": 0.7}
 def intensity(t):
     cur = "hook"
     for b in order:
         s = blocks[b][0] - (1.5 if b not in ("hook", "explain", "top4", "outro") else 0.5)
         if t >= s:
             cur = b
-    return INT.get(cur, DEFI) if not OUTP else DEFI
+    return DEFI if os.environ.get("FLAT") else INT.get(cur, DEFI)
 
 BPM = 100
 beat = 60 / BPM
