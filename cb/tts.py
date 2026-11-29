@@ -71,7 +71,7 @@ for idx, ln in enumerate(L):
         t += 0.4
     else:
         t += 0.18
-    if ln["block"] == "explain" and prev_block == "hook":
+    if ln["block"] in ("explain", "promo") and prev_block == "hook":
         t += 2.6      # title slam
     prev_block = ln["block"]
     # generate sentence by sentence for exact sentence timing

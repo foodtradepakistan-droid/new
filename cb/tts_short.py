@@ -3,11 +3,13 @@ import json, sys, os, re, subprocess
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 from script import C
+import econ_script
+C = {**C, **econ_script.C}
 from short_scripts import SHORTS
 SR = 24000
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")
 os.makedirs("shorts_build", exist_ok=True)
-SAY = [("Türkiye", "Tur-kee-yay"), ("inshallah", "in-sha-allah"), ("U S A", "U S A"), ("K.O.", "K O")]
+SAY = [("Salamat", "Sah-lah-maht"), ("po!", "poh!"), ("Türkiye", "Tur-kee-yay"), ("inshallah", "in-sha-allah"), ("U S A", "U S A"), ("K.O.", "K O")]
 def spoken(t):
     for a, b in SAY: t = t.replace(a, b)
     return t

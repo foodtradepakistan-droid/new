@@ -23,3 +23,8 @@ cb/econ_err.log
 cb/econ_tts.log
 cb/sheet_out.jpg
 cb/test_*.png
+cb/trailer_*.wav
+cb/trailer_info.json
+cb/trailer_err.log
+cb/sheet_trailer.jpg
+cb/*.log

@@ -6,7 +6,7 @@
 html,body{margin:0;background:#000}canvas{display:block}
 </style>
 <script>window.THEME="econ";window.PLABEL="GDP 2026";</script>
-<script src="econ_data.js"></script>
+<script>{const q=new URLSearchParams(location.search).get("s")||"";document.write('<script src="'+(q.endsWith(".js")?q:"econ_data.js")+'"><\/script>')}</script>
 </head><body><canvas id="c"></canvas>
 <script>
 // ======================= setup =======================
@@ -31,7 +31,7 @@ document.fonts.load('40px B');document.fonts.load('40px X');
 // ---------- timeline helpers ----------
 const BLOCKS={};LINES.forEach(l=>{(BLOCKS[l.block]=BLOCKS[l.block]||[]).push(l)});
 const BORDER=[];LINES.forEach(l=>{if(!BORDER.includes(l.block))BORDER.push(l.block)});
-function bStart(b){const ls=BLOCKS[b];let s=ls[0].start;if(ls[0].phase==='reveal')s-=1.5;else if(b==='explain')s-=3.0;else s-=0.5;return s}
+function bStart(b){const ls=BLOCKS[b];let s=ls[0].start;if(ls[0].phase==='reveal')s-=1.5;else if(b==='explain'||b==='promo')s-=3.0;else s-=0.5;return s}
 const BR=BORDER.map((b,i)=>({b,s:i===0?0:bStart(b)}));BR.forEach((r,i)=>r.e=i<BR.length-1?BR[i+1].s:TL.end);
 const ph=(b,p)=>BLOCKS[b].find(l=>l.phase===p);
 const phs=(b,p)=>BLOCKS[b].filter(l=>l.phase===p);
@@ -296,7 +296,7 @@ function sceneHook(t,r){const L=BLOCKS.hook;const br=L.filter(l=>l.phase==='braw
     br.forEach((l,i)=>{const p=P(t,l.start-.35,.4);if(p<=0)return;let [x,y]=pos[i];x*=W;y*=H;
       const drop=(1-eO(p))*-H*.6,sq=1+.25*Math.max(0,1-P(t,l.start+.05-.35+.4,.25))*(p>=1?1:0);
       const act=t>=l.start-.1&&t<=l.end+.2;const lookTo=i<2?'r':'l';
-      const yy=(V?y:gy-R)+drop;ball(l.spk,x,yy,R*(act?1.08:1),{mood:l.spk==='usa'?'normal':l.spk==='deu'?'smug':'angry',look:lookTo,talk:talk(l.spk,t),gy:V?y+R:gy,sy:1/sq,sx:sq},t)});
+      const yy=(V?y:gy-R)+drop;ball(l.spk,x,yy,R*(act?1.08:1),{mood:l.spk==='usa'?'normal':l.spk==='deu'?'smug':(l.spk==='aus'||l.spk==='phl')?'happy':'angry',look:lookTo,talk:talk(l.spk,t),gy:V?y+R:gy,sy:1/sq,sx:sq},t)});
     const cur=br.find(l=>t>=l.start-.15&&t<=l.end+.3);if(cur){const i=br.indexOf(cur);let [x,y]=pos[i];x*=W;y*=H;const R2=V?150:150;
       if(V)lineBubble(cur,t,W*.08,H*.12,W*.84,x,y-R2*.9,54);else lineBubble(cur,t,W*.22,H*.06,W*.56,x,(gy-R2*2)+R2*.1,50)}
     ctx.restore();if(t<1)ctx.fillStyle=`rgba(0,0,0,${1-P(t,0,.5)})`,ctx.fillRect(0,0,W,H);
@@ -318,7 +318,7 @@ function sceneHook(t,r){const L=BLOCKS.hook;const br=L.filter(l=>l.phase==='braw
     const tf=wt(gap,'quarter')-.05;const q2=P(t,tf,.3);if(q2>0){txt('25% OF THE WORLD',W/2,V?H*.33:H*.32,V?84:110,GOLD,{scale:lerp(2,1,eO(q2)),alpha:q2,glow:'rgba(255,200,60,.9)'})}
     flash(t,tf,.2,'255,220,120');shock(t,tf,W/2,H*.32,GOLD);return}
   // ---------- tease + title slam
-  const tt=TL.lines.find(l=>l.block==='explain').start-3.0+.25;  // title slam time
+  const tt=TL.lines.find(l=>l.block==='explain'||l.block==='promo').start-3.0+.25;  // title slam time
   if(t<tt){ctx.drawImage(baseBg('dark','#0b1420','#020407','rgba(60,140,255,.18)',.5,.4),0,0);globe(t,W/2,V?H*.42:H*.42,Math.min(W,H)*.38,'#7fc8ff',.3);embers(t,'#7fc8ff',40,5);hud(t,'#7fc8ff');
     const gy=V?H*.6:H*.7;floor(t,gy,'#7fc8ff');const n=10,R=V?46:62;
     for(let i=0;i<n;i++){const st=tease.start+i*.12;const p=P(t,st,.35);if(p<=0)continue;const x=V?W*(.12+(i%5)*.19):W*(.06+i*.098),y=V?(i<5?H*.42:H*.56):gy-R;
@@ -340,7 +340,7 @@ function sceneTitle(t,t0){const [sx,sy]=shake(t,[t0],22);ctx.save();ctx.translat
   // lineup
   const R=V?78:70;ORDER.slice().reverse().forEach((c,i)=>{const st=t0+.4+i*.09;const p=P(t,st,.35);if(p<=0)return;
     let x,y;if(V){const row=i<3?0:i<6?1:2,inrow=i<3?i:i<6?i-3:i-6,n=row<2?3:4;x=W/2+(inrow-(n-1)/2)*W*.29;y=H*(.5+row*.13)}else{x=W*.06+i*W*.098;y=gy-R-6}
-    ball(c,x,y-(1-eB(p))*120,R,{look:'u',mood:c==='rus'||c==='chn'?'smug':'normal',gy:y+R,alpha:cl(p*2)},t)});
+    if(DATA.TRAILER){ctx.save();ctx.globalAlpha=cl(p*2);const yy=y-(1-eB(p))*120;ctx.fillStyle='#0b0f14';ctx.strokeStyle=GOLD;ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,yy,R,0,7);ctx.fill();ctx.stroke();txt('?',x,yy+3,R*1.1,GOLD,{stroke:false});ctx.restore()}else ball(c,x,y-(1-eB(p))*120,R,{look:'u',mood:c==='rus'||c==='chn'?'smug':'normal',gy:y+R,alpha:cl(p*2)},t)});
   ctx.restore();flash(t,t0,.4)}
 function sceneExplain(t){const g=ph('explain','gauge'),f=ph('explain','factors');
   ctx.drawImage(baseBg('dark','#0b1420','#020407','rgba(60,140,255,.18)',.5,.4),0,0);globe(t,W/2,H*.5,Math.min(W,H)*.4,'#7fc8ff',.18);embers(t,'#ffd27a',30,4);hud(t,'#7fc8ff');
@@ -471,16 +471,26 @@ function sceneOutro(t){const L=BLOCKS.outro;const po=ph('outro','podium'),cta=ph
   {const R=V?75:70;[['aus',V?W*.13:W*.2],['phl',V?W*.87:W*.8]].forEach(([c,x],i)=>{const q=P(t,cta.start+.1+i*.15,.4);if(q<=0)return;const y=V?H*.84:H*.55;ball(c,x,y-R*.3-(1-eB(q))*60,R,{mood:'happy',talk:talk(c,t),shadow:false,look:'u'},t)})}
   const lastC=c2[c2.length-1];const fo=P(t,TL.end-1.2,1.2);if(fo>0){ctx.fillStyle=`rgba(0,0,0,${fo})`;ctx.fillRect(0,0,W,H)}}
 // ======================= MAIN =======================
+function scenePromo(t){const L_=BLOCKS.promo;const tl=ph('promo','title'),cta=ph('promo','cta'),c2=phs('promo','cta2');const tt=tl.start-3.0+.25;
+  sceneTitle(t,tt);
+  const q=P(t,cta.start-.2,.4);if(q>0){ctx.save();ctx.fillStyle=`rgba(0,0,0,${.45*q})`;ctx.fillRect(0,0,W,H);ctx.restore();
+    const y=V?H*.6:H*.52;ctx.save();ctx.translate(W/2,y);ctx.scale(eB(q),eB(q));const w=V?W*.86:W*.5;rr(-w/2,-70,w,140,70,'#E8392B','#000',7);txt('FULL VIDEO · COMING SOON',0,4,fitSize('FULL VIDEO · COMING SOON',V?60:56,w-80),WHITE,{stroke:false});ctx.restore();
+    const sb=P(t,wt(cta,'subscribe')-.1,.35);if(sb>0){const by=V?H*.7:H*.67;ctx.save();ctx.translate(W/2-60,by);ctx.scale(eB(sb),eB(sb));rr(-200,-55,400,110,55,'#fff','#000',6);txt('SUBSCRIBE',0,4,54,'#111',{stroke:false});ctx.restore();
+      const bq=P(t,wt(cta,'bell')-.1,.3);if(bq>0){ctx.save();ctx.translate(W/2+210,by);ctx.scale(eB(bq),eB(bq));ctx.rotate(Math.sin(t*25)*.25*Math.exp(-(t-wt(cta,'bell'))*1.5));ctx.fillStyle=GOLD;ctx.strokeStyle='#000';ctx.lineWidth=6;
+        ctx.beginPath();ctx.moveTo(-40,30);ctx.quadraticCurveTo(-40,-40,0,-45);ctx.quadraticCurveTo(40,-40,40,30);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,40,12,0,7);ctx.fill();ctx.stroke();rr(-50,26,100,14,6,GOLD,'#000',5);ctx.restore()}}}
+  const R=V?85:80;[['phl',V?W*.18:W*.12],['aus',V?W*.82:W*.88]].forEach(([c,x],i)=>{const l=c2.find(z=>z.spk===c);if(!l)return;const p=P(t,l.start-.5,.4);if(p<=0)return;const y=V?H*.84:H*.55;
+    ball(c,x,y-(1-eB(p))*80,R,{mood:'happy',talk:talk(c,t),look:'u',shadow:false},t);lineBubble(l,t,V?0:(i?W*.62:W*.02),V?H*.74-120:H*.55-R-140,V?500:440,x,y-R*1.1,48)})}
 function render(t){ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
   const r=BR.find(r=>t>=r.s&&t<r.e)||BR[BR.length-1];const b=r.b;
   if(b==='hook')sceneHook(t,r);else if(b==='explain'){const tt=ph('explain','gauge').start-3.0+.25;if(t<ph('explain','gauge').start-.5)sceneTitle(t,tt);else sceneExplain(t)}
-  else if(b==='top4')sceneTop4(t);else if(b==='twist')sceneTwist(t);else if(b==='outro')sceneOutro(t);else sceneCountry(t,b);
+  else if(b==='promo')scenePromo(t);else if(b==='top4')sceneTop4(t);else if(b==='twist')sceneTwist(t);else if(b==='outro')sceneOutro(t);else sceneCountry(t,b);
   // speaker bubbles for outro ball lines
   if(b==='outro'){const c2=phs('outro','cta2');const pos={usa:[W/2,V?H*.4:H*.5],aus:[V?W*.13:W*.2,V?H*.84-100:H*.55-100],phl:[V?W*.87:W*.8,V?H*.84-100:H*.55-100]};c2.forEach(l=>{const [tx,ty]=pos[l.spk];lineBubble(l,t,0,V?(l.spk==='usa'?H*.25:H*.735):(l.spk==='usa'?H*.24:H*.34),V?440:380,tx,ty,48)})}
   captions(t)}
 window.render=render;
 // precompute SFX events
 (function(){
+  if(BLOCKS.promo){LINES.filter(l=>l.block==='hook'&&l.phase==='brawl').forEach(l=>{ev('boom',l.start-.08,.45);ev('pop',l.start-.3,.6)});const st=ph('hook','stakes');sentStarts(st).forEach(s=>ev('hit',s-.06,.8));const gp=ph('hook','gap');ev('whoosh',gp.start-.2,.6);ev('slam',wt(gp,'quarter')-.05,.8);const te=ph('hook','tease');for(let i=0;i<10;i++)ev('pop',te.start+i*.12,.3);ev('pop',wt(te,'Australia')-.1,.6);ev('pop',wt(te,'Australia')+.25,.6);ev('riser',wt(te,'per')-1.0,.5);ev('hit',wt(te,'per')-.05,.7);const tl=ph('promo','title');const tt=tl.start-3.0+.25;ev('riser',tt-1.5,.7);ev('slam',tt,1.1);for(let i=0;i<10;i++)ev('pop',tt+.4+i*.09,.35);const cta=ph('promo','cta');ev('slam',cta.start-.2,.8);ev('click',wt(cta,'subscribe'),.8);ev('ding',wt(cta,'bell')-.05,.9);phs('promo','cta2').forEach(l=>ev('pop',l.start-.5,.5));EV.sort((a,b)=>a.t-b.t);window.EVENTS=EV;window.END=TL.end;return}
   LINES.filter(l=>l.block==='hook'&&l.phase==='brawl').forEach(l=>{ev('boom',l.start-.08,.45);ev('pop',l.start-.3,.6)});
   const st=ph('hook','stakes');sentStarts(st).forEach(s=>ev('hit',s-.06,.8));
   const gp=ph('hook','gap');ev('whoosh',gp.start-.2,.6);ev('hit',gp.start+.2,.6);ev('slam',wt(gp,'quarter')-.05,.8);

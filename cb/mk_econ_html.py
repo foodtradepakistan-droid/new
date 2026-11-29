@@ -163,3 +163,40 @@ s=s[:a]+r"""// precompute SFX events
   EV.sort((a,b)=>a.t-b.t);window.EVENTS=EV;window.END=TL.end})();
 """+s[b:]
 open('econ.html','w').write(s);print('ok')
+
+# ===== trailer support =====
+s=open('econ.html').read()
+def rep(a,b):
+    global s
+    assert a in s, 'MISSING: '+a[:90]; s=s.replace(a,b,1)
+rep('<script src="econ_data.js"></script>','<script>{const q=new URLSearchParams(location.search).get("s")||"";document.write(\'<script src="\'+(q.endsWith(".js")?q:"econ_data.js")+\'"><\\/script>\')}</script>')
+rep("else if(b==='explain')s-=3.0;","else if(b==='explain'||b==='promo')s-=3.0;")
+rep("const tt=TL.lines.find(l=>l.block==='explain').start-3.0+.25;  // title slam time","const tt=TL.lines.find(l=>l.block==='explain'||l.block==='promo').start-3.0+.25;  // title slam time")
+rep("mood:l.spk==='usa'?'normal':l.spk==='deu'?'smug':'angry'","mood:l.spk==='usa'?'normal':l.spk==='deu'?'smug':(l.spk==='aus'||l.spk==='phl')?'happy':'angry'")
+PROMO=r"""function scenePromo(t){const L_=BLOCKS.promo;const tl=ph('promo','title'),cta=ph('promo','cta'),c2=phs('promo','cta2');const tt=tl.start-3.0+.25;
+  sceneTitle(t,tt);
+  const q=P(t,cta.start-.2,.4);if(q>0){ctx.save();ctx.fillStyle=`rgba(0,0,0,${.45*q})`;ctx.fillRect(0,0,W,H);ctx.restore();
+    const y=V?H*.6:H*.5;ctx.save();ctx.translate(W/2,y);ctx.scale(eB(q),eB(q));const w=V?W*.86:W*.5;rr(-w/2,-70,w,140,70,'#E8392B','#000',7);txt('FULL VIDEO · COMING SOON',0,4,fitSize('FULL VIDEO · COMING SOON',V?60:56,w-80),WHITE,{stroke:false});ctx.restore();
+    const sb=P(t,wt(cta,'subscribe')-.1,.35);if(sb>0){const by=V?H*.7:H*.66;ctx.save();ctx.translate(W/2-60,by);ctx.scale(eB(sb),eB(sb));rr(-200,-55,400,110,55,'#fff','#000',6);txt('SUBSCRIBE',0,4,54,'#111',{stroke:false});ctx.restore();
+      const bq=P(t,wt(cta,'bell')-.1,.3);if(bq>0){ctx.save();ctx.translate(W/2+210,by);ctx.scale(eB(bq),eB(bq));ctx.rotate(Math.sin(t*25)*.25*Math.exp(-(t-wt(cta,'bell'))*1.5));ctx.fillStyle=GOLD;ctx.strokeStyle='#000';ctx.lineWidth=6;
+        ctx.beginPath();ctx.moveTo(-40,30);ctx.quadraticCurveTo(-40,-40,0,-45);ctx.quadraticCurveTo(40,-40,40,30);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,40,12,0,7);ctx.fill();ctx.stroke();rr(-50,26,100,14,6,GOLD,'#000',5);ctx.restore()}}}
+  const R=V?85:80;[['phl',V?W*.18:W*.12],['aus',V?W*.82:W*.88]].forEach(([c,x],i)=>{const l=c2.find(z=>z.spk===c);if(!l)return;const p=P(t,l.start-.5,.4);if(p<=0)return;const y=V?H*.84:H*.72;
+    ball(c,x,y-(1-eB(p))*80,R,{mood:'happy',talk:talk(c,t),look:'u',shadow:false},t);lineBubble(l,t,V?0:(i?W*.62:W*.02),V?H*.74-120:H*.72-R-150,V?500:440,x,y-R*1.1,48)})}
+"""
+rep("function render(t){",PROMO+"function render(t){")
+rep("else if(b==='top4')sceneTop4(t);","else if(b==='promo')scenePromo(t);else if(b==='top4')sceneTop4(t);")
+rep("// precompute SFX events\n(function(){","// precompute SFX events\n(function(){\n  if(BLOCKS.promo){LINES.filter(l=>l.block==='hook'&&l.phase==='brawl').forEach(l=>{ev('boom',l.start-.08,.45);ev('pop',l.start-.3,.6)});const st=ph('hook','stakes');sentStarts(st).forEach(s=>ev('hit',s-.06,.8));const gp=ph('hook','gap');ev('whoosh',gp.start-.2,.6);ev('slam',wt(gp,'quarter')-.05,.8);const te=ph('hook','tease');for(let i=0;i<10;i++)ev('pop',te.start+i*.12,.3);ev('pop',wt(te,'Australia')-.1,.6);ev('pop',wt(te,'Australia')+.25,.6);ev('riser',wt(te,'per')-1.0,.5);ev('hit',wt(te,'per')-.05,.7);const tl=ph('promo','title');const tt=tl.start-3.0+.25;ev('riser',tt-1.5,.7);ev('slam',tt,1.1);for(let i=0;i<10;i++)ev('pop',tt+.4+i*.09,.35);const cta=ph('promo','cta');ev('slam',cta.start-.2,.8);ev('click',wt(cta,'subscribe'),.8);ev('ding',wt(cta,'bell')-.05,.9);phs('promo','cta2').forEach(l=>ev('pop',l.start-.5,.5));EV.sort((a,b)=>a.t-b.t);window.EVENTS=EV;window.END=TL.end;return}")
+open('econ.html','w').write(s);print('trailer ok')
+
+# ===== trailer: no spoilers in title lineup + landscape promo layout =====
+s=open('econ.html').read()
+def rep(a,b):
+    global s
+    assert a in s, 'MISSING: '+a[:90]; s=s.replace(a,b,1)
+rep("    ball(c,x,y-(1-eB(p))*120,R,{look:'u',mood:c==='rus'||c==='chn'?'smug':'normal',gy:y+R,alpha:cl(p*2)},t)});",
+    "    if(DATA.TRAILER){ctx.save();ctx.globalAlpha=cl(p*2);const yy=y-(1-eB(p))*120;ctx.fillStyle='#0b0f14';ctx.strokeStyle=GOLD;ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,yy,R,0,7);ctx.fill();ctx.stroke();txt('?',x,yy+3,R*1.1,GOLD,{stroke:false});ctx.restore()}else ball(c,x,y-(1-eB(p))*120,R,{look:'u',mood:c==='rus'||c==='chn'?'smug':'normal',gy:y+R,alpha:cl(p*2)},t)});")
+rep("    const y=V?H*.6:H*.5;ctx.save();ctx.translate(W/2,y);ctx.scale(eB(q),eB(q));const w=V?W*.86:W*.5;","    const y=V?H*.6:H*.52;ctx.save();ctx.translate(W/2,y);ctx.scale(eB(q),eB(q));const w=V?W*.86:W*.5;")
+rep("const sb=P(t,wt(cta,'subscribe')-.1,.35);if(sb>0){const by=V?H*.7:H*.66;","const sb=P(t,wt(cta,'subscribe')-.1,.35);if(sb>0){const by=V?H*.7:H*.67;")
+rep("const p=P(t,l.start-.5,.4);if(p<=0)return;const y=V?H*.84:H*.72;","const p=P(t,l.start-.5,.4);if(p<=0)return;const y=V?H*.84:H*.55;")
+rep("lineBubble(l,t,V?0:(i?W*.62:W*.02),V?H*.74-120:H*.72-R-150,V?500:440,x,y-R*1.1,48)","lineBubble(l,t,V?0:(i?W*.62:W*.02),V?H*.74-120:H*.55-R-140,V?500:440,x,y-R*1.1,48)")
+open('econ.html','w').write(s);print('trailer fix ok')
