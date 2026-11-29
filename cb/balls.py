@@ -15,7 +15,11 @@ def star_pts(cx, cy, r, rot=-90, inner=0.382):
 
 
 # ---------------- flags (drawn into a WxH image) ----------------
+ALIAS = {"gbrw": "gbr", "gerw": "ger", "ott": "tur", "fraw": "fra", "usaw": "usa"}
+
+
 def flag(code, W, H):
+    code = ALIAS.get(code, code)
     im = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(im)
     if code == "usa":
@@ -155,6 +159,35 @@ def flag(code, W, H):
         d.ellipse([cx - r, cy - r, cx + r, cy + r], fill="white"); d.ellipse([cx - r * .6, cy - r * 1.05, cx + r * 1.4, cy + r * .95], fill="#EF3340")
         for k in range(5):
             a = math.radians(-90 + k * 72); d.polygon(star_pts(cx + r * .9 + math.cos(a) * r * .55, cy + math.sin(a) * r * .55, r * .17), fill="white")
+    elif code == "auh":
+        d.rectangle([0, 0, W / 2, H], fill="white"); d.rectangle([0, 0, W / 2, H / 3], fill="#C8102E"); d.rectangle([0, 2 * H / 3, W / 2, H], fill="#C8102E")
+        d.rectangle([W / 2, 0, W, H / 3], fill="#C8102E"); d.rectangle([W / 2, H / 3, W, 2 * H / 3], fill="white"); d.rectangle([W / 2, 2 * H / 3, W, H], fill="#477050")
+        d.line([W / 2, 0, W / 2, H], fill="#222", width=max(2, int(W * .006)))
+    elif code == "rue":
+        for i, c in enumerate(["#111111", "#F6C400", "white"]):
+            d.rectangle([0, i * H / 3, W, (i + 1) * H / 3], fill=c)
+    elif code == "ger":
+        for i, c in enumerate(["#111111", "white", "#DD0000"]):
+            d.rectangle([0, i * H / 3, W, (i + 1) * H / 3], fill=c)
+    elif code == "srb":
+        for i, c in enumerate(["#C6363C", "#0C4076", "white"]):
+            d.rectangle([0, i * H / 3, W, (i + 1) * H / 3], fill=c)
+    elif code == "bel":
+        for i, c in enumerate(["#111111", "#FDDA24", "#EF3340"]):
+            d.rectangle([i * W / 3, 0, (i + 1) * W / 3, H], fill=c)
+    elif code == "bgr":
+        for i, c in enumerate(["white", "#00966E", "#D62612"]):
+            d.rectangle([0, i * H / 3, W, (i + 1) * H / 3], fill=c)
+    elif code == "rou":
+        for i, c in enumerate(["#002B7F", "#FCD116", "#CE1126"]):
+            d.rectangle([i * W / 3, 0, (i + 1) * W / 3, H], fill=c)
+    elif code == "mex":
+        for i, c in enumerate(["#006847", "white", "#CE1126"]):
+            d.rectangle([i * W / 3, 0, (i + 1) * W / 3, H], fill=c)
+        r = H * .14; d.ellipse([W / 2 - r, H / 2 - r, W / 2 + r, H / 2 + r], fill="#8C5A2B"); d.arc([W / 2 - r * 1.2, H / 2 - r * .6, W / 2 + r * 1.2, H / 2 + r * 1.5], 20, 160, fill="#006847", width=max(2, int(H * .03)))
+    elif code == "sov":
+        d.rectangle([0, 0, W, H], fill="#C8102E")
+        d.polygon(star_pts(W * .22, H * .25, H * .1), fill="#FFD700")
     return im
 
 
@@ -280,6 +313,26 @@ def accessory(d, img, kind, R, cx, cy, look=(0, 0)):
         d.polygon([(cx - R * .5, y), (cx - R * .55, y - R * .45), (cx - R * .25, y - R * .2), (cx, y - R * .55), (cx + R * .25, y - R * .2), (cx + R * .55, y - R * .45), (cx + R * .5, y)], fill="#FFD83D", outline="black")
         for x in (-.55, 0, .55):
             d.ellipse([cx + R * x - R * .07, y - R * (.55 if x == 0 else .45) - R * .07, cx + R * x + R * .07, y - R * (.55 if x == 0 else .45) + R * .07], fill="#E8392B", outline="black")
+    elif kind == "pickelhaube":
+        d.chord([cx - R * .78, cy - R * 1.2, cx + R * .78, cy - R * .38], 180, 360, fill="#1b1b1b", outline="black", width=lw)
+        d.rectangle([cx - R * .86, cy - R * .82, cx + R * .86, cy - R * .72], fill="#111")
+        d.polygon([(cx - R * .1, cy - R * 1.18), (cx, cy - R * 1.62), (cx + R * .1, cy - R * 1.18)], fill="#d4af37", outline="black")
+        d.ellipse([cx - R * .16, cy - R * 1.05, cx + R * .16, cy - R * .86], fill="#d4af37", outline="black")
+    elif kind == "stahlhelm":
+        d.chord([cx - R * .9, cy - R * 1.22, cx + R * .9, cy - R * .2], 180, 360, fill="#5d6648", outline="black", width=lw)
+        d.polygon([(cx - R * .9, cy - R * .72), (cx - R * 1.05, cy - R * .45), (cx - R * .8, cy - R * .52)], fill="#5d6648", outline="black")
+        d.polygon([(cx + R * .9, cy - R * .72), (cx + R * 1.05, cy - R * .45), (cx + R * .8, cy - R * .52)], fill="#5d6648", outline="black")
+    elif kind == "adrian":
+        d.chord([cx - R * .8, cy - R * 1.2, cx + R * .8, cy - R * .45], 180, 360, fill="#6f8fb0", outline="black", width=lw)
+        d.ellipse([cx - R * 1.0, cy - R * .9, cx + R * 1.0, cy - R * .7], fill="#5c7a99", outline="black", width=lw)
+        d.polygon([(cx - R * .5, cy - R * 1.08), (cx, cy - R * 1.32), (cx + R * .5, cy - R * 1.08)], fill="#5c7a99", outline="black")
+    elif kind == "brodie":
+        d.ellipse([cx - R * 1.15, cy - R * .95, cx + R * 1.15, cy - R * .68], fill="#6b6a3c", outline="black", width=lw)
+        d.chord([cx - R * .62, cy - R * 1.28, cx + R * .62, cy - R * .62], 180, 360, fill="#77764a", outline="black", width=lw)
+    elif kind == "sombrero":
+        d.ellipse([cx - R * 1.35, cy - R * 1.0, cx + R * 1.35, cy - R * .66], fill="#d9a441", outline="black", width=lw)
+        d.chord([cx - R * .55, cy - R * 1.6, cx + R * .55, cy - R * .7], 180, 360, fill="#e7b552", outline="black", width=lw)
+        d.rectangle([cx - R * .55, cy - R * 1.0, cx + R * .55, cy - R * .9], fill="#b5402b")
     elif kind == "cap":
         d.chord([cx - R * .8, cy - R * 1.15, cx + R * .8, cy - R * .45], 180, 360, fill="#2d3e2a", outline="black", width=lw)
         d.polygon([(cx + R * .2, cy - R * .8), (cx + R * 1.15, cy - R * .78), (cx + R * 1.05, cy - R * .7), (cx + R * .2, cy - R * .7)], fill="#1f2b1d", outline="black")
@@ -296,7 +349,7 @@ def ball(code, R, look=(0, 0), mood="normal", acc=None, squash=1.0, eye_scale=1.
     rx, ry = r * (2 - squash) ** .5, r * squash
     # flag sized to ball bbox (slightly wider than tall like real flags)
     fw, fh = int(2 * rx), int(2 * ry)
-    f = flag(code, int(fh * 1.5), fh).resize((fw, fh), Image.LANCZOS) if code in ("usa", "gbr", "kor", "chn", "tur", "pak", "aus", "phl", "bra", "lie", "sgp", "nor", "isl") else flag(code, fw, fh)
+    f = flag(code, int(fh * 1.5), fh).resize((fw, fh), Image.LANCZOS) if code in ("usa", "gbr", "kor", "chn", "tur", "pak", "aus", "phl", "bra", "lie", "sgp", "nor", "isl", "auh", "mex", "ott", "sov") else flag(code, fw, fh)
     flag_full = Image.new("RGB", (Wc, Hc), "white")
     flag_full.paste(f, (int(cx - rx), int(cy - ry)))
     mask = Image.new("L", (Wc, Hc), 0)

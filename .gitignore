@@ -28,3 +28,8 @@ cb/trailer_info.json
 cb/trailer_err.log
 cb/sheet_trailer.jpg
 cb/*.log
+cb/ww1_*.wav
+cb/ww1_info.json
+cb/ww1_err.log
+cb/sheet_ww1_*.jpg
+cb/geo/ne50.geojson

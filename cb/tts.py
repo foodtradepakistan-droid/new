@@ -10,7 +10,7 @@ SR = 24000
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")
 os.makedirs("lines", exist_ok=True)
 
-SAY = [("I M F", "I M F"), ("G'day", "G day"), ("Salamat", "Sah-lah-maht"), ("po!", "poh!"), ("Liechtenstein", "Lick-ten-stine"), ("Türkiye", "Tur-kee-yay"), ("F-35B", "F thirty-five B"), ("F-35", "F thirty-five"), ("JF-17", "J F seventeen"),
+SAY = [("Ypres", "Eepruh"), ("Vite!", "Veet!"), ("Oui.", "Wee."), ("Gavrilo Princip", "Gavreelo Printsip"), ("Sarajevo", "Sarayevo"), ("Alsace-Lorraine", "Alsass Lorraine"), ("Tsar", "Zar"), ("Somme", "Som"), ("Brest-Litovsk", "Brest Litovsk"), ("U-boats", "U boats"), ("I M F", "I M F"), ("G'day", "G day"), ("Salamat", "Sah-lah-maht"), ("po!", "poh!"), ("Liechtenstein", "Lick-ten-stine"), ("Türkiye", "Tur-kee-yay"), ("F-35B", "F thirty-five B"), ("F-35", "F thirty-five"), ("JF-17", "J F seventeen"),
        ("K2", "K two"), ("K9", "K nine"), ("K-pop", "K pop"), ("Cavour", "Kavoor"), ("E.U.", "E U"), ("U.S.", "U S"),
        ("Nyet", "Nyet"), ("inshallah", "in-sha-allah"), ("Amerika", "America"), ("Hon hon", "Hohn hohn")]
 
@@ -61,7 +61,9 @@ for idx, ln in enumerate(L):
     else:
         c = C[spk]; voice, speed, semi = c["voice"], c["sp"], c["semi"]
     # pre-gap
-    if ln["phase"] == "reveal":
+    if "pre" in ln:
+        t += ln["pre"]
+    elif ln["phase"] == "reveal":
         t += 1.5      # rank-number slam transition
     elif ln["block"] != prev_block and prev_block is not None:
         t += 0.7

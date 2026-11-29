@@ -53,6 +53,7 @@ for l in tl["lines"]:
     blocks[b][1] = l["end"]
 order = list(blocks.keys())
 INT = {"twist": 0.8, "deu": 0.8, "hook": 1.0, "explain": 0.35, "top4": 0.85, "outro": 0.9, "usa": 1.0, "rus": 0.95, "chn": 0.9, "ind": 0.85, "pak": 0.7}
+INT.update(json.loads(os.environ.get("INTJSON", "{}")))
 def intensity(t):
     cur = "hook"
     for b in order:
