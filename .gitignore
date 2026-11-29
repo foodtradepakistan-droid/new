@@ -4,3 +4,11 @@ cb/samples/*.wav
 cb/chk_*.png
 cb/test_balls.png
 __pycache__/
+cb/seg/
+cb/stills/
+cb/lines/
+cb/sprites/
+cb/*.mp4
+cb/*.log
+cb/sheet_*.jpg
+cb/info.json
