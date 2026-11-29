@@ -1,24 +1,43 @@
-# Posting Kit: Top 10 Strongest Militaries 2026 (Countryballs)
+# YouTube SEO Package: Top 10 Strongest Militaries 2026 (Countryballs)
 
-## Files
-- `Top10_Military_Powers_2026_16x9.mp4`: YouTube main video (1920x1080, 7:42)
-- `Top10_Military_Powers_2026_9x16.mp4`: Shorts / TikTok / Reels (1080x1920, 7:42; see note below)
-- `Thumbnail_16x9.jpg`: YouTube thumbnail (1280x720)
+## 1. Files
+| File | Use |
+|---|---|
+| `Top10_Military_Powers_2026_16x9.mp4` | Main YouTube upload (1920x1080, 7:42) |
+| `Top10_Military_Powers_2026_9x16.mp4` | TikTok / Reels / Facebook (1080x1920, full length) |
+| `Thumbnail_A_Whos1_Trio.jpg` | Thumbnail test A |
+| `Thumbnail_B_USA_vs_Russia_Gap.jpg` | Thumbnail test B |
+| `Thumbnail_C_Mystery_Crown.jpg` | Thumbnail test C |
+| `Cover_9x16.jpg` | TikTok / Reels cover |
+| `Top10_Military_Powers_2026.srt` | English captions; upload under Subtitles (better than auto-captions for search) |
 
-## Title options
-1. Top 10 Strongest Militaries in 2026 (Countryballs)
-2. The Gap Between #1 and #2 Is TINY 😳 | Top 10 Military Powers 2026
-3. Countryballs Rank the World's Strongest Militaries 2026
+## 2. A/B test plan (YouTube Studio → "Test & compare")
+Upload all 3 thumbnails in one test. YouTube picks the winner by **watch time share** (not CTR), usually within 1–2 weeks.
 
-## Description
-Who has the strongest military on Earth in 2026? The countryballs argue it out, and the Global Firepower 2026 index settles it. 145 countries, more than 60 factors, and a gap between #1 and #2 of just 0.005 points.
+| Thumb | Hook it tests | Best matching title |
+|---|---|---|
+| **A: Trio "#1?"** | Curiosity about the winner, 3 recognisable giants | Title 1 |
+| **B: USA vs Russia "GAP: 0.005"** | Rivalry + a surprising number | Title 2 |
+| **C: Mystery crown "WHO'S #1?"** | Pure mystery, 9 flags so viewers look for their own country | Title 3 |
 
-Stay to the end for a bonus country! 🇵🇰
+If your channel has YouTube's **title test** too, test the titles separately after the thumbnail test ends. Change one thing at a time so you know what worked.
 
-📊 Rankings and Power Index scores: Global Firepower 2026 (lower score = stronger).
-Unit counts are rounded estimates.
+## 3. Titles (main keyword first, under 60 characters so mobile doesn't cut them)
+1. **Top 10 Strongest Militaries in 2026 | Countryballs** ← recommended default
+2. USA vs Russia: The 0.005 Gap | Top 10 Militaries 2026
+3. Who Has the Strongest Military in 2026? (Countryballs)
 
-⏱️ Chapters
+Backups:
+- Strongest Military in the World 2026 – Countryballs Ranking
+- Top 10 Military Powers 2026 Ranked by Countryballs
+
+## 4. Description (paste as is; the first 2 lines show in search, so they carry the keywords)
+```
+The top 10 strongest militaries in the world in 2026, ranked by the Global Firepower index and argued out by countryballs. USA, Russia, China, India and more: who is really #1?
+
+145 countries. 60+ factors. And the gap between #1 and #2 is just 0.005 points. Stay to the end for a bonus country 🇵🇰
+
+⏱️ CHAPTERS
 0:00 Who is the strongest?
 0:31 How the ranking works
 0:46 #10 Italy
@@ -35,16 +54,65 @@ Unit counts are rounded estimates.
 6:51 BONUS #14 Pakistan
 7:25 Final podium
 
-Where does YOUR country rank? Tell us in the comments 👇
+📊 HOW THE RANKING WORKS
+Every country gets a Power Index (PwrIndx) score from Global Firepower 2026. Lower score = stronger military. It counts troops, aircraft, tanks, navy, budget, logistics, oil and more.
 
-#countryballs #military #top10 #globalfirepower #militarypower #polandball #geography
+2026 TOP 10
+1. United States – 0.0741
+2. Russia – 0.0791
+3. China – 0.0919
+4. India – 0.1346
+5. South Korea – 0.1642
+6. France – 0.1798
+7. Japan – 0.1876
+8. United Kingdom – 0.1881
+9. Türkiye – 0.1975
+10. Italy – 0.2211
+Bonus: Pakistan – #14 (0.2626)
 
-## Tags
-countryballs, countryball, polandball, top 10 militaries 2026, strongest military 2026, global firepower 2026, military power ranking, usa vs russia vs china, most powerful armies, military comparison, pakistan military rank, india military rank
+Source: Global Firepower 2026 (globalfirepower.com). Unit counts are rounded estimates.
 
-## Pinned comment
-Which country SHOULD have been higher? 🤔 Drop your pick below 👇
+💬 Where does YOUR country rank? Comment below 👇
+🔔 Subscribe for more countryball battles and rankings.
 
-## Notes
-- The 9:16 version is the full 7:42 video. YouTube Shorts allows up to 3 minutes, so for Shorts post a cut-down clip (the hook + top 3 works best). TikTok and Facebook Reels accept the full length.
-- Facts to double-check before posting: unit counts (troops, aircraft, tanks) are rounded from Global Firepower data. The rankings and Power Index scores come from the 2026 index.
+#countryballs #strongestmilitary #top10
+```
+The **first 3 hashtags** appear above the title, so keep `#countryballs #strongestmilitary #top10` first.
+
+## 5. Tags (under 500 characters; paste into Tags)
+```
+strongest military 2026, top 10 militaries 2026, military power ranking 2026, global firepower 2026, strongest army in the world, countryballs, countryball, polandball, most powerful military, world military ranking, usa vs russia, usa vs china military, india military rank, pakistan military rank, military comparison 2026, top 10 military powers
+```
+
+## 6. Upload settings
+- **Category:** Education (rankings/explainers get suggested next to education content); Entertainment also works.
+- **Language:** English (video and title) · **Captions:** upload the SRT.
+- **Audience:** "No, it's not made for kids". Marking it "made for kids" disables comments and the notification bell.
+- **Altered/synthetic content:** answer **Yes**. The narration and character voices are AI-generated (text-to-speech), and YouTube asks creators to disclose realistic synthetic voices.
+- **License:** Standard YouTube. The music is original (made for this video), so there are no Content ID claims.
+- **Playlist:** create "Countryballs Rankings" and add this video (playlists build session watch time).
+- **End screen (last 5 s):** Subscribe element + "Best for viewer" video, placed on the podium area.
+- **Cards:** add a poll card around **4:27** (the Top 4 tease): *"Who's #1? USA / Russia / China / India"*. Interaction around that point helps keep viewers watching.
+
+## 7. Pinned comment
+```
+Which country SHOULD have been higher? 🤔 Drop it below 👇
+(Pakistan fans, did #14 surprise you? 🇵🇰)
+```
+
+## 8. Shorts / TikTok / Reels plan (9:16 file)
+YouTube Shorts allows up to 3 minutes, so cut clips from the 9:16 file:
+| Clip | Timestamp | Short title |
+|---|---|---|
+| Hook + gap | 0:00 – 0:30 | The Gap Between #1 and #2 Is TINY 😳 #countryballs |
+| #2 Russia + #1 USA | 5:37 – 6:51 | Russia vs USA: Who's Really #1? #countryballs |
+| Pakistan bonus | 6:51 – 7:25 | Where Does Pakistan Rank in 2026? 🇵🇰 #countryballs |
+| UK drops 2 places | 1:58 – 2:40 | Britain Dropped 2 Places?! #countryballs |
+
+Every Short links back to the full video ("Related video" field). TikTok/Reels: post the full 9:16 file with `Cover_9x16.jpg`, caption *"Top 10 strongest militaries 2026 🌍 where's your country? #countryballs #military #top10 #fyp"*.
+
+## 9. Community post (day of upload)
+Poll: *"Which country has the 2nd strongest military in 2026?"* Russia / China / India / UK. Then link the video in the comments the next day ("the answer is in the video 👀").
+
+## 10. Fact-check note
+The ranks and Power Index scores are from Global Firepower 2026. Troop, aircraft and tank counts are rounded estimates; spot-check any number you highlight in a title or Short.
