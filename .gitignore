@@ -13,3 +13,5 @@ cb/*.log
 cb/sheet_*.jpg
 cb/info.json
 cb/sheet_thumbs.jpg
+cb/shorts/*.mp4
+cb/shorts/*_card.png
