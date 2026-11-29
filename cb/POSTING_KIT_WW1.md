@@ -93,3 +93,22 @@ That's just one part of the wild story of World War 1, in countryballs!
 Should we make World War 2 next? 👇
 #countryballs #worldwar1 #history
 ```
+
+## Engagement comments
+**Pinned:**
+```
+Which moment shocked you the most? 👇
+1️⃣ Two gunshots starting a world war
+2️⃣ Enemies playing football on Christmas ⚽
+3️⃣ 57,000 casualties in ONE day at the Somme
+4️⃣ Germany asking Mexico to take back Texas 🤠
+Reply with a number!
+```
+**Follow-ups (post yourself over the first hours):**
+- Should we make WORLD WAR 2 next? 🔥 Like this comment if YES 👍
+- 🇦🇺 To our Aussie viewers: did you learn about Gallipoli and the ANZACs in school? Lest we forget 🌺
+- Fun fact: The Treaty of Versailles was signed on 28 June 1919, exactly 5 years to the day after the assassination in Sarajevo 🤯
+- Which country did the best in WW1, and which made the WORST decision? Go 👇
+- If YOUR country was a countryball in WW1, what would it say? 😂 Best answer gets a heart ❤️
+
+**Reply templates:** "Great point! Did you know …? 👀" · "Haha, that's exactly what [country]ball would say 😂" · "We simplified the 1914 map to keep it short, maybe a detailed version next? 🗺️" · "WW2 is coming 👀 bell on 🔔"
