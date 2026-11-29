@@ -1,0 +1,275 @@
+"""Countryball drawing library (procedural flags, eyes, accessories) using PIL."""
+import math
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
+
+SS = 4  # supersampling factor for ball rendering
+
+
+def star_pts(cx, cy, r, rot=-90, inner=0.382):
+    pts = []
+    for i in range(10):
+        rr = r if i % 2 == 0 else r * inner
+        a = math.radians(rot + i * 36)
+        pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+    return pts
+
+
+# ---------------- flags (drawn into a WxH image) ----------------
+def flag(code, W, H):
+    im = Image.new("RGB", (W, H), "white")
+    d = ImageDraw.Draw(im)
+    if code == "usa":
+        for i in range(13):
+            d.rectangle([0, i * H / 13, W, (i + 1) * H / 13], fill="#B22234" if i % 2 == 0 else "white")
+        cw, ch = W * 0.46, H * 7 / 13
+        d.rectangle([0, 0, cw, ch], fill="#3C3B6E")
+        for r in range(5):
+            for c in range(6):
+                d.polygon(star_pts(cw * (c + .55) / 6.3, ch * (r + .5) / 5, ch * .075), fill="white")
+    elif code == "rus":
+        for i, c in enumerate(["white", "#0039A6", "#D52B1E"]):
+            d.rectangle([0, i * H / 3, W, (i + 1) * H / 3], fill=c)
+    elif code == "chn":
+        d.rectangle([0, 0, W, H], fill="#DE2910")
+        d.polygon(star_pts(W * .27, H * .3, H * .17), fill="#FFDE00")
+        for (x, y, a) in [(.45, .12, 30), (.53, .22, 10), (.53, .37, -10), (.45, .47, -30)]:
+            d.polygon(star_pts(W * x, H * y, H * .055, rot=-90 + a), fill="#FFDE00")
+    elif code == "ind":
+        for i, c in enumerate(["#FF9933", "white", "#138808"]):
+            d.rectangle([0, i * H / 3, W, (i + 1) * H / 3], fill=c)
+        cx, cy, r = W / 2, H / 2, H * .14
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline="#000080", width=max(2, int(H * .018)))
+        for k in range(24):
+            a = math.radians(k * 15)
+            d.line([cx, cy, cx + r * math.cos(a), cy + r * math.sin(a)], fill="#000080", width=max(1, int(H * .007)))
+        d.ellipse([cx - r * .2, cy - r * .2, cx + r * .2, cy + r * .2], fill="#000080")
+    elif code == "kor":
+        cx, cy, r = W / 2, H / 2, H * .25
+        d.pieslice([cx - r, cy - r, cx + r, cy + r], 180 + 33.7, 33.7, fill="#CD2E3A")
+        d.pieslice([cx - r, cy - r, cx + r, cy + r], 33.7, 180 + 33.7, fill="#0047A0")
+        ox, oy = r / 2 * math.cos(math.radians(33.7)), r / 2 * math.sin(math.radians(33.7))
+        rr = r / 2
+        d.ellipse([cx - ox - rr, cy - oy - rr, cx - ox + rr, cy - oy + rr], fill="#CD2E3A")
+        d.ellipse([cx + ox - rr, cy + oy - rr, cx + ox + rr, cy + oy + rr], fill="#0047A0")
+        # trigrams
+        bw, bh, gap = H * .16, H * .03, H * .02
+        for (tx, ty, ang, pat) in [(.25, .25, 56.3, "111"), (.75, .75, 56.3, "000"), (.75, .25, -56.3, "010"), (.25, .75, -56.3, "101")]:
+            layer = Image.new("L", (W, H), 0)
+            ld = ImageDraw.Draw(layer)
+            for j, b in enumerate(pat):
+                y0 = H / 2 - 1.5 * bh - gap + j * (bh + gap)
+                if b == "1":
+                    ld.rectangle([W / 2 - bw / 2, y0, W / 2 + bw / 2, y0 + bh], fill=255)
+                else:
+                    ld.rectangle([W / 2 - bw / 2, y0, W / 2 - gap / 2, y0 + bh], fill=255)
+                    ld.rectangle([W / 2 + gap / 2, y0, W / 2 + bw / 2, y0 + bh], fill=255)
+            layer = layer.rotate(ang, center=(W / 2, H / 2), resample=Image.BICUBIC)
+            layer = ImageChops.offset(layer, int(W * (tx - .5)), int(H * (ty - .5)))
+            im.paste("black", (0, 0), layer)
+    elif code == "fra":
+        for i, c in enumerate(["#0055A4", "white", "#EF4135"]):
+            d.rectangle([i * W / 3, 0, (i + 1) * W / 3, H], fill=c)
+    elif code == "jpn":
+        r = H * .22
+        d.ellipse([W / 2 - r, H / 2 - r, W / 2 + r, H / 2 + r], fill="#BC002D")
+    elif code == "gbr":
+        d.rectangle([0, 0, W, H], fill="#012169")
+        t = H * .2
+        d.line([0, 0, W, H], fill="white", width=int(t)); d.line([0, H, W, 0], fill="white", width=int(t))
+        # thin red saltire (offset)
+        rt = int(t * .35)
+        d.line([0, -rt * .4, W / 2, H / 2 - rt * .4], fill="#C8102E", width=rt)
+        d.line([W / 2, H / 2 + rt * .4, W, H + rt * .4], fill="#C8102E", width=rt)
+        d.line([W / 2 + rt * .4, H / 2, W + rt * .4, 0], fill="#C8102E", width=rt)
+        d.line([-rt * .4, H, W / 2 - rt * .4, H / 2], fill="#C8102E", width=rt)
+        d.rectangle([W / 2 - H / 6, 0, W / 2 + H / 6, H], fill="white"); d.rectangle([0, H / 3, W, 2 * H / 3], fill="white")
+        d.rectangle([W / 2 - H / 10, 0, W / 2 + H / 10, H], fill="#C8102E"); d.rectangle([0, H * .4, W, H * .6], fill="#C8102E")
+    elif code == "tur":
+        d.rectangle([0, 0, W, H], fill="#E30A17")
+        cx, cy, r = W * .42, H / 2, H * .25
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill="white")
+        r2, c2 = r * .8, cx + r * .25
+        d.ellipse([c2 - r2, cy - r2, c2 + r2, cy + r2], fill="#E30A17")
+        d.polygon(star_pts(cx + r * 1.05, cy, H * .1, rot=180), fill="white")
+    elif code == "ita":
+        for i, c in enumerate(["#009246", "white", "#CE2B37"]):
+            d.rectangle([i * W / 3, 0, (i + 1) * W / 3, H], fill=c)
+    elif code == "pak":
+        d.rectangle([0, 0, W, H], fill="#01411C")
+        d.rectangle([0, 0, W * .25, H], fill="white")
+        cx, cy, r = W * .62, H / 2, H * .3
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill="white")
+        r2 = r * .85
+        d.ellipse([cx + r * .2 - r2, cy - r * .2 - r2, cx + r * .2 + r2, cy - r * .2 + r2], fill="#01411C")
+        d.polygon(star_pts(cx + r * .45, cy - r * .45, H * .1, rot=-90 + 45), fill="white")
+    elif code == "deu":
+        for i, c in enumerate(["#000000", "#DD0000", "#FFCE00"]):
+            d.rectangle([0, i * H / 3, W, (i + 1) * H / 3], fill=c)
+    return im
+
+
+# ---------------- eyes ----------------
+def draw_eyes(d, R, cx, cy, look=(0, 0), mood="normal", scale=1.0, lw=None):
+    """Classic countryball eyes: white ovals with black outline, no pupils."""
+    lw = lw or max(2, int(R * .045))
+    ew, eh = R * .2 * scale, R * .27 * scale
+    sep = R * .3
+    lx, ly = look
+    for side in (-1, 1):
+        ex = cx + side * sep + lx * R * .25
+        ey = cy - R * .08 + ly * R * .2
+        box = [ex - ew, ey - eh, ex + ew, ey + eh]
+        if mood == "happy":  # ^ ^ arcs
+            d.arc([ex - ew, ey - eh * .5, ex + ew, ey + eh * 1.2], 200, 340, fill="black", width=lw * 2)
+            continue
+        if mood == "closed":
+            d.line([ex - ew, ey, ex + ew, ey], fill="black", width=lw * 2)
+            continue
+        d.ellipse(box, fill="white", outline="black", width=lw)
+        if mood in ("angry", "smug", "sad"):
+            # lid cut: polygon covering the top part of the eye, drawn in "lid" mode later
+            pass
+    return ew, eh, sep
+
+
+def lid(ball_img, R, cx, cy, look, mood, scale, flagimg):
+    """Cover the upper part of eyes with flag colour to make angry/smug/sad lids."""
+    if mood not in ("angry", "smug", "sad"):
+        return
+    d = ImageDraw.Draw(ball_img)
+    lw = max(2, int(R * .045))
+    ew, eh, sep = R * .2 * scale, R * .27 * scale, R * .3
+    lx, ly = look
+    mask = Image.new("L", ball_img.size, 0)
+    md = ImageDraw.Draw(mask)
+    lines = []
+    for side in (-1, 1):
+        ex = cx + side * sep + lx * R * .25
+        ey = cy - R * .08 + ly * R * .2
+        if mood == "angry":   # slanted down toward center
+            a = (ex - side * ew * 1.3, ey - eh * 1.2); b = (ex + side * ew * 1.3, ey - eh * 1.2)
+            p_in = (ex - side * ew * 1.3, ey - eh * .05); p_out = (ex + side * ew * 1.3, ey - eh * .75)
+            poly = [a, b, p_out, p_in]
+            lines.append((p_in, p_out))
+        elif mood == "sad":
+            a = (ex - side * ew * 1.3, ey - eh * 1.2); b = (ex + side * ew * 1.3, ey - eh * 1.2)
+            p_in = (ex - side * ew * 1.3, ey - eh * .75); p_out = (ex + side * ew * 1.3, ey - eh * .05)
+            poly = [a, b, p_out, p_in]
+            lines.append((p_in, p_out))
+        else:  # smug: flat half-lid
+            poly = [(ex - ew * 1.3, ey - eh * 1.2), (ex + ew * 1.3, ey - eh * 1.2), (ex + ew * 1.3, ey - eh * .15), (ex - ew * 1.3, ey - eh * .15)]
+            lines.append(((ex - ew * 1.05, ey - eh * .15), (ex + ew * 1.05, ey - eh * .15)))
+        md.polygon(poly, fill=255)
+        # restrict to eye ellipse + outline
+        em = Image.new("L", ball_img.size, 0)
+        ImageDraw.Draw(em).ellipse([ex - ew - lw, ey - eh - lw, ex + ew + lw, ey + eh + lw], fill=255)
+        mask = ImageChops.multiply(mask, ImageChops.lighter(em, Image.new("L", ball_img.size, 0))) if False else mask
+    # apply: paste the flag over the eye where mask & eye-region
+    eye_region = Image.new("L", ball_img.size, 0)
+    erd = ImageDraw.Draw(eye_region)
+    for side in (-1, 1):
+        ex = cx + side * sep + lx * R * .25
+        ey = cy - R * .08 + ly * R * .2
+        erd.ellipse([ex - ew - lw, ey - eh - lw, ex + ew + lw, ey + eh + lw], fill=255)
+    m = ImageChops.multiply(mask, eye_region)
+    ball_img.paste(flagimg, (0, 0), m)
+    for (p, q) in lines:
+        # clip line to eye width visually by drawing then it's fine
+        d.line([p, q], fill="black", width=lw)
+
+
+# ---------------- accessories ----------------
+def accessory(d, img, kind, R, cx, cy, look=(0, 0)):
+    lw = max(2, int(R * .045))
+    lx = look[0] * R * .25
+    if kind == "shades":
+        y = cy - R * .1
+        for side in (-1, 1):
+            ex = cx + side * R * .3 + lx
+            d.polygon([(ex - R * .24, y - R * .14), (ex + R * .24, y - R * .14), (ex + R * .18, y + R * .14), (ex - R * .18, y + R * .14)], fill="#111", outline="black")
+            d.line([(ex - R * .15, y - R * .08), (ex - R * .05, y - R * .08)], fill="#666", width=lw)
+        d.line([(cx - R * .08 + lx, y - R * .1), (cx + R * .08 + lx, y - R * .1)], fill="#111", width=lw * 2)
+    elif kind == "ushanka":
+        top = cy - R * 1.15
+        d.rounded_rectangle([cx - R * .85, top, cx + R * .85, cy - R * .55], radius=int(R * .3), fill="#5a4636", outline="black", width=lw)
+        d.rounded_rectangle([cx - R * .92, cy - R * .72, cx + R * .92, cy - R * .48], radius=int(R * .12), fill="#3e2f24", outline="black", width=lw)
+        d.polygon(star_pts(cx, top + R * .3, R * .14), fill="#D52B1E", outline="black")
+    elif kind == "tophat":
+        d.rectangle([cx - R * .45, cy - R * 1.55, cx + R * .45, cy - R * .8], fill="#111", outline="black", width=lw)
+        d.rectangle([cx - R * .45, cy - R * 1.0, cx + R * .45, cy - R * .88], fill="#8b0000")
+        d.ellipse([cx - R * .75, cy - R * .92, cx + R * .75, cy - R * .72], fill="#111", outline="black", width=lw)
+        # monocle
+        ex, ey = cx + R * .3 + lx, cy - R * .08
+        d.ellipse([ex - R * .25, ey - R * .3, ex + R * .25, ey + R * .3], outline="#c9a227", width=lw)
+        d.line([ex + R * .2, ey + R * .25, ex + R * .35, ey + R * .8], fill="#c9a227", width=max(1, lw // 2))
+    elif kind == "beret":
+        d.ellipse([cx - R * .8, cy - R * 1.15, cx + R * .6, cy - R * .7], fill="#1b1b1b", outline="black", width=lw)
+        d.line([cx - R * .1, cy - R * 1.15, cx - R * .05, cy - R * 1.28], fill="#1b1b1b", width=lw * 2)
+    elif kind == "fez":
+        d.polygon([(cx - R * .38, cy - R * .88), (cx + R * .38, cy - R * .88), (cx + R * .3, cy - R * 1.45), (cx - R * .3, cy - R * 1.45)], fill="#b5121b", outline="black")
+        d.line([cx, cy - R * 1.45, cx + R * .45, cy - R * 1.15], fill="black", width=lw)
+        d.ellipse([cx + R * .38, cy - R * 1.2, cx + R * .52, cy - R * 1.02], fill="black")
+    elif kind == "helmet":
+        d.chord([cx - R * .95, cy - R * 1.25, cx + R * .95, cy - R * .2], 180, 360, fill="#4b5320", outline="black", width=lw)
+        d.rectangle([cx - R * 1.0, cy - R * .78, cx + R * 1.0, cy - R * .68], fill="#3a4118", outline="black", width=max(1, lw // 2))
+    elif kind == "headband":
+        d.rectangle([cx - R * .97, cy - R * .62, cx + R * .97, cy - R * .44], fill="white", outline="black", width=max(1, lw // 2))
+        d.ellipse([cx - R * .08, cy - R * .6, cx + R * .08, cy - R * .46], fill="#BC002D")
+    elif kind == "chef":
+        d.ellipse([cx - R * .55, cy - R * 1.45, cx + R * .55, cy - R * .85], fill="white", outline="black", width=lw)
+        d.rectangle([cx - R * .42, cy - R * 1.0, cx + R * .42, cy - R * .78], fill="white", outline="black", width=lw)
+    elif kind == "cap":
+        d.chord([cx - R * .8, cy - R * 1.15, cx + R * .8, cy - R * .45], 180, 360, fill="#2d3e2a", outline="black", width=lw)
+        d.polygon([(cx + R * .2, cy - R * .8), (cx + R * 1.15, cy - R * .78), (cx + R * 1.05, cy - R * .7), (cx + R * .2, cy - R * .7)], fill="#1f2b1d", outline="black")
+
+
+def ball(code, R, look=(0, 0), mood="normal", acc=None, squash=1.0, eye_scale=1.0, shading=True):
+    """Return an RGBA image of a countryball of radius R (canvas has room for hats)."""
+    S = SS
+    r = int(R * S)
+    pad = int(r * .8)
+    Wc, Hc = 2 * r + 2 * pad, 2 * r + 2 * pad
+    img = Image.new("RGBA", (Wc, Hc), (0, 0, 0, 0))
+    cx, cy = Wc / 2, Hc / 2
+    rx, ry = r * (2 - squash) ** .5, r * squash
+    # flag sized to ball bbox (slightly wider than tall like real flags)
+    fw, fh = int(2 * rx), int(2 * ry)
+    f = flag(code, int(fh * 1.5), fh).resize((fw, fh), Image.LANCZOS) if code in ("usa", "gbr", "kor", "chn", "tur", "pak") else flag(code, fw, fh)
+    flag_full = Image.new("RGB", (Wc, Hc), "white")
+    flag_full.paste(f, (int(cx - rx), int(cy - ry)))
+    mask = Image.new("L", (Wc, Hc), 0)
+    ImageDraw.Draw(mask).ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=255)
+    img.paste(flag_full, (0, 0), mask)
+    if shading:
+        sh = Image.new("L", (Wc, Hc), 0)
+        sd = ImageDraw.Draw(sh)
+        sd.ellipse([cx - rx * .2, cy - ry * .1, cx + rx * 1.4, cy + ry * 1.5], fill=70)
+        sh = sh.filter(ImageFilter.GaussianBlur(r * .25))
+        sh = ImageChops.multiply(sh, mask)
+        img.paste((0, 0, 0, 255), (0, 0), sh)
+        hl = Image.new("L", (Wc, Hc), 0)
+        ImageDraw.Draw(hl).ellipse([cx - rx * .7, cy - ry * .8, cx - rx * .15, cy - ry * .35], fill=90)
+        hl = ImageChops.multiply(hl.filter(ImageFilter.GaussianBlur(r * .08)), mask)
+        img.paste((255, 255, 255, 255), (0, 0), hl)
+    d = ImageDraw.Draw(img)
+    lw = max(2, int(r * .045))
+    d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], outline="black", width=lw)
+    if acc != "shades":
+        draw_eyes(d, r, cx, cy, look, mood, eye_scale)
+        lid(img, r, cx, cy, look, mood, eye_scale, flag_full)
+    if acc:
+        accessory(ImageDraw.Draw(img), img, acc, r, cx, cy, look)
+    out = img.resize((Wc // S, Hc // S), Image.LANCZOS)
+    return out
+
+
+def paste_ball(canvas, b, x, y, shadow=True):
+    """Paste ball centred at (x, y) with soft ground shadow."""
+    w, h = b.size
+    R = w / 2 / 1.8  # inverse of pad math (pad = .8 r)
+    if shadow:
+        sh = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+        ImageDraw.Draw(sh).ellipse([x - R * .9, y + R * .85, x + R * .9, y + R * 1.12], fill=(0, 0, 0, 110))
+        sh = sh.filter(ImageFilter.GaussianBlur(R * .08))
+        canvas.alpha_composite(sh)
+    canvas.alpha_composite(b, (int(x - w / 2), int(y - h / 2)))

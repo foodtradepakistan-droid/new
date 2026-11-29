@@ -1,0 +1,6 @@
+cb/models/
+cb/*.wav
+cb/samples/*.wav
+cb/chk_*.png
+cb/test_balls.png
+__pycache__/
