@@ -4,8 +4,11 @@ import numpy as np, soundfile as sf
 from scipy.signal import lfilter, butter, sosfilt, fftconvolve
 
 SR = 44100
-info = json.load(open("info.json"))
-tl = json.load(open("timeline.json"))
+import os
+info = json.load(open(os.environ.get("INFO", "info.json")))
+tl = json.load(open(os.environ.get("TLF", "timeline.json")))
+OUTP = os.environ.get("OUTP", "")
+DEFI = float(os.environ.get("DEFI", "0.65"))
 END = info["END"]
 N = int((END + 1) * SR)
 rng = np.random.default_rng(7)
@@ -56,7 +59,7 @@ def intensity(t):
         s = blocks[b][0] - (1.5 if b not in ("hook", "explain", "top4", "outro") else 0.5)
         if t >= s:
             cur = b
-    return INT.get(cur, 0.65)
+    return INT.get(cur, DEFI) if not OUTP else DEFI
 
 BPM = 100
 beat = 60 / BPM
@@ -227,6 +230,6 @@ for e in info["EVENTS"]:
 def norm(x, peak=.9):
     return x / (np.max(np.abs(x)) + 1e-9) * peak
 
-sf.write("music.wav", norm(music, .8).astype(np.float32), SR)
-sf.write("sfx.wav", norm(sfx, .85).astype(np.float32), SR)
+sf.write(OUTP + "music.wav", norm(music, .8).astype(np.float32), SR)
+sf.write(OUTP + "sfx.wav", norm(sfx, .85).astype(np.float32), SR)
 print("audio ok", round(N / SR, 1))

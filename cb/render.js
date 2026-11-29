@@ -8,14 +8,14 @@ const path = require('path');
   const pg = await br.newPage({ viewport: { width: +w, height: +h } });
   pg.on('console', m => { if (/ERR|Error/.test(m.text())) console.error('PAGE', m.text()) });
   pg.on('pageerror', e => console.error('PAGEERR', e.message));
-  await pg.goto('file://' + path.resolve('index.html') + `?w=${w}&h=${h}`);
+  await pg.goto('file://' + path.resolve(process.env.PAGE || 'index.html') + `?w=${w}&h=${h}&s=${process.env.SID || ''}`);
   await pg.waitForFunction(() => window.READY && window.READY(), null, { timeout: 60000 });
   await pg.evaluate(() => document.fonts.ready);
   if (mode === 'info') { console.log(JSON.stringify(await pg.evaluate(() => ({ END: window.END, EVENTS: window.EVENTS })))); }
   else if (mode === 'stills') {
     for (const t of a.split(',')) {
       const d = await pg.evaluate(t => { render(t); return document.getElementById('c').toDataURL('image/jpeg', .9) }, +t);
-      require('fs').writeFileSync(`stills/${w}x${h}_${t}.jpg`, Buffer.from(d.split(',')[1], 'base64'));
+      require('fs').writeFileSync(`stills/${process.env.SID || ''}${w}x${h}_${t}.jpg`, Buffer.from(d.split(',')[1], 'base64'));
     }
   } else if (mode === 'frames') {
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-',

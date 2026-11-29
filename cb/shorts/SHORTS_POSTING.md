@@ -1,76 +1,46 @@
-# YouTube Shorts: Posting Guide (5 Shorts → full video)
+# YouTube Shorts: original formats that drive viewers to the full video
 
-## How the funnel works
-Every Short ends with a narrated CTA and an end card pointing at the **related video link**.
-In YouTube Studio, open each Short → **Related video** → pick the full "Top 10 Strongest Militaries 2026" video.
-That puts a tappable link right above the channel name, which is where the arrow points.
+Upload the **full video first**. Then, for every Short: YouTube Studio → **Related video** → pick the full video.
+That puts a tappable link where each Short's end-card arrow points.
 
-**Upload the full video first**, then the Shorts (the related-video field needs the full video to exist).
+| Post day | File | Length | Format |
+|---|---|---|---|
+| Day 1 (same day as full video) | `Short_envelope.mp4` | 52 s | Countryballs open their rank letters; USA and Russia fight over #1, the envelope rips → "Who got #1?" |
+| Day 2 | `Short_quiz.mp4` | 45 s | Guess-the-rank quiz, 4 rounds, ends with "comment your score" |
+| Day 3 | `Short_battle.mp4` | 50 s | USA vs China fighting game: 6 stat rounds, 3-3 tie, K.O. by Power Index → "Who's #2?" |
 
-## Schedule (one per day keeps the channel active)
-| Day | File | Length |
-|---|---|---|
-| 1 | `Short_1_gap.mp4` | 25 s (your strongest hook, so post it the same day as the full video) |
-| 2 | `Short_4_russia.mp4` | 40 s |
-| 3 | `Short_3_india.mp4` | 45 s |
-| 4 | `Short_5_pakistan.mp4` | 38 s |
-| 5 | `Short_2_uk.mp4` | 47 s |
-
-## Titles, descriptions, hashtags
-Shorts hashtags: 3–5 max, always `#shorts` + `#countryballs`.
-
-### 1. Short_1_gap.mp4
-**Title:** The Gap Between #1 and #2 Is TINY 😳 #countryballs #shorts
-**Description:**
+## Short_envelope.mp4
+**Title:** Countryballs Open Their 2026 Military Rank 📩😂 #countryballs #shorts
 ```
-145 countries. 60+ factors. And #1 vs #2 are separated by just 0.005 points 😳
-Full Top 10 Strongest Militaries 2026 → see the related video link above 👆
+Each country opens its 2026 military rank... and the UK is NOT happy ☕
+Then USA and Russia fight over the last envelope 👀
+Who got #1? Full video → related video link above 👆
 #shorts #countryballs #military #top10 #geography
 ```
 
-### 2. Short_2_uk.mp4
-**Title:** Britain DROPPED 2 Places?! 🇬🇧☕ #countryballs #shorts
-**Description:**
+## Short_quiz.mp4
+**Title:** Guess the Military Rank! 🤔 Can You Get 4/4? #countryballs #shorts
 ```
-The UK fell to #8 in the 2026 military rankings, and it's not happy about it ☕
-Who beat Britain? Full Top 10 → related video link above 👆
-#shorts #countryballs #uk #military #top10
-```
-
-### 3. Short_3_india.mp4
-**Title:** Why Is India Only #4? 🇮🇳 #countryballs #shorts
-**Description:**
-```
-1.45 million troops, two aircraft carriers, a nuclear triad... so why only #4? 🤔
-See who made the top 3 → related video link above 👆
-#shorts #countryballs #india #military #top10
+4 countries. Guess their 2026 military rank before the timer hits zero ⏱️
+Comment your score 👇 Then see the full Top 10 → related video link above 👆
+#shorts #countryballs #quiz #military #geography
 ```
 
-### 4. Short_4_russia.mp4
-**Title:** "Winter Is Also Good Number" 😂 Russia #2 #countryballs #shorts
-**Description:**
+## Short_battle.mp4
+**Title:** USA vs China: Military Stat Battle 🥊 #countryballs #shorts
 ```
-Russia holds #2 in the 2026 military rankings, and has a secret weapon 🥶
-Who's #1? Full Top 10 → related video link above 👆
-#shorts #countryballs #russia #military #top10
-```
-
-### 5. Short_5_pakistan.mp4
-**Title:** Where Does Pakistan Rank in 2026? 🇵🇰 #countryballs #shorts
-**Description:**
-```
-Pakistan's 2026 military rank, plus its biggest strength and weakness 🇵🇰
-See the full Top 10 → related video link above 👆
-#shorts #countryballs #pakistan #military #top10
+Troops, jets, tanks, navy, carriers, budget: 6 rounds, and it's a 3-3 tie 😳
+The tiebreaker decides it... but China isn't even #2. Who is? 👆 related video
+#shorts #countryballs #usavschina #military #top10
 ```
 
-## Pinned comment (same idea on every Short)
+## Pinned comment (every Short)
 ```
 Full Top 10 Strongest Militaries 2026 👉 [paste full video link]
-Which country should be higher? 👇
 ```
 
 ## Tips
-- Turn on **"Allow remixing"**. Remixes of your Short link back to your channel.
-- Reply to the first 10–20 comments in the first hour; early engagement pushes Shorts into the feed.
-- The same 9:16 files work on TikTok and Instagram Reels. There, put "full video on YouTube 👆 link in bio" in the caption.
+- The quiz drives comments ("3/4!"). Reply to as many as you can in the first hour.
+- The envelope and battle Shorts end on a question, so viewers tap through to find the answer.
+- Turn on "Allow remixing".
+- The same files work on TikTok and Reels: say "full video on YouTube, link in bio".
