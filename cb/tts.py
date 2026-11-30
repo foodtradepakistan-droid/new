@@ -52,14 +52,16 @@ def sentences(t):
     return out
 
 
-timeline, chunks, t = [], [], 0.6
+timeline, chunks, t = [], [], float(os.environ.get("T0", "0.6"))
 prev_block = None
 for idx, ln in enumerate(L):
     spk = ln["spk"]
     if spk == "n":
-        voice, speed, semi = "am_fenrir", 0.95, 0
+        voice, speed, semi = "am_fenrir", float(os.environ.get("NSP", "0.95")), 0
     else:
         c = C[spk]; voice, speed, semi = c["voice"], c["sp"], c["semi"]
+    if "sp" in ln:
+        speed = ln["sp"]
     # pre-gap
     if "pre" in ln:
         t += ln["pre"]

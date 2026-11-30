@@ -14,19 +14,18 @@ def add(shot, spk, text, pre=0.25, **kw):
     L.append(dict(block=shot.split('_')[0], phase=shot, shot=shot, spk=spk, text=text, pre=pre, **kw))
 
 # ---------------- HOOK ----------------
-add("c0_hook", "aus", "G'day! Check out my beautiful flag.", pre=0.5, mood="happy")
-add("c0_hook", "usa", "Nice. But Australia... why is Britain's flag on YOUR flag?", mood="smug")
-add("c0_hook", "aus", "Ah. Long story, mate.", mood="sad")
-add("c0_tease", "n", "It is a long story. Sixty thousand years of it. Convicts. A gold rush. A flag contest with thirty-two thousand entries. And a war the army lost... to birds.", pre=0.3)
-add("c0_title", "n", "This is the story of Australia.", pre=1.3)
+add("c0_hook", "usa", "Australia... why is Britain's flag on YOUR flag?", pre=0.05, mood="smug", sp=1.12)
+add("c0_hook", "aus", "Ah. Long story, mate.", pre=0.1, mood="sad", sp=1.08)
+add("c0_tease", "n", "It is a long story. Sixty thousand years of it. Convicts. A gold rush. A flag contest with thirty-two thousand entries. And a war the army lost... to birds.", pre=0.15, sp=1.1)
+add("c0_title", "n", "This is the story of Australia.", pre=0.9, sp=1.05)
 # ---------------- 1. FIRST AUSTRALIANS ----------------
-add("c1_card", "n", "Chapter one. The first Australians.", pre=2.6)
+add("c1_card", "n", "Chapter one. The first Australians.", pre=0.6)
 add("c1_land", "n", "Long before any flag, Aboriginal and Torres Strait Islander peoples lived here, for more than sixty thousand years.", pre=0.5)
 add("c1_land", "n", "That makes them one of the oldest continuous cultures on Earth, with hundreds of nations and more than two hundred and fifty languages.")
 add("c1_land", "abo", "This land has stories older than the pyramids.", mood="normal")
 add("c1_land", "n", "They passed down knowledge through stories, songs, and rock art, some of it tens of thousands of years old.")
 # ---------------- 2. EXPLORERS ----------------
-add("c2_card", "n", "Chapter two. Strangers from the sea.", pre=1.0)
+add("c2_card", "n", "Chapter two. Strangers from the sea.", pre=0.6)
 add("c2_map", "n", "In sixteen oh six, a Dutch ship called the Duyfken made the first recorded European landing, on Cape York.", pre=0.5)
 add("c2_map", "n", "Over the next decades, Dutch sailors mapped much of the west coast, but they didn't stay.")
 add("c2_map", "nldo", "We'll call it... New Holland!", mood="happy")
@@ -34,7 +33,7 @@ add("c2_map", "n", "Then in seventeen seventy, British captain James Cook sailed
 add("c2_map", "gbr", "Splendid. I'll take it.", mood="smug")
 add("c2_map", "n", "But the land was already home to hundreds of thousands of people, possibly far more.")
 # ---------------- 3. FIRST FLEET ----------------
-add("c3_card", "n", "Chapter three. The convict colony.", pre=1.0)
+add("c3_card", "n", "Chapter three. The convict colony.", pre=0.6)
 add("c3_route", "n", "Britain had a problem: its prisons were overflowing. So it decided to send convicts to the other side of the world.", pre=0.5)
 add("c3_route", "gbr", "Send them to the furthest place we can find!", mood="smug")
 add("c3_route", "n", "Eleven ships, the First Fleet, sailed for eight months, via Tenerife, Rio de Janeiro, and Cape Town.")
@@ -42,14 +41,14 @@ add("c3_arrive", "n", "On January twenty-sixth, seventeen eighty-eight, they arr
 add("c3_arrive", "n", "Over the next eighty years, about one hundred and sixty-two thousand convicts were shipped to Australia.")
 add("c3_arrive", "n", "For Aboriginal people, colonization brought disease, conflict, and the loss of their land. Their population fell dramatically.")
 # ---------------- 4. GOLD ----------------
-add("c4_card", "n", "Chapter four. Gold!", pre=1.0)
+add("c4_card", "n", "Chapter four. Gold!", pre=0.6)
 add("c4_gold", "n", "In eighteen fifty-one, gold was discovered. People rushed in from all over the world, and in just ten years, the population nearly tripled.", pre=0.5)
 add("c4_gold", "aus", "Gold! Gold everywhere, mate!", mood="happy")
 add("c4_states", "n", "By then, Australia was six separate British colonies, each with its own government, stamps, and even its own railway track widths.", pre=0.5)
 add("c4_states", "n", "But on January first, nineteen oh one, the six colonies united, and became one country: the Commonwealth of Australia.")
 add("c4_states", "aus", "Six colonies, one nation. Let's go!", mood="happy")
 # ---------------- 5. THE FLAG ----------------
-add("c5_card", "n", "Chapter five. So why the Union Jack?", pre=1.0)
+add("c5_card", "n", "Chapter five. So why the Union Jack?", pre=0.6)
 add("c5_contest", "n", "The new nation needed a flag, so in nineteen oh one, it held a public design competition. It received thirty-two thousand, eight hundred and twenty-three entries!", pre=0.5)
 add("c5_contest", "n", "Five people sent in almost the same design, so they were named joint winners, and shared the two hundred pound prize.")
 add("c5_build", "n", "Here's what the flag means.", pre=0.6)
@@ -64,13 +63,13 @@ add("c5_others", "n", "Australia isn't alone. New Zealand, Fiji, Tuvalu, and eve
 add("c5_others", "nzl", "And people still mix up my flag with yours!", mood="angry")
 add("c5_others", "n", "Australia also has two more official flags: the Aboriginal flag, and the Torres Strait Islander flag, both recognized since nineteen ninety-five.")
 # ---------------- 6. WARS ----------------
-add("c6_card", "n", "Chapter six. Mates at war.", pre=1.0)
+add("c6_card", "n", "Chapter six. Mates at war.", pre=0.6)
 add("c6_anzac", "n", "In World War One, Australian and New Zealand troops, the Anzacs, landed at Gallipoli on April twenty-fifth, nineteen fifteen.", pre=0.5)
 add("c6_anzac", "n", "From a population of under five million, more than sixty thousand Australians died in that war. Anzac Day is still one of the country's most important days.")
 add("c6_darwin", "n", "In World War Two, the war came to Australia itself. In February nineteen forty-two, Japanese planes bombed Darwin, using the same fleet that had attacked Pearl Harbor.", pre=0.5)
 add("c6_darwin", "aus", "Lest we forget.", mood="sad")
 # ---------------- 7. EMU WAR ----------------
-add("c7_card", "n", "Chapter seven. The Emu War.", pre=1.0)
+add("c7_card", "n", "Chapter seven. The Emu War.", pre=0.6)
 add("c7_emu", "n", "Now, the strangest war in Australian history. In nineteen thirty-two, around twenty thousand emus invaded farms in Western Australia, eating the wheat crops.", pre=0.5)
 add("c7_emu", "emu", "Wheat? Don't mind if I do.", mood="smug")
 add("c7_emu", "n", "So the government sent in soldiers, armed with two machine guns.")
@@ -79,13 +78,13 @@ add("c7_emu", "n", "But the emus scattered, dodged, and ran at up to fifty kilom
 add("c7_emu", "emu", "Better luck next time, mate.", mood="happy")
 add("c7_emu", "n", "Many people still joke that the emus won the war.")
 # ---------------- 8. MODERN ----------------
-add("c8_card", "n", "Chapter eight. Modern Australia.", pre=1.0)
+add("c8_card", "n", "Chapter eight. Modern Australia.", pre=0.6)
 add("c8_canberra", "n", "Sydney and Melbourne both wanted to be the capital. Neither would give in. So Australia built a brand new city in between: Canberra.", pre=0.5)
 add("c8_canberra", "n", "After World War Two, millions of migrants arrived. Today, nearly one in three Australians was born overseas.")
 add("c8_rights", "n", "In nineteen sixty-seven, more than ninety percent voted to count Aboriginal people in the national census. And in two thousand eight, the government formally apologized to the Stolen Generations.", pre=0.5)
 add("c8_rights", "n", "In nineteen eighty-six, the Australia Act cut the last legal ties to the British parliament. Australia was fully independent, but kept the King, and the flag.")
 # ---------------- 9. FACTS ----------------
-add("c9_card", "n", "Chapter nine. Ten facts to blow your mind.", pre=1.0)
+add("c9_card", "n", "Chapter nine. Ten facts to blow your mind.", pre=0.6)
 add("c9_facts", "n", "Australia is the sixth biggest country on Earth, and the only one that's also a continent.", pre=0.5, fact=1)
 add("c9_facts", "n", "There are more kangaroos than people.", fact=2)
 add("c9_facts", "n", "Around eighty-seven percent of its mammals live nowhere else on Earth.", fact=3)

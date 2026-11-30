@@ -108,14 +108,14 @@ function sceneStageA(sh,t){const gy=V?H*.74:H*.82;const bg=sh.bg;const props=sh.
 // ---------------------------------------------------------------- hook / tease / title
 function sceneHookA(sh,t){const gy=V?H*.72:H*.8;harbour(gy,t);const L=sh.lines;const R=V?140:160;
   const ax=W*(V?.32:.3),ay=gy+(V?20:10);const pole=ax+R*1.25;ctx.fillStyle='#ddd';ctx.fillRect(pole-4,ay-R*3.2,8,R*3.2);const fw=V?W*.4:W*.24;
-  const zq=P(t,wt(L[1],"Britain's")-.1,.6);wavingFlagImg('aus',pole+4,ay-R*3.2,fw,t);
+  const zq=P(t,wt(L[0],"Britain's")-.25,.35);wavingFlagImg('aus',pole+4,ay-R*3.2,fw,t);
   if(zq>0){const cx=pole+4+fw*.25,cy=ay-R*3.2+fw*.125;ctx.save();ctx.strokeStyle='#e8392b';ctx.lineWidth=10;ctx.globalAlpha=zq;ctx.beginPath();ctx.arc(cx,cy,fw*.22*(1+.06*Math.sin(t*8)),0,7);ctx.stroke();txt('?',cx+fw*.3,cy-fw*.1,V?120:140,'#e8392b',{sw:16,scale:eB(zq)});ctx.restore()}
-  const l=curLine(t);const a0=P(t,.2,.5);ball('aus',ax,ay-R-(1-eB(a0))*H*.4,R,{mood:l&&l.spk==='aus'?l.mood:'happy',talk:talk('aus',t),look:'r',gy:ay},t);
-  const uq=P(t,L[1].start-.4,.45);if(uq>0){const ux=lerp(W*1.3,W*(V?.78:.82),eO(uq));ball('usa',ux,ay-R,R,{look:'l',mood:'smug',talk:talk('usa',t),gy:ay},t)}
+  const l=curLine(t);ball('aus',ax,ay-R,R,{mood:l&&l.spk==='aus'?l.mood:'happy',talk:talk('aus',t),look:'r',gy:ay},t);
+  const uq=1;if(uq>0){const ux=W*(V?.78:.82);ball('usa',ux,ay-R,R,{look:'l',mood:'smug',talk:talk('usa',t),gy:ay},t)}
   if(l&&l.spk!=='n'){const bx=l.spk==='aus'?ax:W*(V?.78:.82);const w=V?W*.84:W*.42;lineBubble(l,t,cl(bx-w/2,24,W-w-24),V?H*.12:H*.06,w,bx,ay-R*2.1,V?54:48)}
-  if(t>L[2].start-.1){const q=P(t,L[2].start-.1,.4);txt('WHY IS THE UK FLAG ON',W/2,V?H*.42:H*.5,V?64:70,WHITE,{alpha:q*(1-P(t,sh.e-.3,.3)),sw:12});txt("AUSTRALIA'S FLAG?",W/2,V?H*.48:H*.59,V?80:86,GOLD,{alpha:q*(1-P(t,sh.e-.3,.3)),sw:14,scale:eB(q)})}}
+  if(t>L[1].start-.1){const q=P(t,L[1].start-.1,.3);txt('WHY IS THE UK FLAG ON',V?W/2:W*.7,V?H*.42:H*.17,V?64:70,WHITE,{alpha:q*(1-P(t,sh.e-.3,.3)),sw:12});txt("AUSTRALIA'S FLAG?",V?W/2:W*.7,V?H*.48:H*.26,V?80:86,GOLD,{alpha:q*(1-P(t,sh.e-.3,.3)),sw:14,scale:eB(q)})}}
 function sceneTease(sh,t){const items=sh.items;let k=-1;items.forEach((it,i)=>{if(t>=cueT(sh,it[1])-.05)k=i});
-  const cols=['#2b1b4a','#2a1d12','#6b4a10','#012169','#7a2f14'];ctx.fillStyle=k<0?'#000':cols[k];ctx.fillRect(0,0,W,H);
+  const cols=['#2b1b4a','#2a1d12','#6b4a10','#012169','#7a2f14'];if(k<0){const gy=V?H*.72:H*.8;harbour(gy,t);ctx.fillStyle='rgba(5,10,25,.55)';ctx.fillRect(0,0,W,H);wavingFlagImg('aus',W/2-(V?W*.42:W*.25),V?H*.18:H*.14,V?W*.84:W*.5,t,.9);const q0=P(t,sh.s,.35);txt("IT'S A LONG STORY…",W/2,V?H*.6:H*.72,fitSize("IT'S A LONG STORY…",V?96:110,W*.9),GOLD,{scale:lerp(1.4,1,eO(q0)),alpha:q0,sw:16});return}ctx.fillStyle=cols[k];ctx.fillRect(0,0,W,H);
   if(k>=0){const tc=cueT(sh,items[k][1])-.05;const q=P(t,tc,.25);ctx.save();ctx.globalAlpha=.25;const rg=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,H*.7);rg.addColorStop(0,'#fff');rg.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);ctx.restore();
     const cx=W/2,cy=V?H*.36:H*.36,S_=V?260:300;
     if(k===0){for(let i=0;i<4;i++){const x=cx-S_*.6+i*S_*.4;ctx.fillStyle='rgba(255,230,200,.85)';ctx.beginPath();ctx.ellipse(x,cy,30,40,0,0,7);ctx.fill();for(let f=0;f<5;f++){ctx.beginPath();ctx.ellipse(x-24+f*12,cy-44-(f===2?10:0),6,22,(f-2)*.15,0,7);ctx.fill()}}}
@@ -126,8 +126,8 @@ function sceneTease(sh,t){const items=sh.items;let k=-1;items.forEach((it,i)=>{i
     const s=items[k][0];txt(s,W/2,V?H*.66:H*.76,fitSize(s,V?120:130,W*.9),k===4?'#ffd27a':WHITE,{scale:lerp(2.2,1,eO(q)),sw:18});flash(t,tc,.15)}}
 function sceneTitleA(sh,t){const t0=sh.s+.05;const gy=V?H*.74:H*.82;outback(gy,t);ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(0,0,W,H);
   wavingFlagImg('aus',W/2-(V?W*.45:W*.3),V?H*.08:H*.06,V?W*.9:W*.6,t,.55);const [sx,sy]=shake(t,[t0],22);ctx.save();ctx.translate(sx,sy);
-  const q=P(t,t0,.3);txt('AUSTRALIA',W/2,V?H*.36:H*.42,fitSize('AUSTRALIA',V?190:220,W*.92),GOLD,{scale:lerp(3,1,eO(q)),alpha:q,sw:26,glow:'rgba(0,0,0,.6)'});
-  const q2=P(t,t0+.4,.35);ctx.save();ctx.globalAlpha=q2;ctx.translate(W/2,V?H*.47:H*.58);const s2='FLAG · HISTORY · FACTS';rr(-(V?380:380),-46,V?760:760,92,46,'rgba(0,0,0,.8)',GOLD,5);txt(s2,0,4,fitSize(s2,52,700),WHITE,{stroke:false});ctx.restore();
+  const q=P(t,t0,.3);txt('AUSTRALIA',W/2,V?H*.36:H*.38,fitSize('AUSTRALIA',V?190:220,W*.92),GOLD,{scale:lerp(3,1,eO(q)),alpha:q,sw:26,glow:'rgba(0,0,0,.6)'});
+  const q2=P(t,t0+.4,.35);ctx.save();ctx.globalAlpha=q2;ctx.translate(W/2,V?H*.47:H*.53);const s2='FLAG · HISTORY · FACTS';rr(-(V?380:380),-46,V?760:760,92,46,'rgba(0,0,0,.8)',GOLD,5);txt(s2,0,4,fitSize(s2,52,700),WHITE,{stroke:false});ctx.restore();
   const R=V?120:130;ball('aus',W/2,gy-R,R,{mood:'happy',look:'u',gy},t);ctx.restore();flash(t,t0,.35)}
 // ---------------------------------------------------------------- flag scenes
 function star7(x,y,r,col){ctx.beginPath();for(let i=0;i<14;i++){const a=-Math.PI/2+i*Math.PI/7,rr_=i%2?r*.44:r;ctx.lineTo(x+rr_*Math.cos(a),y+rr_*Math.sin(a))}ctx.closePath();ctx.fillStyle=col;ctx.fill()}
@@ -192,16 +192,16 @@ function scenePoll(sh,t){const gy=V?H*.74:H*.82;sunsetBg(gy,t);wavingFlagImg('au
   const sb=P(t,wt(l,'subscribe')-.2,.4);if(sb>0){const bx=W/2,by=V?H*.6:H*.88,bw=V?520:440,bh=V?110:90;const clk=wt(l,'subscribe')+.6;const done=t>clk;ctx.save();ctx.translate(bx,by);ctx.scale(eB(sb),eB(sb));rr(-bw/2,-bh/2,bw,bh,bh/2,done?'#3a3a3a':'#E62117','#000',6);txt(done?'SUBSCRIBED ✓':'SUBSCRIBE',0,4,V?56:48,WHITE,{stroke:false});ctx.restore();if(done)shock(t,clk,bx,by,'#E62117')}}
 // ---------------------------------------------------------------- main
 function render(t){ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
-  const sh=curShot(t);const ty=sh.type;
+  const sh=curShot(t);const ty=sh.type;const kz=P(t,sh.s,.32);const zp=1+.045*(1-eO(kz));ctx.save();ctx.translate(W/2,H/2);ctx.scale(zp,zp);ctx.translate(-W/2,-H/2);
   if(ty==='hook')sceneHookA(sh,t);else if(ty==='tease')sceneTease(sh,t);else if(ty==='title')sceneTitleA(sh,t);else if(ty==='chapter')sceneChapter(sh,t);else if(ty==='map')drawMap(sh,t);
   else if(ty==='stage')sceneStageA(sh,t);else if(ty==='contest')sceneContest(sh,t);else if(ty==='flagbuild')sceneFlagBuild(sh,t);else if(ty==='flaggrid')sceneFlagGrid(sh,t);else if(ty==='emu')sceneEmu(sh,t);else if(ty==='facts')sceneFacts(sh,t);else if(ty==='poll')scenePoll(sh,t);
-  const k=P(t,sh.s,.25);if(k<1){ctx.fillStyle=`rgba(0,0,0,${(1-k)*.8})`;ctx.fillRect(0,0,W,H)}
+  ctx.restore();if(kz<1&&t>.05){ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=`rgba(255,245,225,${(1-kz)*.22})`;ctx.fillRect(0,0,W,H);ctx.restore()}
   if(sh.film)film(t);else{const vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.4,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.3)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H)}
   if(ty!=='chapter'&&ty!=='title'&&ty!=='tease'&&ty!=='facts')captions(t)}
 window.render=render;
 (function(){const E=(a,b,c)=>ev(a,b,c);EV.length=0;
   SORDER.forEach(id=>{const sh=SHOT[id];const ty=sh.type;
-    if(ty==='hook'){E('pop',.2,.6);E('swoosh',sh.lines[1].start-.4,.6);E('hit',wt(sh.lines[1],"Britain's")-.1,.8);E('slam',sh.lines[2].start-.1,.8)}
+    if(ty==='hook'){E('hit',0.02,.7);E('hit',wt(sh.lines[0],"Britain's")-.25,.9);E('slam',sh.lines[1].start-.1,.8)}
     if(ty==='tease')sh.items.forEach(it=>{E('slam',cueT(sh,it[1])-.05,.8);E('whoosh',cueT(sh,it[1])-.25,.4)});
     if(ty==='title'){E('riser',sh.s-1.2,.6);E('slam',sh.s+.05,1.2)}
     if(ty==='chapter'){E('slam',sh.s+.15,.7);E('whoosh',sh.s+.35,.5)}
