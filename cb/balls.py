@@ -204,6 +204,34 @@ def flag(code, W, H):
     elif code == "bgd":
         d.rectangle([0, 0, W, H], fill="#006A4E")
         r = H * .3; cx = W * .45; d.ellipse([cx - r, H / 2 - r, cx + r, H / 2 + r], fill="#F42A41")
+    elif code == "abo":
+        d.rectangle([0, 0, W, H / 2], fill="#000000"); d.rectangle([0, H / 2, W, H], fill="#CC0000")
+        r = H * .25; d.ellipse([W / 2 - r, H / 2 - r, W / 2 + r, H / 2 + r], fill="#FFD200")
+    elif code == "nldo":
+        for i, c in enumerate(["#FF7F00", "white", "#1F3A93"]):
+            d.rectangle([0, i * H / 3, W, (i + 1) * H / 3], fill=c)
+    elif code in ("nzl", "fji", "tuv"):
+        bg = {"nzl": "#012169", "fji": "#68BFE5", "tuv": "#00B9F2"}[code]
+        d.rectangle([0, 0, W, H], fill=bg); im.paste(flag("gbr", int(W / 2), int(H / 2)), (0, 0))
+        if code == "nzl":
+            for (x, y, r) in [(.75, .25, .07), (.66, .45, .065), (.86, .41, .055), (.75, .78, .08)]:
+                d.polygon(star_pts(W * x, H * y, H * r * 1.25), fill="white"); d.polygon(star_pts(W * x, H * y, H * r), fill="#C8102E")
+        elif code == "fji":
+            x0, y0, w, h = W * .62, H * .28, W * .26, H * .5
+            d.polygon([(x0, y0), (x0 + w, y0), (x0 + w, y0 + h * .6), (x0 + w / 2, y0 + h), (x0, y0 + h * .6)], fill="white", outline="#333")
+            d.rectangle([x0, y0, x0 + w, y0 + h * .18], fill="#C8102E"); d.rectangle([x0 + w * .45, y0, x0 + w * .55, y0 + h * .9], fill="#C8102E"); d.rectangle([x0, y0 + h * .45, x0 + w, y0 + h * .53], fill="#C8102E")
+        else:
+            for (x, y) in [(.58, .72), (.66, .55), (.7, .82), (.78, .4), (.8, .62), (.86, .22), (.9, .48), (.92, .74), (.95, .3)]:
+                d.polygon(star_pts(W * x, H * y, H * .055), fill="#FCD116")
+    elif code == "hwi":
+        for i in range(8):
+            d.rectangle([0, i * H / 8, W, (i + 1) * H / 8], fill=["white", "#C8102E", "#012169"][i % 3])
+        im.paste(flag("gbr", int(W * .42), int(H / 2)), (0, 0))
+    elif code == "tsi":
+        d.rectangle([0, 0, W, H], fill="#0033A0"); d.rectangle([0, 0, W, H * .2], fill="#00843D"); d.rectangle([0, H * .8, W, H], fill="#00843D")
+        d.rectangle([0, H * .2 - 6, W, H * .2 + 6], fill="black"); d.rectangle([0, H * .8 - 6, W, H * .8 + 6], fill="black")
+        cx, cy = W / 2, H * .45
+        d.chord([cx - H * .2, cy - H * .14, cx + H * .2, cy + H * .14], 180, 360, fill="white"); d.polygon(star_pts(cx, H * .62, H * .09, rot=-90), fill="white")
     return im
 
 
@@ -365,7 +393,7 @@ def ball(code, R, look=(0, 0), mood="normal", acc=None, squash=1.0, eye_scale=1.
     rx, ry = r * (2 - squash) ** .5, r * squash
     # flag sized to ball bbox (slightly wider than tall like real flags)
     fw, fh = int(2 * rx), int(2 * ry)
-    f = flag(code, int(fh * 1.5), fh).resize((fw, fh), Image.LANCZOS) if code in ("usa", "gbr", "kor", "chn", "tur", "pak", "aus", "phl", "bra", "lie", "sgp", "nor", "isl", "auh", "mex", "ott", "sov", "raj", "unb") else flag(code, fw, fh)
+    f = flag(code, int(fh * 1.5), fh).resize((fw, fh), Image.LANCZOS) if code in ("usa", "gbr", "kor", "chn", "tur", "pak", "aus", "phl", "bra", "lie", "sgp", "nor", "isl", "auh", "mex", "ott", "sov", "raj", "unb", "nzl", "fji", "tuv", "hwi") else flag(code, fw, fh)
     flag_full = Image.new("RGB", (Wc, Hc), "white")
     flag_full.paste(f, (int(cx - rx), int(cy - ry)))
     mask = Image.new("L", (Wc, Hc), 0)

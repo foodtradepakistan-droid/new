@@ -37,3 +37,8 @@ cb/ip_*.wav
 cb/ip_info.json
 cb/ip_err.log
 cb/sheet_ip_*.jpg
+cb/au_*.wav
+cb/au_info.json
+cb/au_err.log
+cb/sheet_au*.jpg
+cb/geo/ne50_admin1.geojson

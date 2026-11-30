@@ -67,7 +67,7 @@ function drawStageBalls(sh,t,gyAbs,opts={}){const bs=stageBalls(sh,t);const l=cu
   return bs}
 // ====================================================================== MAP
 const KX=Math.cos((DATA.KLAT||48)*Math.PI/180);
-function camAt(sh,t){const ks=sh.cam.map(k=>({t:cueT(sh,k[0]),x:k[1]*KX,y:-k[2],z:k[3]}));let c=ks[0];for(let i=1;i<ks.length;i++){const k=ks[i];if(t>=k.t){const p=eIO(P(t,k.t,1.6));c={x:lerp(c.x,k.x,p),y:lerp(c.y,k.y,p),z:lerp(c.z,k.z,p)}}}
+function camAt(sh,t){const ks=(V&&sh.camV?sh.camV:sh.cam).map(k=>({t:cueT(sh,k[0]),x:k[1]*KX,y:-k[2],z:k[3]}));let c=ks[0];for(let i=1;i<ks.length;i++){const k=ks[i];if(t>=k.t){const p=eIO(P(t,k.t,1.6));c={x:lerp(c.x,k.x,p),y:lerp(c.y,k.y,p),z:lerp(c.z,k.z,p)}}}
   const drift=1+.03*P(t,sh.s,sh.e-sh.s);return {x:c.x,y:c.y,z:c.z*drift}}
 let CAM;function S(lon,lat){const sc=(V?W/22:W/38)*CAM.z;return [W/2+(lon*KX-CAM.x)*sc,H*.48+(-lat-CAM.y)*sc]}
 function SX(x,y){const sc=(V?W/22:W/38)*CAM.z;return [W/2+(x-CAM.x)*sc,H*.48+(y-CAM.y)*sc]}
@@ -86,8 +86,13 @@ function centroid(isos){let sx=0,sy=0,n=0;isos.forEach(i=>(GEO[i]||[]).forEach(r
 function drawMap(sh,t){CAM=camAt(sh,t);
   const sg=ctx.createLinearGradient(0,0,0,H);sg.addColorStop(0,'#1d3a52');sg.addColorStop(1,'#10263a');ctx.fillStyle=sg;ctx.fillRect(0,0,W,H);
   ctx.save();ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=2;for(let i=0;i<40;i++){const y=(i*53+t*8)%H,x=(i*97)%W;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+40,y);ctx.stroke()}ctx.restore();
-  for(const iso in GEO){const [col,fl]=isoColor(sh,iso,t);ctx.fillStyle=col;ctx.strokeStyle='rgba(25,18,10,.75)';ctx.lineWidth=Math.max(1.2,1.6*Math.sqrt(CAM.z));
+  if(window.MAP_HQ){const og=ctx.createRadialGradient(W*.5,H*.4,0,W*.5,H*.5,Math.max(W,H)*.8);og.addColorStop(0,'#1f5a86');og.addColorStop(1,'#0a1e33');ctx.fillStyle=og;ctx.fillRect(0,0,W,H);
+    ctx.save();ctx.strokeStyle='rgba(255,255,255,.06)';ctx.lineWidth=1.5;for(let lo=-180;lo<=180;lo+=10){const [x]=S(lo,0);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let la=-80;la<=80;la+=10){const [,y]=S(0,la);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}ctx.restore();
+    ctx.save();ctx.translate(7,9);ctx.fillStyle='rgba(0,0,0,.35)';for(const iso in GEO){const [col]=isoColor(sh,iso,t);if(!col)continue;for(const ring of GEO[iso]){ctx.beginPath();ring.forEach((p,i)=>{const [x,y]=SX(p[0],p[1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fill()}}ctx.restore();
+    ctx.save();ctx.strokeStyle='rgba(140,210,255,.22)';ctx.lineWidth=14;ctx.lineJoin='round';for(const iso in GEO){const [col]=isoColor(sh,iso,t);if(!col)continue;for(const ring of GEO[iso]){ctx.beginPath();ring.forEach((p,i)=>{const [x,y]=SX(p[0],p[1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.stroke()}}ctx.restore()}
+  for(const iso in GEO){const [col,fl]=isoColor(sh,iso,t);if(!col)continue;ctx.fillStyle=col;ctx.strokeStyle='rgba(25,18,10,.75)';ctx.lineWidth=Math.max(1.2,1.6*Math.sqrt(CAM.z));
     for(const ring of GEO[iso]){ctx.beginPath();ring.forEach((p,i)=>{const [x,y]=SX(p[0],p[1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fill();ctx.stroke();if(fl>0){ctx.fillStyle=`rgba(255,255,255,${fl*.5})`;ctx.fill();ctx.fillStyle=col}}}
+  if(window.MAP_HQ){ctx.save();ctx.globalCompositeOperation='soft-light';const lg=ctx.createLinearGradient(0,0,W,H);lg.addColorStop(0,'rgba(255,255,255,.35)');lg.addColorStop(1,'rgba(0,0,0,.35)');ctx.fillStyle=lg;ctx.fillRect(0,0,W,H);ctx.restore()}
   if(window.MAP_EXTRA)MAP_EXTRA(sh,t);
   // births labels
   (sh.births||[]).forEach(b=>{const tc=cueT(sh,b[1]);const q=P(t,tc,.35);if(q<=0)return;const [cx,cy]=centroid(b[0].split('+'));const [x,y]=SX(cx,cy);txt(b[2],x,y,fitSize(b[2],V?34:32,W*.4),WHITE,{sw:7,scale:eB(q)})});
