@@ -204,6 +204,13 @@ def flag(code, W, H):
     elif code == "bgd":
         d.rectangle([0, 0, W, H], fill="#006A4E")
         r = H * .3; cx = W * .45; d.ellipse([cx - r, H / 2 - r, cx + r, H / 2 + r], fill="#F42A41")
+    elif code == "grc":
+        for i in range(9):
+            d.rectangle([0, i * H / 9, W, (i + 1) * H / 9], fill="#0D5EAF" if i % 2 == 0 else "white")
+        d.rectangle([0, 0, H * 5 / 9, H * 5 / 9], fill="#0D5EAF"); d.rectangle([H * 2 / 9, 0, H * 3 / 9, H * 5 / 9], fill="white"); d.rectangle([0, H * 2 / 9, H * 5 / 9, H * 3 / 9], fill="white")
+    elif code == "aut":
+        for i, c in enumerate(["#ED2939", "white", "#ED2939"]):
+            d.rectangle([0, i * H / 3, W, (i + 1) * H / 3], fill=c)
     elif code == "abo":
         d.rectangle([0, 0, W, H / 2], fill="#000000"); d.rectangle([0, H / 2, W, H], fill="#CC0000")
         r = H * .25; d.ellipse([W / 2 - r, H / 2 - r, W / 2 + r, H / 2 + r], fill="#FFD200")
@@ -377,6 +384,15 @@ def accessory(d, img, kind, R, cx, cy, look=(0, 0)):
         d.ellipse([cx - R * 1.35, cy - R * 1.0, cx + R * 1.35, cy - R * .66], fill="#d9a441", outline="black", width=lw)
         d.chord([cx - R * .55, cy - R * 1.6, cx + R * .55, cy - R * .7], 180, 360, fill="#e7b552", outline="black", width=lw)
         d.rectangle([cx - R * .55, cy - R * 1.0, cx + R * .55, cy - R * .9], fill="#b5402b")
+    elif kind == "wig":
+        for k in range(9):
+            a = math.pi * (1.05 + .9 * k / 8)
+            x, y = cx + math.cos(a) * R * .92, cy - R * .25 + math.sin(a) * R * .78
+            d.ellipse([x - R * .2, y - R * .2, x + R * .2, y + R * .2], fill="#f4f1e8", outline="#9a9488", width=max(1, lw // 2))
+        for side in (-1, 1):
+            for k in range(4):
+                x, y = cx + side * R * 1.0, cy - R * .2 + k * R * .25
+                d.ellipse([x - R * .17, y - R * .15, x + R * .17, y + R * .15], fill="#f4f1e8", outline="#9a9488", width=max(1, lw // 2))
     elif kind == "cap":
         d.chord([cx - R * .8, cy - R * 1.15, cx + R * .8, cy - R * .45], 180, 360, fill="#2d3e2a", outline="black", width=lw)
         d.polygon([(cx + R * .2, cy - R * .8), (cx + R * 1.15, cy - R * .78), (cx + R * 1.05, cy - R * .7), (cx + R * .2, cy - R * .7)], fill="#1f2b1d", outline="black")
