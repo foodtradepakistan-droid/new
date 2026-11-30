@@ -4,7 +4,7 @@ Audience: 🇦🇺 Australia (main) · 🇺🇸 USA · 🇵🇭 Philippines
 ## Files
 | File | Use |
 |---|---|
-| `Australia_Explained_16x9.mp4` | Main YouTube upload (7:20) |
+| `Australia_Explained_16x9.mp4` | Main YouTube upload (6:57) |
 | `Australia_Explained_9x16.mp4` | TikTok / Reels / Facebook |
 | `Thumb_AU_A_WhyUKFlag.jpg` | Test A: "WHY IS THIS ON OUR FLAG?" (the hook question) |
 | `Thumb_AU_B_EmuWar.jpg` | Test B: "THE ARMY LOST TO BIRDS?!" (comedy) |
@@ -21,17 +21,17 @@ Audience: 🇦🇺 Australia (main) · 🇺🇸 USA · 🇵🇭 Philippines
 Why does Australia have the British Union Jack on its flag? The countryballs explain, plus the history of Australia from the First Australians (60,000+ years) to convicts, the gold rush, Federation, the ANZACs… and the Emu War of 1932 that the army LOST 🐦🇦🇺
 
 ⏱️ CHAPTERS
-0:00 Why is the UK flag on Australia’s flag?
-0:25 Ch.1 The first Australians (60,000+ years)
-0:54 Ch.2 Dutch explorers & Captain Cook
-1:25 Ch.3 The First Fleet & convicts (1788)
-2:12 Ch.4 Gold rush & Federation (1901)
-2:45 Ch.5 THE FLAG EXPLAINED
-4:15 Ch.6 Anzacs & WW2
-4:49 Ch.7 The Emu War 🐦
-5:25 Ch.8 Modern Australia
-6:05 Ch.9 10 mind-blowing facts
-6:56 Keep the flag or change it?
+0:00 Why is the UK flag on Australia's flag?
+0:17 Ch.1 The first Australians (60,000+ years)
+0:44 Ch.2 Dutch explorers & Captain Cook
+1:15 Ch.3 The First Fleet & convicts (1788)
+2:00 Ch.4 Gold rush & Federation (1901)
+2:32 Ch.5 THE FLAG EXPLAINED
+3:59 Ch.6 Anzacs & WW2
+4:32 Ch.7 The Emu War 🐦
+5:06 Ch.8 Modern Australia
+5:45 Ch.9 10 mind-blowing facts
+6:34 Keep the flag or change it?
 
 🇦🇺 Quick answer: the Union Jack is there because Australia began as six British colonies. When they united in 1901, a public design competition (32,823 entries!) produced a flag that honored that British link. The 7-point Commonwealth Star stands for the 6 states + territories, and the Southern Cross for the southern sky. Australia is still a constitutional monarchy, and a 1999 referendum to become a republic was rejected (about 55% No).
 

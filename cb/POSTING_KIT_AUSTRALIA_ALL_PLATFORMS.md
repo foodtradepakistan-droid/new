@@ -3,14 +3,14 @@
 ## 📦 Files
 | File | Format | Use |
 |---|---|---|
-| `Australia_Explained_16x9.mp4` | 1920×1080, 7:20 | YouTube main video, Facebook (feed video) |
-| `Australia_Explained_9x16.mp4` | 1080×1920, 7:20 | TikTok, Facebook vertical, Instagram (long video post) |
-| `Australia_Flag_Explained_Short_9x16.mp4` | 1080×1920, ~2:03 | YouTube Shorts, Instagram Reels, Facebook Reels, X (all have 3-min Reel/Short limits) |
+| `Australia_Explained_16x9.mp4` | 1920×1080, 6:57 | YouTube main video, Facebook (feed video) |
+| `Australia_Explained_9x16.mp4` | 1080×1920, 6:57 | TikTok, Facebook vertical, Instagram (long video post) |
+| `Australia_Flag_Explained_Short_9x16.mp4` | 1080×1920, ~1:53 | YouTube Shorts, Instagram Reels, Facebook Reels, X (all have 3-min Reel/Short limits) |
 | `Thumb_AU_A_WhyUKFlag.jpg` / `Thumb_AU_B_EmuWar.jpg` / `Thumb_AU_C_Story.jpg` | 1280×720 | YouTube thumbnail A/B/C |
 | `Cover_AU_A_WhyUKFlag_9x16.jpg` / `Cover_AU_B_EmuWar_9x16.jpg` / `Cover_AU_C_Story_9x16.jpg` | 1080×1920 | TikTok / Reels / Shorts covers A/B/C |
 | `Australia_Explained.srt` | captions | YouTube subtitles, Facebook captions |
 
-> **Which video goes where?** YouTube Shorts and Instagram/Facebook **Reels** max out at **3 minutes**, so use the **2-minute flag cut** there. TikTok takes the **full 7:20 vertical**.
+> **Which video goes where?** YouTube Shorts and Instagram/Facebook **Reels** max out at **3 minutes**, so use the **2-minute flag cut** there. TikTok takes the **full 6:57 vertical**.
 
 ---
 
@@ -40,16 +40,16 @@ Why does Australia have the British Union Jack on its flag? The countryballs exp
 
 ⏱️ CHAPTERS
 0:00 Why is the UK flag on Australia's flag?
-0:25 Ch.1 The first Australians (60,000+ years)
-0:54 Ch.2 Dutch explorers & Captain Cook
-1:25 Ch.3 The First Fleet & convicts (1788)
-2:12 Ch.4 Gold rush & Federation (1901)
-2:45 Ch.5 THE FLAG EXPLAINED
-4:15 Ch.6 Anzacs & WW2
-4:49 Ch.7 The Emu War 🐦
-5:25 Ch.8 Modern Australia
-6:05 Ch.9 10 mind-blowing facts
-6:56 Keep the flag or change it?
+0:17 Ch.1 The first Australians (60,000+ years)
+0:44 Ch.2 Dutch explorers & Captain Cook
+1:15 Ch.3 The First Fleet & convicts (1788)
+2:00 Ch.4 Gold rush & Federation (1901)
+2:32 Ch.5 THE FLAG EXPLAINED
+3:59 Ch.6 Anzacs & WW2
+4:32 Ch.7 The Emu War 🐦
+5:06 Ch.8 Modern Australia
+5:45 Ch.9 10 mind-blowing facts
+6:34 Keep the flag or change it?
 
 🇦🇺 QUICK ANSWER: The Union Jack is on the flag because Australia began as six British colonies. When they united in 1901, a public competition (32,823 entries!) produced a flag honoring that British link. The 7-point Commonwealth Star = 6 states + territories; the Southern Cross = the southern sky. Australia is still a constitutional monarchy, and a 1999 republic referendum was rejected (~55% No). The Aboriginal and Torres Strait Islander flags have also been official flags since 1995.
 
@@ -120,7 +120,7 @@ Full countryball story on YouTube (link in bio) 🔗
 Which flag is your favourite? 👇
 #australia #countryballs #aboriginalflag #history #flags
 ```
-**Full video:** Instagram favours Reels under 3 minutes, so put the full 7:20 on YouTube and link it in your bio. Hashtags: **3–5 max** (Instagram now caps posts at about 5).
+**Full video:** Instagram favours Reels under 3 minutes, so put the full 6:57 on YouTube and link it in your bio. Hashtags: **3–5 max** (Instagram now caps posts at about 5).
 
 ---
 
@@ -150,7 +150,7 @@ Did you know about the Emu War? 👇
 ---
 
 ## 🐦 X (Twitter)
-Free accounts can post videos up to **2:20**, so use the **2-min flag cut**.
+Free accounts can post videos up to **2:20**, so use the **1:53 flag cut**.
 **A/B:** post A in the morning (AEST) and B the next evening, then compare **views and reposts**.
 - A: `Why is the UK flag on Australia's flag? 🇬🇧🇦🇺 Here's the 2-minute answer, told by countryballs 👇 #Australia #Flags`
 - B: `Australia's flag was chosen from 32,823 entries… and 5 people sent almost the same design 🤯🇦🇺 #Australia #History`
