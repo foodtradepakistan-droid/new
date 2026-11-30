@@ -59,8 +59,8 @@ function ball(code,x,y,R,o={},t=0){
 function bubble(s,x,y,w,tx,ty,p,size,o={}){if(p<=0)return;const lines=wrap(s,size,w-56);{const mw=Math.max(...lines.map(q=>tw(q,size,'X')))+70;if(mw<w){w=mw;x=cl(tx-w/2,24,W-w-24)}}const h=lines.length*size*1.22+40;
   ctx.save();const sc=eB(cl(p*1.0));ctx.translate(tx,ty);ctx.scale(sc,sc);ctx.translate(-tx,-ty);
   const bx=cl(tx-40,x+30,x+w-110);ctx.lineJoin='round';
-  ctx.beginPath();ctx.moveTo(bx,y+h-4);ctx.lineTo(tx,ty);ctx.lineTo(bx+70,y+h-4);ctx.fillStyle='#fff';ctx.strokeStyle='#000';ctx.lineWidth=6;ctx.stroke();ctx.fill();
-  rr(x,y,w,h,34,'#fff','#000',6);ctx.beginPath();ctx.moveTo(bx+3,y+h-6);ctx.lineTo(tx,ty);ctx.lineTo(bx+67,y+h-6);ctx.fill();
+  const ey=ty<y?y+4:y+h-4,ey2=ty<y?y+6:y+h-6;ctx.beginPath();ctx.moveTo(bx,ey);ctx.lineTo(tx,ty);ctx.lineTo(bx+70,ey);ctx.fillStyle='#fff';ctx.strokeStyle='#000';ctx.lineWidth=6;ctx.stroke();ctx.fill();
+  rr(x,y,w,h,34,'#fff','#000',6);ctx.beginPath();ctx.moveTo(bx+3,ey2);ctx.lineTo(tx,ty);ctx.lineTo(bx+67,ey2);ctx.fill();
   // typewriter by word reveal count
   let shown=o.nw??999,k=0;
   lines.forEach((ln,i)=>{const ws=ln.split(' ');let s2=[];for(const w of ws){if(k<shown)s2.push(w);k++}
@@ -72,11 +72,11 @@ function lineBubble(l,t,x,y,w,tx,ty,size){const p=P(t,l.start-.12,.25)*(1-P(t,l.
 function chunks(l){if(l._ch)return l._ch;const out=[];let cur=[];l.words.forEach((w,i)=>{cur.push(w);const brk=/[.,!?:…]$/.test(w.w)||cur.length>=(V?3:4);if(brk){out.push(cur);cur=[]}});if(cur.length)out.push(cur);l._ch=out;return out}
 function captions(t){const l=curLine(t);if(!l||l.spk!=='n')return;const ch=chunks(l);let c=null;
   for(const k of ch)if(t>=k[0].t-.06)c=k;if(!c)return;const last=c[c.length-1];if(t>last.e+.5&&c===ch[ch.length-1])return;
-  const size=V?78:72,y=window.CAPY||(V?H*.8:H*.885);const s=c.map(q=>q.w.toUpperCase()).join(' ');const sz=fitSize(s,size,W*.86);const gapX=sz*.22;
+  const size=V?78:72,y=window.CAPY||(V?H*.8:H*.885);const s=c.map(q=>q.w.toUpperCase()).join(' ');const sz=fitSize(s,size,W*.86);const gapX=sz*.3;
   let x=W/2-(tw(s,sz)+gapX*(c.length-1))/2;const pop=eB(P(t,c[0].t-.06,.16));
   ctx.save();ctx.translate(W/2,y);ctx.scale(.85+.15*pop,.85+.15*pop);ctx.translate(-W/2,-y);
   c.forEach(q=>{const S=q.w.toUpperCase();const on=t>=q.t-.03;const act=on&&t<q.e+.05;const ww=tw(S+' ',sz)+gapX;
-    txt(S,x+tw(S,sz)/2,y,sz,act?GOLD:on?WHITE:'rgba(255,255,255,.55)',{sw:sz*.2,scale:act?1.08:1});x+=ww});ctx.restore()}
+    txt(S,x+tw(S,sz)/2,y,sz,act?GOLD:on?WHITE:'rgba(255,255,255,.55)',{sw:sz*.2,scale:act?1.03:1});x+=ww});ctx.restore()}
 // ======================= icons (side-view silhouettes) =======================
 function icon(k,x,y,s,col='#fff',t=0){ctx.save();ctx.translate(x,y);ctx.scale(s/100,s/100);ctx.fillStyle=col;ctx.strokeStyle=col;ctx.lineJoin='round';ctx.lineCap='round';
  const poly=(p)=>{ctx.beginPath();p.forEach(([a,b],i)=>i?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.closePath();ctx.fill()};
