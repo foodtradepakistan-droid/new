@@ -188,6 +188,22 @@ def flag(code, W, H):
     elif code == "sov":
         d.rectangle([0, 0, W, H], fill="#C8102E")
         d.polygon(star_pts(W * .22, H * .25, H * .1), fill="#FFD700")
+    elif code == "raj":
+        d.rectangle([0, 0, W, H], fill="#C8102E")
+        uj = flag("gbr", int(W / 2), int(H / 2)); im.paste(uj, (0, 0))
+        cx, cy, r = W * .74, H * .55, H * .2
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill="#0b2a6b", outline="#d4af37", width=max(2, int(H * .02)))
+        d.polygon(star_pts(cx, cy, r * .7), fill="#ffffff")
+    elif code == "unb":
+        d.rectangle([0, 0, W, H], fill="#4B92DB")
+        cx, cy, r = W / 2, H / 2, H * .28
+        for k in (1, .66, .33):
+            d.ellipse([cx - r * k, cy - r * k, cx + r * k, cy + r * k], outline="white", width=max(2, int(H * .018)))
+        d.line([cx - r, cy, cx + r, cy], fill="white", width=max(2, int(H * .015))); d.line([cx, cy - r, cx, cy + r], fill="white", width=max(2, int(H * .015)))
+        d.arc([cx - r * 1.35, cy - r * 1.35, cx + r * 1.35, cy + r * 1.35], 30, 150, fill="white", width=max(3, int(H * .03)))
+    elif code == "bgd":
+        d.rectangle([0, 0, W, H], fill="#006A4E")
+        r = H * .3; cx = W * .45; d.ellipse([cx - r, H / 2 - r, cx + r, H / 2 + r], fill="#F42A41")
     return im
 
 
@@ -349,7 +365,7 @@ def ball(code, R, look=(0, 0), mood="normal", acc=None, squash=1.0, eye_scale=1.
     rx, ry = r * (2 - squash) ** .5, r * squash
     # flag sized to ball bbox (slightly wider than tall like real flags)
     fw, fh = int(2 * rx), int(2 * ry)
-    f = flag(code, int(fh * 1.5), fh).resize((fw, fh), Image.LANCZOS) if code in ("usa", "gbr", "kor", "chn", "tur", "pak", "aus", "phl", "bra", "lie", "sgp", "nor", "isl", "auh", "mex", "ott", "sov") else flag(code, fw, fh)
+    f = flag(code, int(fh * 1.5), fh).resize((fw, fh), Image.LANCZOS) if code in ("usa", "gbr", "kor", "chn", "tur", "pak", "aus", "phl", "bra", "lie", "sgp", "nor", "isl", "auh", "mex", "ott", "sov", "raj", "unb") else flag(code, fw, fh)
     flag_full = Image.new("RGB", (Wc, Hc), "white")
     flag_full.paste(f, (int(cx - rx), int(cy - ry)))
     mask = Image.new("L", (Wc, Hc), 0)

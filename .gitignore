@@ -33,3 +33,7 @@ cb/ww1_info.json
 cb/ww1_err.log
 cb/sheet_ww1_*.jpg
 cb/geo/ne50.geojson
+cb/ip_*.wav
+cb/ip_info.json
+cb/ip_err.log
+cb/sheet_ip_*.jpg
