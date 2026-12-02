@@ -226,6 +226,28 @@ def flag(code, W, H):
     elif code == "chl":
         d.rectangle([0, 0, W, H / 2], fill="white"); d.rectangle([0, H / 2, W, H], fill="#D52B1E"); d.rectangle([0, 0, H / 2, H / 2], fill="#0039A6")
         d.polygon(star_pts(H / 4, H / 4, H * .12), fill="white")
+    elif code in ("irn", "irp"):
+        d.rectangle([0, 0, W, H / 3], fill="#239F40"); d.rectangle([0, H / 3, W, 2 * H / 3], fill="white"); d.rectangle([0, 2 * H / 3, W, H], fill="#DA0000")
+        if code == "irn":
+            for i in range(11):
+                x0 = W * (.03 + i * .09)
+                for yy in (H / 3 - H * .035, 2 * H / 3 + H * .01):
+                    d.rectangle([x0, yy, x0 + W * .05, yy + H * .025], fill="white"); d.rectangle([x0 + W * .02, yy - H * .015 if yy < H / 2 else yy, x0 + W * .028, yy + H * .04], fill="white")
+            cx, cy, r = W / 2, H / 2, H * .12
+            d.arc([cx - r, cy - r, cx + r, cy + r], 120, 420, fill="#DA0000", width=max(2, int(H * .03)))
+            d.arc([cx - r * .6, cy - r * .9, cx + r * .6, cy + r * .9], 100, 440, fill="#DA0000", width=max(2, int(H * .022)))
+            d.rectangle([cx - H * .012, cy - r * 1.05, cx + H * .012, cy + r * .9], fill="#DA0000")
+        else:
+            cx, cy = W / 2, H / 2; r = H * .07
+            for k in range(16):
+                a_ = math.radians(k * 22.5); d.line([cx + W * .06 + math.cos(a_) * r, cy - H * .08 + math.sin(a_) * r, cx + W * .06 + math.cos(a_) * r * 1.6, cy - H * .08 + math.sin(a_) * r * 1.6], fill="#e8a317", width=max(2, int(H * .012)))
+            d.ellipse([cx + W * .06 - r, cy - H * .08 - r, cx + W * .06 + r, cy - H * .08 + r], fill="#f2b31a")
+            d.polygon([(cx - W * .12, cy + H * .1), (cx - W * .1, cy - H * .02), (cx + W * .02, cy - H * .02), (cx + W * .05, cy - H * .07), (cx + W * .09, cy - H * .02), (cx + W * .09, cy + H * .1), (cx + W * .06, cy + H * .1), (cx + W * .05, cy + H * .04), (cx - W * .08, cy + H * .04), (cx - W * .09, cy + H * .1)], fill="#c8901a")
+            d.line([cx - W * .11, cy - H * .12, cx - W * .1, cy + H * .02], fill="#888", width=max(2, int(H * .015)))
+    elif code == "irq":
+        d.rectangle([0, 0, W, H / 3], fill="#CE1126"); d.rectangle([0, H / 3, W, 2 * H / 3], fill="white"); d.rectangle([0, 2 * H / 3, W, H], fill="black")
+        for i, (x, w_) in enumerate([(.3, .08), (.42, .05), (.5, .1), (.64, .06)]):
+            d.rectangle([W * x, H * .44, W * (x + w_), H * .48], fill="#007A3D"); d.rectangle([W * (x + w_ * .5), H * .38, W * (x + w_ * .5) + H * .03, H * .48], fill="#007A3D")
     elif code == "aut":
         for i, c in enumerate(["#ED2939", "white", "#ED2939"]):
             d.rectangle([0, i * H / 3, W, (i + 1) * H / 3], fill=c)
