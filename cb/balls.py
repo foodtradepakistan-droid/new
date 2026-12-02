@@ -208,6 +208,13 @@ def flag(code, W, H):
         for i in range(9):
             d.rectangle([0, i * H / 9, W, (i + 1) * H / 9], fill="#0D5EAF" if i % 2 == 0 else "white")
         d.rectangle([0, 0, H * 5 / 9, H * 5 / 9], fill="#0D5EAF"); d.rectangle([H * 2 / 9, 0, H * 3 / 9, H * 5 / 9], fill="white"); d.rectangle([0, H * 2 / 9, H * 5 / 9, H * 3 / 9], fill="white")
+    elif code == "esp":
+        d.rectangle([0, 0, W, H], fill="#AA151B"); d.rectangle([0, H / 4, W, H * 3 / 4], fill="#F1BF00")
+    elif code == "brg":
+        d.rectangle([0, 0, W, H], fill="#7a2414"); d.rectangle([0, H * .7, W, H * .84], fill="#d9a441"); d.rectangle([0, H * .84, W, H], fill="#1a0d06")
+        for i in range(18):
+            x0 = (i + .5) * W / 18; d.polygon([(x0, H * .72), (x0 + W * .022, H * .77), (x0, H * .82), (x0 - W * .022, H * .77)], fill="#1a0d06")
+        d.rectangle([0, H * .9, W, H * .92], fill="#d9a441")
     elif code == "aut":
         for i, c in enumerate(["#ED2939", "white", "#ED2939"]):
             d.rectangle([0, i * H / 3, W, (i + 1) * H / 3], fill=c)
@@ -349,6 +356,11 @@ def accessory(d, img, kind, R, cx, cy, look=(0, 0)):
     elif kind == "headband":
         d.rectangle([cx - R * .97, cy - R * .62, cx + R * .97, cy - R * .44], fill="white", outline="black", width=max(1, lw // 2))
         d.ellipse([cx - R * .08, cy - R * .6, cx + R * .08, cy - R * .46], fill="#BC002D")
+    elif kind == "putong":
+        d.rectangle([cx - R * .97, cy - R * .66, cx + R * .97, cy - R * .46], fill="#c8202a", outline="black", width=max(1, lw // 2))
+        d.line([cx - R * .95, cy - R * .56, cx + R * .95, cy - R * .56], fill="#f0c040", width=max(2, int(R * .03)))
+        d.polygon([(cx + R * .9, cy - R * .6), (cx + R * 1.25, cy - R * .82), (cx + R * 1.18, cy - R * .5)], fill="#c8202a", outline="black")
+        d.polygon([(cx + R * .9, cy - R * .52), (cx + R * 1.3, cy - R * .42), (cx + R * 1.1, cy - R * .28)], fill="#c8202a", outline="black")
     elif kind == "chef":
         d.ellipse([cx - R * .55, cy - R * 1.45, cx + R * .55, cy - R * .85], fill="white", outline="black", width=lw)
         d.rectangle([cx - R * .42, cy - R * 1.0, cx + R * .42, cy - R * .78], fill="white", outline="black", width=lw)
