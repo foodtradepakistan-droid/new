@@ -215,6 +215,17 @@ def flag(code, W, H):
         for i in range(18):
             x0 = (i + .5) * W / 18; d.polygon([(x0, H * .72), (x0 + W * .022, H * .77), (x0, H * .82), (x0 - W * .022, H * .77)], fill="#1a0d06")
         d.rectangle([0, H * .9, W, H * .92], fill="#d9a441")
+    elif code == "rom":
+        d.rectangle([0, 0, W, H], fill="#7a0a14"); d.rectangle([0, H * .9, W, H], fill="#d9a441")
+        from PIL import ImageFont
+        f = ImageFont.truetype('/usr/share/fonts/opentype/inter/InterDisplay-Black.otf', int(H * .16))
+        d.text((W / 2, H * .76), "SPQR", font=f, fill="#f2c94c", anchor="mm")
+    elif code == "per":
+        for i, c in enumerate(["#D91023", "white", "#D91023"]):
+            d.rectangle([i * W / 3, 0, (i + 1) * W / 3, H], fill=c)
+    elif code == "chl":
+        d.rectangle([0, 0, W, H / 2], fill="white"); d.rectangle([0, H / 2, W, H], fill="#D52B1E"); d.rectangle([0, 0, H / 2, H / 2], fill="#0039A6")
+        d.polygon(star_pts(H / 4, H / 4, H * .12), fill="white")
     elif code == "aut":
         for i, c in enumerate(["#ED2939", "white", "#ED2939"]):
             d.rectangle([0, i * H / 3, W, (i + 1) * H / 3], fill=c)
@@ -371,6 +382,14 @@ def accessory(d, img, kind, R, cx, cy, look=(0, 0)):
         for k in range(5):
             x = cx - R * .9 + k * R * .45; y0 = cy - R * .72
             d.line([x, y0, x, y0 + R * .28], fill="#333", width=max(1, lw // 2)); d.ellipse([x - R * .04, y0 + R * .26, x + R * .04, y0 + R * .36], fill="#c9a26b", outline="black")
+    elif kind == "laurel":
+        for sd in (-1, 1):
+            for k in range(6):
+                ang = math.radians(196 + k * 13) if sd < 0 else math.radians(344 - k * 13)
+                lx, ly = cx + math.cos(ang) * R * 1.02, cy + math.sin(ang) * R * 1.02
+                rot = ang + (math.pi / 2 if sd < 0 else -math.pi / 2)
+                pts = [(lx + math.cos(rot) * R * .2 * u - math.sin(rot) * R * .08 * v, ly + math.sin(rot) * R * .2 * u + math.cos(rot) * R * .08 * v) for u, v in [(-1, 0), (0, 1), (1, 0), (0, -1)]]
+                d.polygon(pts, fill="#6f9a2a" if k % 2 else "#8fb83a", outline="black")
     elif kind == "crown":
         y = cy - R * .82
         d.polygon([(cx - R * .5, y), (cx - R * .55, y - R * .45), (cx - R * .25, y - R * .2), (cx, y - R * .55), (cx + R * .25, y - R * .2), (cx + R * .55, y - R * .45), (cx + R * .5, y)], fill="#FFD83D", outline="black")
