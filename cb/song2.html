@@ -198,6 +198,7 @@ function render(t){const sec=secAt(t);const two=sec.name==='chorus2';const cam=(
  ctx.save();ctx.translate(W/2,H/2);ctx.scale(cam,cam);ctx.translate(-W/2,-H/2);
  if(sec.name==='intro')sceneIntro(t,sec);else if(sec.name==='verse')sceneVerse(t,sec);else if(sec.name==='pre')scenePre(t,sec);else if(sec.name==='bridge')sceneBridge(t,sec);else if(sec.name==='outro')sceneOutro(t,sec);else sceneChorus(t,sec,two);
  adlibs(t);ctx.restore();lyrics(t);wipe(t);
+ if(Q.get('s')==='hook'&&t<6.05){const k=P(t,2.56,.2),o=1-P(t,5.7,.3);ctx.save();ctx.globalAlpha=o;bigTxt('CAN YOU NAME',W/2,H*(V?.1:.1),(V?88:96)*U,WHITE,-.03,eB(k));bigTxt('ALL 32? 🤔',W/2,H*(V?.17:.2),(V?120:130)*U,GOLD,.02,eB(P(t,2.75,.2))*(1+.05*pulse(t)));ctx.restore()}
  const vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.45,W/2,H/2,Math.max(W,H)*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.25)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
  const fi=1-P(t,0,.5),fo=P(t,S.end-1.5,1.4);if(fi>0||fo>0){ctx.fillStyle=`rgba(0,0,0,${Math.max(fi,fo)})`;ctx.fillRect(0,0,W,H)}}
 window.render=render;let FOK=false;Promise.all([document.fonts.load('40px B'),document.fonts.load('40px X')]).then(()=>{FOK=true});window.READY=()=>FOK;
