@@ -178,7 +178,7 @@ def main():
                 ni += 1
             render_word(w, ns, lead, None, prev)
             if L["kind"] == "chorus":
-                render_word(w, [(a + .012, b, c) for a, b, c in ns], dbl, None, prev, detune=0.004)
+                render_word(w, ns, dbl, None, prev, detune=0.0025)
                 hn = [(a, b, third_above(c)) for a, b, c in ns]
                 render_word(w, hn, harm, None, third_above(prev) if prev else None, harm=True)
             prev = ns[-1][2]

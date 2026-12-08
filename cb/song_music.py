@@ -148,10 +148,14 @@ for b, ch in enumerate(chords):
         if rel >= 2:
             for i in range(4): add(drums, K, t0 + i * BEAT, .7 if rel == 3 else .5)
     elif name == "verse":
-        for i in (0, 1.5, 2.5) if rel % 2 else (0, 2, 2.5):
-            add(drums, K, t0 + i * BEAT, .9)
-        for i in (1, 3): add(drums, S_, t0 + i * BEAT, .55); add(drums, C_, t0 + i * BEAT, .35)
-        for i in range(8): add(drums, H_, t0 + i * BEAT / 2, .22 if i % 2 else .3)
+        for i in (0, 1.75, 2.5) if rel % 2 else (0, .75, 2, 2.5):
+            add(drums, K, t0 + i * BEAT, .95)
+        for i in (1, 3): add(drums, S_, t0 + i * BEAT, .6); add(drums, C_, t0 + i * BEAT, .45)
+        add(drums, S_, t0 + 3.75 * BEAT, .12)
+        for i in range(16):
+            sw = .025 if i % 2 else 0  # light swing on the 16ths
+            add(drums, H_, t0 + i * BEAT / 4 + sw, (.26, .1, .18, .12)[i % 4])
+        add(drums, OH, t0 + 3.5 * BEAT, .18)
         if last_bar_of_sec:
             for i in range(8): add(drums, S_, t0 + 2 * BEAT + i * BEAT / 4, .2 + .05 * i)
     elif name == "chorus":
@@ -168,10 +172,15 @@ for b, ch in enumerate(chords):
     # ---- bass
     if name in ("verse", "chorus") or (name == "outro" and rel < 2) or (name == "intro" and rel >= 2):
         step = BEAT / 2
-        for i in range(8):
-            m = 36 + root if root < 7 else 24 + root
-            if name == "chorus" and i % 2: m += 12
-            add(bass, bass_note(m, step * .9), t0 + i * step, .55)
+        m0 = 36 + root if root < 7 else 24 + root
+        if name == "verse":
+            pat = [(0, 0, .75), (.75, 0, .25), (1.5, 12, .25), (2, 0, .5), (2.75, 0, .25), (3.25, 12, .25), (3.5, 7, .4)]
+        elif name == "chorus":
+            pat = [(i * .5, 12 if i % 2 else 0, .4) for i in range(8)]
+        else:
+            pat = [(i * .5, 0, .45) for i in range(8)]
+        for (pos, iv, dl) in pat:
+            add(bass, bass_note(m0 + iv, dl * BEAT), t0 + pos * BEAT, .6)
     if name == "outro" and rel >= 2:
         add(bass, bass_note(31, BAR * 2), t0 if rel == 2 else -10, .5)
     # ---- pads
@@ -191,6 +200,10 @@ for b, ch in enumerate(chords):
         for i in range(16 if name == "chorus" else 8):
             st = BEAT / 4 if name == "chorus" else BEAT / 2
             add(keys, pluck(arp[i % 8] + 12, st * 1.5), t0 + i * st, .13 if name == "chorus" else .17)
+    if name == "chorus":
+        for i in range(4):
+            for m in tri:
+                add(keys, pluck(m + 12, BEAT * .4) * 1.0, t0 + i * BEAT + BEAT / 2, .12)
     # ---- fx
     if last_bar_of_sec and name in ("intro", "verse"):
         nxt = sec_of(b + 1)
@@ -224,10 +237,13 @@ def ir(sec_, decay):
     return rng.normal(0, 1, n) * np.exp(-t * decay) * .02
 
 
-IR_L, IR_R = ir(2.2, 3.2), ir(2.2, 3.2)
+IR_L, IR_R = ir(0.9, 7.0), ir(0.9, 7.0)
+PRE = int(.025 * SR)
 
 
 def verb(x):
+    x = lp(hp(x, 350), 6500)
+    x = np.concatenate([np.zeros(PRE), x])[:N]
     return fftconvolve(x, IR_L)[:N], fftconvolve(x, IR_R)[:N]
 
 
@@ -238,42 +254,42 @@ def stem(name):
 
 
 lead, dbl, harm = stem("lead"), stem("dbl"), stem("harm")
-lead = hp(lead, 110)
-# gentle presence lift
-lead = lead + .35 * bp(lead, 2500, 6000)
-# simple compressor on lead
+lead = hp(lead, 120)
+lead = lead - .25 * bp(lead, 250, 500)      # clear out boxiness
+lead = lead + .5 * bp(lead, 2500, 5500)     # presence: up-front pop vocal
+lead = lp(lead, 10000)                      # tame vocoder fizz
 env = np.sqrt(np.maximum(lp(lead ** 2, 12), 0) + 1e-6)
-gain = np.minimum(1, (0.08 / env) ** .5)
+gain = np.minimum(1, (0.07 / env) ** .6)
 lead *= gain / gain.mean() * .9
-dbl, harm = hp(dbl, 150), hp(harm, 180)
+dbl, harm = lp(hp(dbl, 200), 8000), lp(hp(harm, 220), 8000)
+
 
 def pan(x, p):
     return x * np.cos((p + 1) * np.pi / 4), x * np.sin((p + 1) * np.pi / 4)
 
 
+# duck the band a little under the vocal so it sits on top
+venv = np.sqrt(np.maximum(lp(lead ** 2, 8), 0))
+duck = 1 - .3 * np.clip(venv / (venv.max() * .35), 0, 1)
 L_ = np.zeros(N); R_ = np.zeros(N)
 def put(x, g, p=0.0):
     global L_, R_
     l, r = pan(x * g, p); L_ += l; R_ += r
 
 
-put(lead, 1.7)
-put(dbl, .4, -.6); put(dbl, .34, .6)
-put(harm, .5, .45)
-put(drums, .36)
-put(bass, .45)
-put(keys, .9, -.25)
-put(pads, 1.5, .15)
+put(lead, 2.0)
+put(dbl, .16, -.7); put(dbl, .16, .7)
+put(harm, .32, -.45); put(harm, .32, .45)
+put(drums * duck, .42)
+put(bass, .5)
+put(keys * duck, .95, -.25)
+put(pads * duck, 1.3, .15)
 put(lead_inst, .8, .2)
-put(fx, .4)
+put(fx, .35)
 
-# vocal + instrument reverb send
-send = lead * .5 + dbl * .3 + harm * .3 + keys * .4 + lead_inst * .6 + S_.mean() * 0 + pads * .15
+send = lead * .12 + harm * .25 + dbl * .1 + keys * .3 + lead_inst * .5 + pads * .1
 vl, vr = verb(send)
-# dotted-eighth delay on vocal
-d = int(BEAT * .75 * SR)
-dl = np.zeros(N); dl[d:] = lead[:-d] * .18
-L_ += vl * 1.0 + dl; R_ += vr * 1.0 + np.roll(dl, d // 2)
+L_ += vl * .7; R_ += vr * .7
 print("rms lead", np.sqrt((lead**2).mean()), "drums", np.sqrt((drums**2).mean()), "bass", np.sqrt((bass**2).mean()), "pads", np.sqrt((pads**2).mean()*.56), "keys", np.sqrt((keys**2).mean()))
 out = np.stack([L_, R_], 1)
 assert np.isfinite(out).all()
