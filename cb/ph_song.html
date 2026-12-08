@@ -213,7 +213,7 @@ function drawPH(t,bx,by,bw,bh,o={}){const M=phMap(bx,by,bw,bh);ctx.save();ctx.gl
 // ---------- overlays ----------
 function bigTxt(s,x,y,size,col,rot=0,sc=1){if(sc<=0)return;ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(sc,sc);ctx.font=`${size}px B`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=size*.3;ctx.strokeStyle='#000';ctx.strokeText(s,0,size*.05);ctx.lineWidth=size*.17;ctx.strokeStyle='#14102a';ctx.strokeText(s,0,0);ctx.fillStyle=col;ctx.fillText(s,0,0);ctx.restore()}
 function pop(s,x,y,size,col,t0,t,rot=0,life=1.2){if(t<t0||t>t0+life)return;const k=P(t,t0,.18);ctx.save();ctx.globalAlpha=1-P(t,t0+life-.25,.25);bigTxt(s,x,y,size,col,rot,eB(k));ctx.restore()}
-function placeCard(t,t0,t1,title,sub){const k=eB(P(t,t0,.35))*(1-P(t,t1-.2,.25));if(k<=0)return;const s=(V?50:46)*U,s2=(V?30:28)*U;const w=Math.max(tw(title,s),tw(sub,s2,'X'))+70*U;const x=V?W/2:W*.04+w/2,y=V?H*.335:H*.1;
+function placeCard(t,t0,t1,title,sub){if(Q.get('s')==='clean')return;const k=eB(P(t,t0,.35))*(1-P(t,t1-.2,.25));if(k<=0)return;const s=(V?50:46)*U,s2=(V?30:28)*U;const w=Math.max(tw(title,s),tw(sub,s2,'X'))+70*U;const x=V?W/2:W*.04+w/2,y=V?H*.335:H*.1;
  ctx.save();ctx.translate(x,y);ctx.scale(k,k);ctx.rotate(-.02);rr(-w/2,-s*.95,w,s*1.9+s2*1.1,18*U,'#fffdf5','#111',5*U);txt(title,0,-s*.15,s,'#c4142c',{stroke:false});txt(sub,0,s*.75,s2,'#333',{font:'X',stroke:false});ctx.restore()}
 // glossary cards for Filipino words: [regex, word, meaning]
 const GLOSS=[[/Mabuhay/,'MABUHAY','"Long live!" · a warm welcome'],[/Lola/,'LOLA','Grandma'],[/tumbang/,'TUMBANG PRESO','Classic street game: knock the can with your slipper!'],[/jeepney/,'JEEPNEY','The colorful "King of the Road"'],
@@ -306,7 +306,7 @@ function sceneOutro(t){const k=P(t,T(40),8);sky('sunset','night',k*.7);stars(t,k
  txt('Thank you, Philippines ❤',W/2,H*(V?.3:.42),(V?40:44)*U,'#fff',{font:'X',alpha:P(t,wordT(40,/Pilipinas/)+1,.6)});petals(t,P(t,s,1)*.8,30)}
 function render(t){const sec=secAt(t);const i=lineIdx(t);const cam=(sec.name==='chorus'||sec.name==='final')?1+.02*pulse(t):1;ctx.save();ctx.translate(W/2,H/2);ctx.scale(cam,cam);ctx.translate(-W/2,-H/2);
  if(sec.name==='intro')sceneIntro(t);else if(sec.name==='verse')(i<16?sceneVerse1:sceneVerse2)(t,i);else if(sec.name==='pre')(i<16?scenePre1:scenePre2)(t,i);else if(sec.name==='chorus'||sec.name==='final')sceneChorus(t,sec);else if(sec.name==='bridge')sceneBridge(t,i);else sceneOutro(t);
- ctx.restore();glossary(t);lyrics(t);
+ ctx.restore();if(Q.get('s')!=='clean'){glossary(t);lyrics(t);}
  // section wipe
  for(const s of SECS){if(s===SECS[0])continue;const d=t-s.t0;if(d<-.3||d>.3)continue;const q=(d+.3)/.6;ctx.save();const off=lerp(-W*1.6,W*1.6,eO(q));ctx.translate(W/2+off,H/2);ctx.rotate(-.35);['#0038A8','#FCD116','#CE1126'].forEach((c,j)=>{ctx.fillStyle=c;ctx.fillRect(-W*.55+j*W*.12,-H*1.5,W*.5,H*3)});ctx.restore()}
  const vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.45,W/2,H/2,Math.max(W,H)*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.25)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
