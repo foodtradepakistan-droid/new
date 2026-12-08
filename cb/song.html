@@ -160,6 +160,33 @@ function render(t){const sec=secAt(t);const gy=background(t,sec);const l=lineAt(
  const vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.4,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.28)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
  // fades
  const fi=1-P(t,0,.6),fo=P(t,S.end-1.6,1.4);if(fi>0||fo>0){ctx.fillStyle=`rgba(0,0,0,${Math.max(fi,fo)})`;ctx.fillRect(0,0,W,H)}}
+// ---------------- thumbnails / covers (?thumb=A|B|C) ----------------
+function bigTxt(s,x,y,size,col,rot=0,sc='#0a0c14'){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.font=`${size}px B`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+ ctx.lineWidth=size*.34;ctx.strokeStyle='#000';ctx.strokeText(s,0,size*.06);ctx.lineWidth=size*.2;ctx.strokeStyle=sc;ctx.strokeText(s,0,0);ctx.fillStyle=col;ctx.fillText(s,0,0);ctx.restore()}
+function burst(x,y,r,col){ctx.save();ctx.translate(x,y);ctx.beginPath();for(let i=0;i<28;i++){const a=i/28*Math.PI*2,q=i%2?r*.78:r;ctx.lineTo(q*Math.cos(a),q*Math.sin(a))}ctx.closePath();ctx.fillStyle=col;ctx.fill();ctx.lineWidth=8*U;ctx.strokeStyle='#000';ctx.stroke();ctx.restore()}
+function thumbBg(hue){ctx.drawImage(bgBase(hue),0,0);ctx.save();ctx.translate(W/2,H*.55);ctx.fillStyle='rgba(255,255,255,.16)';for(let i=0;i<18;i++){ctx.rotate(Math.PI/9);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.max(W,H)*1.2,-110*U);ctx.lineTo(Math.max(W,H)*1.2,110*U);ctx.fill()}ctx.restore()}
+function thumbRender(){const k=Q.get('thumb')||Q.get('s');const t=1.3;
+ if(k==='A'){thumbBg(205);confetti(3.3,1);
+  const n=ALL.length,cols=V?6:8,rows=Math.ceil(n/cols);const R=V?74*U:66*U;const top=V?H*.34:H*.47;
+  for(let i=0;i<n;i++){const r=Math.floor(i/cols),c=i%cols;const rn=Math.min(cols,n-r*cols);ball(ALL[i],W/2+(c-(rn-1)/2)*R*2.3+(r%2?R*.3:0),top+r*R*2.25,R,{t:i*.37+.2,shadow:false,look:(c-(rn-1)/2)*.25,rot:Math.sin(i*1.7)*.12})}
+  if(V){bigTxt('32 CAPITALS',W/2,H*.12,150*U,GOLD);bigTxt('IN 2 MINUTES',W/2,H*.215,96*U,WHITE);burst(W*.5,H*.88,150*U,'#ff3d6e');bigTxt('SING!',W*.5,H*.88,70*U,WHITE)}
+  else{bigTxt('32 CAPITALS',W*.5,H*.15,150*U,GOLD);bigTxt('IN 2 MINUTES!',W*.5,H*.31,92*U,WHITE);burst(W*.89,H*.2,120*U,'#ff3d6e');bigTxt('SONG',W*.89,H*.2,50*U,WHITE,-.15)}}
+ else if(k==='B'){thumbBg(265);
+  if(V){drawMap(999,W*.06,H*.33,W*.88,H*.36,{code:'isl',start:-9});bigTxt('CAN YOU NAME',W/2,H*.09,104*U,WHITE);bigTxt('ALL 32?',W/2,H*.2,170*U,GOLD);
+   ball('isl',W*.28,H*.82,150*U,{t:.2,look:.7,mouth:.9,shadow:false});ball('lva',W*.72,H*.82,150*U,{t:.4,look:-.7,shadow:false});}
+  else{drawMap(999,W*.05,H*.08,W*.42,H*.84,{code:'isl',start:-9});bigTxt('CAN YOU',W*.74,H*.17,110*U,WHITE);bigTxt('NAME ALL 32?',W*.74,H*.36,104*U,GOLD);
+   ball('isl',W*.62,H*.72,170*U,{t:.2,look:.6,mouth:.9,shadow:false});ball('lva',W*.86,H*.72,140*U,{t:.4,look:-.7,shadow:false});burst(W*.53,H*.5,70*U,'#ff3d6e');bigTxt('?',W*.53,H*.505,90*U,WHITE)}
+  // mystery card
+  const cx=V?W*.5:W*.74,cy=V?H*.955:H*.93;const s=(V?56:50)*U;const lab='CAPITAL OF ICELAND = ???';const w=tw(lab,s)+70*U;rr(cx-w/2,cy-s*.85,w,s*1.7,s*.5,'#c4142c','#fff',5*U);txt(lab,cx,cy,s,GOLD,{sc:'#5a0010'})}
+ else{thumbBg(15);
+  const R=V?250*U:230*U;ball('lux',V?W*.5:W*.33,V?H*.58:H*.62,R,{t:.2,look:.3,mouth:1,shadow:false});
+  ball('fra',V?W*.2:W*.73,V?H*.82:H*.7,V?120*U:140*U,{t:.4,look:-.8,happy:true,shadow:false});ball('deu',V?W*.8:W*.9,V?H*.83:H*.78,V?110*U:110*U,{t:.6,look:-.9,happy:true,shadow:false});
+  if(V){bigTxt('LUXEMBOURG',W/2,H*.1,130*U,WHITE);bigTxt('IS... LUXEMBOURG?!',W/2,H*.2,84*U,GOLD);bigTxt('😂',W*.2,H*.67,90*U,WHITE)}
+  else{bigTxt('LUXEMBOURG IS...',W*.5,H*.13,104*U,WHITE);bigTxt('LUXEMBOURG?!',W*.68,H*.33,120*U,GOLD,-.05);bigTxt('HA HA',W*.78,H*.53,64*U,WHITE,.12)}
+  // capital pill
+  const s=(V?60:46)*U,lab='★ CAPITAL: LUXEMBOURG ★',cx=V?W/2:W*.33,cy=V?H*.93:H*.93;const w=tw(lab,s)+70*U;rr(cx-w/2,cy-s*.85,w,s*1.7,s*.5,'#c4142c','#fff',5*U);txt(lab,cx,cy,s,GOLD,{sc:'#5a0010'})}
+ const vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.45,W/2,H/2,Math.max(W,H)*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.3)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H)}
+if(Q.get('thumb')||Q.get('s')){const r0=render;render=function(){thumbRender()}}
 window.render=render;let FOK=false;Promise.all([document.fonts.load('40px B'),document.fonts.load('40px X')]).then(()=>{FOK=true});window.READY=()=>FOK;
-if(!navigator.webdriver){const a0=performance.now();(function loop(){render(((performance.now()-a0)/1000)%S.end);requestAnimationFrame(loop)})()}
+if(!navigator.webdriver&&!Q.get('thumb')&&!Q.get('s')){const a0=performance.now();(function loop(){render(((performance.now()-a0)/1000)%S.end);requestAnimationFrame(loop)})()}
 </script></body></html>

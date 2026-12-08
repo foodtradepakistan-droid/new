@@ -1,0 +1,105 @@
+# 🎵 Europe Capitals Song (Countryballs): Posting Kit for All Platforms, with A/B Testing
+
+## 📦 Files
+| File | Format | Use |
+|---|---|---|
+| `Europe_Capitals_Song_16x9.mp4` | 1920×1080, 2:14 | YouTube main video, Facebook feed |
+| `Europe_Capitals_Song_9x16.mp4` | 1080×1920, 2:14 | YouTube Shorts, TikTok, Reels (all allow up to 3 min) |
+| `Thumb_EU_A_32Capitals.jpg` / `Thumb_EU_B_NameAll32.jpg` / `Thumb_EU_C_Luxembourg.jpg` | 1280×720 | YouTube thumbnail A/B/C |
+| `Cover_EU_A_32Capitals_9x16.jpg` / `Cover_EU_B_NameAll32_9x16.jpg` / `Cover_EU_C_Luxembourg_9x16.jpg` | 1080×1920 | Shorts / TikTok / Reels covers |
+| `Europe_Capitals_Song.srt` | lyrics captions | YouTube subtitles (upload as **English**, so the lyrics are indexed for search) |
+
+---
+
+## 🧪 A/B testing: 3 hooks
+| Variant | Hook | Best for |
+|---|---|---|
+| **A: "32 Capitals in 2 Minutes"** | Speed + value | Search, students, parents, teachers |
+| **B: "Can you name all 32?"** | Challenge / quiz | Comments and replays (people test themselves) |
+| **C: "Luxembourg is… Luxembourg?!"** | Funny, curiosity | Browse and suggested, countryball fans |
+
+**Rule:** change **one thing per test**. Wait **48–72 h** or **1,000+ views per variant** before you pick a winner.
+
+---
+
+## ▶️ YOUTUBE (16:9)
+**A/B:** Studio → **Test & compare** → upload Thumb A, B and C.
+
+**Titles** (main keyword first, under 60 characters)
+- A: **Europe Capitals Song 🎵 32 Countries in 2 Minutes | Countryballs** ← default
+- B: Can You Name All 32 European Capitals? 🎵 Countryballs Song
+- C: Luxembourg is… Luxembourg?! 😂 Europe Capitals Song | Countryballs
+
+**Description** (the first 2 lines show in search: they carry the keywords)
+```
+Learn all the capitals of Europe with a catchy countryballs song! 🎵 32 European countries and their capital cities in just 2 minutes: Paris, London, Berlin, Rome, Madrid, Warsaw, Reykjavik and more. Sing along with the karaoke lyrics!
+
+⏱️ CHAPTERS
+0:00 Intro
+0:08 Western Europe: France, Spain, Portugal, UK, Ireland, Belgium, Netherlands, Luxembourg
+0:24 Chorus
+0:41 Central Europe: Germany, Switzerland, Austria, Italy, Poland, Czechia, Slovakia, Hungary
+0:57 Chorus
+1:14 Northern Europe: Denmark, Norway, Sweden, Finland, Iceland, Estonia, Latvia, Lithuania
+1:31 Southern & Eastern Europe: Greece, Croatia, Serbia, Romania, Bulgaria, Ukraine, Slovenia, Albania
+1:47 Final chorus
+2:04 All 32 countries!
+
+🌍 ALL 32 COUNTRIES & CAPITALS
+France – Paris · Spain – Madrid · Portugal – Lisbon · United Kingdom – London
+Ireland – Dublin · Belgium – Brussels · Netherlands – Amsterdam · Luxembourg – Luxembourg
+Germany – Berlin · Switzerland – Bern · Austria – Vienna · Italy – Rome
+Poland – Warsaw · Czechia – Prague · Slovakia – Bratislava · Hungary – Budapest
+Denmark – Copenhagen · Norway – Oslo · Sweden – Stockholm · Finland – Helsinki
+Iceland – Reykjavik · Estonia – Tallinn · Latvia – Riga · Lithuania – Vilnius
+Greece – Athens · Croatia – Zagreb · Serbia – Belgrade · Romania – Bucharest
+Bulgaria – Sofia · Ukraine – Kyiv · Slovenia – Ljubljana · Albania – Tirana
+
+🧠 Which capital was the hardest for you? Comment below 👇
+🔁 Play it 3 times and you'll know them all!
+
+Original song, music and animation. Great for geography class, homeschool, quizzes and kids learning countries of Europe.
+
+#EuropeCapitals #CapitalsSong #Countryballs #Geography #LearnGeography #EducationalSong #Europe
+```
+
+**Tags** (Studio → Show more → Tags)
+```
+europe capitals song, european capitals, capitals of europe, countries and capitals of europe, europe countries song, capital cities song, countryballs, countryballs song, polandball, geography song, learn capitals, capitals song for kids, europe map song, sing along geography, educational song, geography for kids, european countries, capitals quiz, karaoke geography, country song for kids
+```
+
+**Settings**
+- Category: **Education**
+- Language and caption language: **English**. Upload `Europe_Capitals_Song.srt` under Subtitles.
+- **Audience ("made for kids"):** pick honestly. If you mean it mainly for children, choose **Yes**: this is a legal requirement (COPPA). It turns off comments and personalised ads. If it's for a general audience (students, countryball fans), choose No.
+- **Altered or synthetic content:** the singing voice is computer-generated (text-to-speech tuned to a melody). Ticking **Yes** is the safe choice. It only adds a small label.
+- Add to playlists: "Geography Songs", "Countryballs".
+- End screen (last 10 s, from 2:04): your best countryball video + Subscribe.
+- Pinned comment: `Which capital surprised you most? 🤔 Luxembourg's capital is… Luxembourg 😂`
+
+---
+
+## 📱 YOUTUBE SHORTS (9:16)
+- Upload `Europe_Capitals_Song_9x16.mp4` (2:14 is allowed: Shorts can be up to 3 min). Choose Cover A as the thumbnail frame, or test B.
+- Title: **Europe Capitals Song in 2 Minutes 🎵 #shorts #countryballs**
+- Link it to the long video with **Related video**.
+
+## 🎵 TIKTOK
+- Upload the 9:16 video and choose Cover B (quiz covers do well on TikTok).
+- Caption:
+```
+Can you name all 32 European capitals? 🎵🌍 Sing along! Which one did you get wrong? 👇 #europe #capitals #geography #countryballs #learnontiktok #edutok #fyp
+```
+- Turn on **AI-generated content** in More options (the voice is synthetic).
+- Post 6–9 pm in your main audience's time zone. Reply with a video to the first "you forgot X!" comment.
+
+## 📸 INSTAGRAM REELS / FACEBOOK
+- Reels: the 9:16 video with Cover A. Caption: `32 European capitals in 2 minutes 🎵 Save this for your next geography test! 🌍 #geography #europe #capitals #countryballs #studygram`
+- Facebook feed: the 16:9 video, title A. Share it into geography and homeschool groups (follow each group's rules).
+
+---
+
+## 💡 Follow-ups that ride this video
+- **Part 2:** the rest of Europe (Moldova, Belarus, North Macedonia, Bosnia, Montenegro, Kosovo, Malta, Cyprus, the microstates). Tease it in the pinned comment.
+- **Asia, Africa and South America capitals songs:** same engine, new lyrics in `song_script.py`.
+- **Quiz Short:** the music without the vocals, with a "say the capital before the ball does!" title.

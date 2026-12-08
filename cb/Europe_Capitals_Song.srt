@@ -1,0 +1,175 @@
+1
+00:00:08,276 --> 00:00:10,645
+France has Paris, shining bright
+
+2
+00:00:10,345 --> 00:00:12,714
+Spain is Madrid, sunny day
+
+3
+00:00:12,414 --> 00:00:14,783
+Portugal, Lisbon by the sea
+
+4
+00:00:14,483 --> 00:00:16,852
+UK, London, cup of tea
+
+5
+00:00:16,552 --> 00:00:18,921
+Ireland's Dublin, green and free
+
+6
+00:00:18,621 --> 00:00:20,990
+Belgium, Brussels, waffles please
+
+7
+00:00:20,690 --> 00:00:23,059
+Netherlands, it's Amsterdam
+
+8
+00:00:22,759 --> 00:00:25,128
+Luxembourg is Luxembourg!
+
+9
+00:00:24,828 --> 00:00:29,266
+Roll around, roll around Europe
+
+10
+00:00:28,966 --> 00:00:33,403
+Ev'ry ball has got a capital home
+
+11
+00:00:33,103 --> 00:00:37,541
+Sing it with me, city by city
+
+12
+00:00:37,241 --> 00:00:41,679
+Countryballs, we know them all!
+
+13
+00:00:41,379 --> 00:00:43,748
+Germany, Berlin, wunderbar
+
+14
+00:00:43,448 --> 00:00:45,817
+Switzerland, it's Bern, tick tock
+
+15
+00:00:45,517 --> 00:00:47,886
+Austria, Vienna waltz
+
+16
+00:00:47,586 --> 00:00:49,955
+Italy, it's Rome, bella
+
+17
+00:00:49,655 --> 00:00:52,024
+Poland, Warsaw, strong and proud
+
+18
+00:00:51,724 --> 00:00:54,093
+Czechia, it's Prague, so fine
+
+19
+00:00:53,793 --> 00:00:56,162
+Slovakia, Bratislava
+
+20
+00:00:55,862 --> 00:00:58,231
+Hungary, it's Budapest
+
+21
+00:00:57,931 --> 00:01:02,369
+Roll around, roll around Europe
+
+22
+00:01:02,069 --> 00:01:06,507
+Ev'ry ball has got a capital home
+
+23
+00:01:06,207 --> 00:01:10,645
+Sing it with me, city by city
+
+24
+00:01:10,345 --> 00:01:14,783
+Countryballs, we know them all!
+
+25
+00:01:14,483 --> 00:01:16,852
+Denmark, Copenhagen, hey
+
+26
+00:01:16,552 --> 00:01:18,921
+Norway, Oslo, fjords away
+
+27
+00:01:18,621 --> 00:01:20,990
+Sweden, Stockholm, sing along
+
+28
+00:01:20,690 --> 00:01:23,059
+Finland, Helsinki, sauna
+
+29
+00:01:22,759 --> 00:01:25,128
+Iceland, it's Reykjavik
+
+30
+00:01:24,828 --> 00:01:27,197
+Estonia, Tallinn
+
+31
+00:01:26,897 --> 00:01:29,266
+Latvia, that's Riga
+
+32
+00:01:28,966 --> 00:01:31,334
+Lithuania, Vilnius
+
+33
+00:01:31,034 --> 00:01:33,403
+Greece has Athens, old and wise
+
+34
+00:01:33,103 --> 00:01:35,472
+Croatia, Zagreb, checkered pride
+
+35
+00:01:35,172 --> 00:01:37,541
+Serbia, it's Belgrade
+
+36
+00:01:37,241 --> 00:01:39,610
+Romania, Bucharest
+
+37
+00:01:39,310 --> 00:01:41,679
+Bulgaria, Sofia
+
+38
+00:01:41,379 --> 00:01:43,748
+Ukraine is Kyiv, blue and gold
+
+39
+00:01:43,448 --> 00:01:45,817
+Slovenia, Ljubljana
+
+40
+00:01:45,517 --> 00:01:47,886
+Albania, Tirana
+
+41
+00:01:47,586 --> 00:01:52,024
+Roll around, roll around Europe
+
+42
+00:01:51,724 --> 00:01:56,162
+Ev'ry ball has got a capital home
+
+43
+00:01:55,862 --> 00:02:00,300
+Sing it with me, city by city
+
+44
+00:02:00,000 --> 00:02:04,438
+Countryballs, sing along with me!
