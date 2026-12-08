@@ -3,8 +3,10 @@
 ## 📦 Files
 | File | Format | Use |
 |---|---|---|
-| `Europe_Capitals_Song_16x9.mp4` | 1920×1080, 2:14 | YouTube main video, Facebook feed |
-| `Europe_Capitals_Song_9x16.mp4` | 1080×1920, 2:14 | YouTube Shorts, TikTok, Reels (all allow up to 3 min) |
+| `Roll_Around_Europe_16x9.mp4` | 1920×1080, 2:49 | YouTube main video, Facebook feed (your own song) |
+| `Roll_Around_Europe_9x16.mp4` | 1080×1920, 2:49 | YouTube Shorts, TikTok, Reels (all allow up to 3 min) |
+| `Roll_Around_Europe.srt` | lyrics captions, timed to your MP3 | YouTube subtitles |
+| `Europe_Capitals_Song_16x9.mp4` / `_9x16.mp4` | 2:14 | Earlier version with the synthesized vocal (backup) |
 | `Thumb_EU_A_32Capitals.jpg` / `Thumb_EU_B_NameAll32.jpg` / `Thumb_EU_C_Luxembourg.jpg` | 1280×720 | YouTube thumbnail A/B/C |
 | `Cover_EU_A_32Capitals_9x16.jpg` / `Cover_EU_B_NameAll32_9x16.jpg` / `Cover_EU_C_Luxembourg_9x16.jpg` | 1080×1920 | Shorts / TikTok / Reels covers |
 | `Europe_Capitals_Song.srt` | lyrics captions | YouTube subtitles (upload as **English**, so the lyrics are indexed for search) |
@@ -26,24 +28,25 @@
 **A/B:** Studio → **Test & compare** → upload Thumb A, B and C.
 
 **Titles** (main keyword first, under 60 characters)
-- A: **Europe Capitals Song 🎵 32 Countries in 2 Minutes | Countryballs** ← default
+- A: **Europe Capitals Song 🎵 Roll Around Europe | Countryballs** ← default
 - B: Can You Name All 32 European Capitals? 🎵 Countryballs Song
 - C: Luxembourg is… Luxembourg?! 😂 Europe Capitals Song | Countryballs
 
 **Description** (the first 2 lines show in search: they carry the keywords)
 ```
-Learn all the capitals of Europe with a catchy countryballs song! 🎵 32 European countries and their capital cities in just 2 minutes: Paris, London, Berlin, Rome, Madrid, Warsaw, Reykjavik and more. Sing along with the karaoke lyrics!
+Learn all the capitals of Europe with "Roll Around Europe", a catchy countryballs song! 🎵 32 European countries and their capital cities in under 3 minutes: Paris, London, Berlin, Rome, Madrid, Warsaw, Reykjavik and more. Sing along with the karaoke lyrics!
 
 ⏱️ CHAPTERS
 0:00 Intro
-0:08 Western Europe: France, Spain, Portugal, UK, Ireland, Belgium, Netherlands, Luxembourg
-0:24 Chorus
-0:41 Central Europe: Germany, Switzerland, Austria, Italy, Poland, Czechia, Slovakia, Hungary
-0:57 Chorus
-1:14 Northern Europe: Denmark, Norway, Sweden, Finland, Iceland, Estonia, Latvia, Lithuania
-1:31 Southern & Eastern Europe: Greece, Croatia, Serbia, Romania, Bulgaria, Ukraine, Slovenia, Albania
-1:47 Final chorus
-2:04 All 32 countries!
+0:09 Western Europe: France, Spain, Portugal, UK, Ireland, Belgium, Netherlands, Luxembourg
+0:35 Chorus
+0:47 Central Europe: Germany, Switzerland, Austria, Italy, Poland, Czechia, Slovakia, Hungary
+1:14 Chorus
+1:27 Northern Europe: Denmark, Norway, Sweden, Finland, Iceland, Estonia, Latvia, Lithuania
+1:46 Southern & Eastern Europe: Greece, Croatia, Serbia, Romania, Bulgaria, Ukraine, Slovenia, Albania
+2:01 Quiz: Who's got Paris?
+2:16 Final chorus
+2:40 All 32 countries!
 
 🌍 ALL 32 COUNTRIES & CAPITALS
 France – Paris · Spain – Madrid · Portugal – Lisbon · United Kingdom – London
@@ -70,9 +73,9 @@ europe capitals song, european capitals, capitals of europe, countries and capit
 
 **Settings**
 - Category: **Education**
-- Language and caption language: **English**. Upload `Europe_Capitals_Song.srt` under Subtitles.
+- Language and caption language: **English**. Upload `Roll_Around_Europe.srt` under Subtitles.
 - **Audience ("made for kids"):** pick honestly. If you mean it mainly for children, choose **Yes**: this is a legal requirement (COPPA). It turns off comments and personalised ads. If it's for a general audience (students, countryball fans), choose No.
-- **Altered or synthetic content:** the singing voice is computer-generated (text-to-speech tuned to a melody). Ticking **Yes** is the safe choice. It only adds a small label.
+- **Altered or synthetic content:** if you made the song with an AI music generator, tick **Yes**. It's the safe choice and only adds a small label. Also check the generator's terms allow commercial use (usually only on a paid plan).
 - Add to playlists: "Geography Songs", "Countryballs".
 - End screen (last 10 s, from 2:04): your best countryball video + Subscribe.
 - Pinned comment: `Which capital surprised you most? 🤔 Luxembourg's capital is… Luxembourg 😂`
@@ -80,8 +83,8 @@ europe capitals song, european capitals, capitals of europe, countries and capit
 ---
 
 ## 📱 YOUTUBE SHORTS (9:16)
-- Upload `Europe_Capitals_Song_9x16.mp4` (2:14 is allowed: Shorts can be up to 3 min). Choose Cover A as the thumbnail frame, or test B.
-- Title: **Europe Capitals Song in 2 Minutes 🎵 #shorts #countryballs**
+- Upload `Roll_Around_Europe_9x16.mp4` (2:49 is allowed: Shorts can be up to 3 min). Choose Cover A as the thumbnail frame, or test B.
+- Title: **Roll Around Europe 🎵 32 Capitals Song #shorts #countryballs**
 - Link it to the long video with **Related video**.
 
 ## 🎵 TIKTOK
@@ -90,11 +93,11 @@ europe capitals song, european capitals, capitals of europe, countries and capit
 ```
 Can you name all 32 European capitals? 🎵🌍 Sing along! Which one did you get wrong? 👇 #europe #capitals #geography #countryballs #learnontiktok #edutok #fyp
 ```
-- Turn on **AI-generated content** in More options (the voice is synthetic).
+- Turn on **AI-generated content** in More options (if the song is AI-generated).
 - Post 6–9 pm in your main audience's time zone. Reply with a video to the first "you forgot X!" comment.
 
 ## 📸 INSTAGRAM REELS / FACEBOOK
-- Reels: the 9:16 video with Cover A. Caption: `32 European capitals in 2 minutes 🎵 Save this for your next geography test! 🌍 #geography #europe #capitals #countryballs #studygram`
+- Reels: the 9:16 video with Cover A. Caption: `32 European capitals in one song 🎵 Save this for your next geography test! 🌍 #geography #europe #capitals #countryballs #studygram`
 - Facebook feed: the 16:9 video, title A. Share it into geography and homeschool groups (follow each group's rules).
 
 ---

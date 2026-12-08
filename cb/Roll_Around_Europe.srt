@@ -1,0 +1,275 @@
+1
+00:00:02,640 --> 00:00:06,060
+(Hey! Hey!) Grab your map, it's time to go!
+
+2
+00:00:06,080 --> 00:00:08,940
+Thirty-two capitals, here we go!
+
+3
+00:00:09,020 --> 00:00:10,180
+(Oh-oh-oh, Europe!)
+
+4
+00:00:10,200 --> 00:00:11,740
+France is Paris, shining bright
+
+5
+00:00:11,760 --> 00:00:13,760
+Spain is Madrid, sunny day
+
+6
+00:00:13,780 --> 00:00:15,700
+Portugal, Lisbon by the sea
+
+7
+00:00:15,720 --> 00:00:17,740
+UK, London, cup of tea
+
+8
+00:00:17,760 --> 00:00:19,660
+Ireland's Dublin, green and free
+
+9
+00:00:19,680 --> 00:00:21,680
+Belgium, Brussels, waffles please
+
+10
+00:00:21,700 --> 00:00:23,900
+Netherlands, it's Amsterdam
+
+11
+00:00:23,920 --> 00:00:26,240
+Luxembourg is... Luxembourg! (Huh?!)
+
+12
+00:00:26,260 --> 00:00:27,800
+Pack your bags and spin the globe
+
+13
+00:00:27,820 --> 00:00:29,760
+Every country, every road
+
+14
+00:00:29,780 --> 00:00:33,800
+Clap your hands and sing it loud
+
+15
+00:00:33,860 --> 00:00:35,900
+Make your little countryball proud!
+
+16
+00:00:35,920 --> 00:00:39,280
+Roll around, roll around Europe (oh-oh!)
+
+17
+00:00:39,340 --> 00:00:41,880
+Every ball has got a capital home
+
+18
+00:00:41,900 --> 00:00:43,800
+Sing it with me, city by city
+
+19
+00:00:43,820 --> 00:00:47,600
+Countryballs, we know them all! (Hey!)
+
+20
+00:00:47,800 --> 00:00:49,360
+Germany, Berlin, wunderbar
+
+21
+00:00:49,380 --> 00:00:51,420
+Switzerland, it's Bern, tick tock
+
+22
+00:00:51,440 --> 00:00:53,600
+Austria, Vienna waltz
+
+23
+00:00:53,620 --> 00:00:55,680
+Italy, it's Rome, bella!
+
+24
+00:00:55,700 --> 00:00:57,640
+Poland, Warsaw, strong and proud
+
+25
+00:00:57,660 --> 00:00:59,520
+Czechia, it's Prague, so fine
+
+26
+00:00:59,540 --> 00:01:01,560
+Slovakia, Bratislava
+
+27
+00:01:01,580 --> 00:01:03,500
+Hungary, it's Budapest!
+
+28
+00:01:03,520 --> 00:01:05,500
+Pack your bags and spin the globe
+
+29
+00:01:05,520 --> 00:01:07,500
+Every country, every road
+
+30
+00:01:07,520 --> 00:01:10,320
+Clap your hands and sing it loud
+
+31
+00:01:11,260 --> 00:01:14,320
+Make your little countryball proud!
+
+32
+00:01:15,220 --> 00:01:18,500
+Roll around, roll around Europe (oh-oh!)
+
+33
+00:01:18,520 --> 00:01:21,160
+Every ball has got a capital home
+
+34
+00:01:21,180 --> 00:01:23,160
+Sing it with me, city by city
+
+35
+00:01:23,180 --> 00:01:27,040
+Countryballs, we know them all! (Hey!)
+
+36
+00:01:28,040 --> 00:01:31,000
+Denmark, Copenhagen, hey!
+
+37
+00:01:31,020 --> 00:01:32,940
+Norway, Oslo, fjords away
+
+38
+00:01:32,960 --> 00:01:34,760
+Sweden, Stockholm, sing along
+
+39
+00:01:34,780 --> 00:01:38,480
+Finland, Helsinki, sauna song
+
+40
+00:01:38,500 --> 00:01:40,520
+Iceland, it's Reykjavik
+
+41
+00:01:40,540 --> 00:01:42,960
+Estonia, Tallinn, quick quick quick!
+
+42
+00:01:42,980 --> 00:01:44,560
+Latvia, that's Riga
+
+43
+00:01:44,580 --> 00:01:46,340
+Lithuania, Vilnius!
+
+44
+00:01:46,360 --> 00:01:48,360
+Greece has Athens, old and wise
+
+45
+00:01:48,380 --> 00:01:50,100
+Croatia, Zagreb, checkered pride
+
+46
+00:01:50,120 --> 00:01:52,340
+Serbia, it's Belgrade
+
+47
+00:01:52,360 --> 00:01:53,760
+Romania, Bucharest
+
+48
+00:01:53,780 --> 00:01:55,740
+Bulgaria, Sofia
+
+49
+00:01:55,760 --> 00:01:57,800
+Ukraine is Kyiv, blue and gold
+
+50
+00:01:57,820 --> 00:01:59,780
+Slovenia, Ljubljana
+
+51
+00:01:59,800 --> 00:02:01,680
+Albania, Tirana!
+
+52
+00:02:01,700 --> 00:02:03,770
+Who's got Paris? (France!)
+
+53
+00:02:03,790 --> 00:02:05,220
+Who's got Rome? (Italy!)
+
+54
+00:02:05,240 --> 00:02:06,060
+Who's got Berlin? (Germany!)
+
+55
+00:02:06,080 --> 00:02:07,840
+Who's got Oslo? (Norway!)
+
+56
+00:02:07,860 --> 00:02:09,700
+Who's got Athens? (Greece!)
+
+57
+00:02:09,720 --> 00:02:11,360
+Who's got Warsaw? (Poland!)
+
+58
+00:02:11,380 --> 00:02:13,400
+Who's got Kyiv? (Ukraine!)
+
+59
+00:02:13,420 --> 00:02:16,460
+Now you know them, sing again!
+
+60
+00:02:17,360 --> 00:02:20,080
+Roll around, roll around Europe (oh-oh!)
+
+61
+00:02:20,100 --> 00:02:23,700
+Every ball has got a capital home
+
+62
+00:02:23,720 --> 00:02:25,640
+Sing it with me, city by city
+
+63
+00:02:25,660 --> 00:02:28,440
+Countryballs, we know them all!
+
+64
+00:02:28,570 --> 00:02:32,000
+Roll around, roll around Europe (oh-oh!)
+
+65
+00:02:32,020 --> 00:02:35,460
+From the mountains all the way to the sea
+
+66
+00:02:35,480 --> 00:02:37,380
+Sing it with me, city by city
+
+67
+00:02:37,400 --> 00:02:40,920
+Countryballs, sing along with me!
+
+68
+00:02:41,640 --> 00:02:43,740
+Thirty-two capitals... (you know them all!)
+
+69
+00:02:43,760 --> 00:02:45,760
+Roll around, roll around... (Europe!)

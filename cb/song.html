@@ -169,8 +169,8 @@ function thumbRender(){const k=Q.get('thumb')||Q.get('s');const t=1.3;
  if(k==='A'){thumbBg(205);confetti(3.3,1);
   const n=ALL.length,cols=V?6:8,rows=Math.ceil(n/cols);const R=V?74*U:66*U;const top=V?H*.34:H*.47;
   for(let i=0;i<n;i++){const r=Math.floor(i/cols),c=i%cols;const rn=Math.min(cols,n-r*cols);ball(ALL[i],W/2+(c-(rn-1)/2)*R*2.3+(r%2?R*.3:0),top+r*R*2.25,R,{t:i*.37+.2,shadow:false,look:(c-(rn-1)/2)*.25,rot:Math.sin(i*1.7)*.12})}
-  if(V){bigTxt('32 CAPITALS',W/2,H*.12,150*U,GOLD);bigTxt('IN 2 MINUTES',W/2,H*.215,96*U,WHITE);burst(W*.5,H*.88,150*U,'#ff3d6e');bigTxt('SING!',W*.5,H*.88,70*U,WHITE)}
-  else{bigTxt('32 CAPITALS',W*.5,H*.15,150*U,GOLD);bigTxt('IN 2 MINUTES!',W*.5,H*.31,92*U,WHITE);burst(W*.89,H*.2,120*U,'#ff3d6e');bigTxt('SONG',W*.89,H*.2,50*U,WHITE,-.15)}}
+  if(V){bigTxt('32 CAPITALS',W/2,H*.12,150*U,GOLD);bigTxt('IN ONE SONG!',W/2,H*.215,96*U,WHITE);burst(W*.5,H*.88,150*U,'#ff3d6e');bigTxt('SING!',W*.5,H*.88,70*U,WHITE)}
+  else{bigTxt('32 CAPITALS',W*.5,H*.15,150*U,GOLD);bigTxt('IN ONE SONG!',W*.5,H*.31,92*U,WHITE);burst(W*.89,H*.2,120*U,'#ff3d6e');bigTxt('SONG',W*.89,H*.2,50*U,WHITE,-.15)}}
  else if(k==='B'){thumbBg(265);
   if(V){drawMap(999,W*.06,H*.33,W*.88,H*.36,{code:'isl',start:-9});bigTxt('CAN YOU NAME',W/2,H*.09,104*U,WHITE);bigTxt('ALL 32?',W/2,H*.2,170*U,GOLD);
    ball('isl',W*.28,H*.82,150*U,{t:.2,look:.7,mouth:.9,shadow:false});ball('lva',W*.72,H*.82,150*U,{t:.4,look:-.7,shadow:false});}
