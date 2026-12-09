@@ -284,6 +284,10 @@ def flag(code, W, H):
         cx, cy, s = W / 2, H * .52, H * .42
         leaf = [(0, -1), (.12, -.72), (.26, -.8), (.22, -.42), (.5, -.62), (.44, -.5), (.62, -.48), (.56, -.32), (.66, -.22), (.36, -.02), (.42, .1), (.06, .06), (.06, .45), (-.06, .45), (-.06, .06), (-.42, .1), (-.36, -.02), (-.66, -.22), (-.56, -.32), (-.62, -.48), (-.44, -.5), (-.5, -.62), (-.22, -.42), (-.26, -.8), (-.12, -.72)]
         d.polygon([(cx + x * s, cy + y * s) for x, y in leaf], fill="#D52B1E")
+    elif code == "cub":
+        for i in range(5):
+            d.rectangle([0, i * H / 5, W, (i + 1) * H / 5], fill="#002A8F" if i % 2 == 0 else "white")
+        d.polygon([(0, 0), (W * .43, H / 2), (0, H)], fill="#CF142B"); d.polygon(star_pts(W * .15, H / 2, H * .16), fill="white")
     elif code == "kwt":
         for i, c in enumerate(["#007A3D", "white", "#CE1126"]):
             d.rectangle([0, i * H / 3, W, (i + 1) * H / 3], fill=c)
@@ -494,7 +498,7 @@ def ball(code, R, look=(0, 0), mood="normal", acc=None, squash=1.0, eye_scale=1.
     rx, ry = r * (2 - squash) ** .5, r * squash
     # flag sized to ball bbox (slightly wider than tall like real flags)
     fw, fh = int(2 * rx), int(2 * ry)
-    f = flag(code, int(fh * 1.5), fh).resize((fw, fh), Image.LANCZOS) if code in ("usa", "gbr", "kor", "chn", "tur", "pak", "aus", "phl", "bra", "lie", "sgp", "nor", "isl", "auh", "mex", "ott", "sov", "raj", "unb", "nzl", "fji", "tuv", "hwi", "can", "kwt", "vnm", "hkg", "isr") else flag(code, fw, fh)
+    f = flag(code, int(fh * 1.5), fh).resize((fw, fh), Image.LANCZOS) if code in ("usa", "gbr", "kor", "chn", "tur", "pak", "aus", "phl", "bra", "lie", "sgp", "nor", "isl", "auh", "mex", "ott", "sov", "raj", "unb", "nzl", "fji", "tuv", "hwi", "can", "kwt", "vnm", "hkg", "isr", "cub") else flag(code, fw, fh)
     flag_full = Image.new("RGB", (Wc, Hc), "white")
     flag_full.paste(f, (int(cx - rx), int(cy - ry)))
     mask = Image.new("L", (Wc, Hc), 0)
