@@ -76,7 +76,7 @@ It's a comedy "what if", but every reaction is built on real facts: trade, the U
 - The **first three hashtags** appear above the title. Keep it to these three.
 - Chapters start at 0:00 and each is 10 s or longer, so YouTube shows them as chapters ("key moments") in search.
 
-### Tags (≈ 440 / 500 characters; paste as one line)
+### Tags (348 / 500 characters; paste as one line)
 ```
 what if usa died, what if usa died every country reacts, every country reacts, countryballs, what if america disappeared, what if the usa didn't exist, countries react to usa, countryballs animation, countryballs funny, what if, usa countryball, world without america, us dollar, nato, geography, polandball, countryballs what if, alternate history
 ```
