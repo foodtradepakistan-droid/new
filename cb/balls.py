@@ -279,6 +279,38 @@ def flag(code, W, H):
         d.rectangle([0, H * .2 - 6, W, H * .2 + 6], fill="black"); d.rectangle([0, H * .8 - 6, W, H * .8 + 6], fill="black")
         cx, cy = W / 2, H * .45
         d.chord([cx - H * .2, cy - H * .14, cx + H * .2, cy + H * .14], 180, 360, fill="white"); d.polygon(star_pts(cx, H * .62, H * .09, rot=-90), fill="white")
+    elif code == "can":
+        d.rectangle([0, 0, W, H], fill="white"); d.rectangle([0, 0, W * .25, H], fill="#D52B1E"); d.rectangle([W * .75, 0, W, H], fill="#D52B1E")
+        cx, cy, s = W / 2, H * .52, H * .42
+        leaf = [(0, -1), (.12, -.72), (.26, -.8), (.22, -.42), (.5, -.62), (.44, -.5), (.62, -.48), (.56, -.32), (.66, -.22), (.36, -.02), (.42, .1), (.06, .06), (.06, .45), (-.06, .45), (-.06, .06), (-.42, .1), (-.36, -.02), (-.66, -.22), (-.56, -.32), (-.62, -.48), (-.44, -.5), (-.5, -.62), (-.22, -.42), (-.26, -.8), (-.12, -.72)]
+        d.polygon([(cx + x * s, cy + y * s) for x, y in leaf], fill="#D52B1E")
+    elif code == "kwt":
+        for i, c in enumerate(["#007A3D", "white", "#CE1126"]):
+            d.rectangle([0, i * H / 3, W, (i + 1) * H / 3], fill=c)
+        d.polygon([(0, 0), (W * .25, H / 3), (W * .25, 2 * H / 3), (0, H)], fill="black")
+    elif code == "vnm":
+        d.rectangle([0, 0, W, H], fill="#DA251D"); d.polygon(star_pts(W / 2, H / 2, H * .3), fill="#FFFF00")
+    elif code == "hkg":
+        d.rectangle([0, 0, W, H], fill="#DE2910")
+        cx, cy, r = W / 2, H / 2, H * .3
+        for k in range(5):
+            a = math.radians(-90 + k * 72)
+            px, py = cx + math.cos(a) * r * .5, cy + math.sin(a) * r * .5
+            pet = Image.new("L", (W, H), 0); pd = ImageDraw.Draw(pet)
+            pd.ellipse([cx - r * .28, cy - r * .98, cx + r * .28, cy], fill=255)
+            pet = pet.rotate(-k * 72 - 12, center=(cx, cy), resample=Image.BICUBIC)
+            im.paste("white", (0, 0), pet)
+        d = ImageDraw.Draw(im)
+        for k in range(5):
+            a = math.radians(-90 + k * 72 + 10)
+            d.polygon(star_pts(cx + math.cos(a) * r * .55, cy + math.sin(a) * r * .55, r * .09), fill="#DE2910")
+    elif code == "isr":
+        d.rectangle([0, H * .1, W, H * .25], fill="#0038B8"); d.rectangle([0, H * .75, W, H * .9], fill="#0038B8")
+        cx, cy, r = W / 2, H / 2, H * .2
+        lw = max(2, int(H * .035))
+        for rot in (-90, 90):
+            pts = [(cx + r * math.cos(math.radians(rot + k * 120)), cy + r * math.sin(math.radians(rot + k * 120))) for k in range(3)]
+            d.line(pts + [pts[0]], fill="#0038B8", width=lw, joint="curve")
     return im
 
 
@@ -462,7 +494,7 @@ def ball(code, R, look=(0, 0), mood="normal", acc=None, squash=1.0, eye_scale=1.
     rx, ry = r * (2 - squash) ** .5, r * squash
     # flag sized to ball bbox (slightly wider than tall like real flags)
     fw, fh = int(2 * rx), int(2 * ry)
-    f = flag(code, int(fh * 1.5), fh).resize((fw, fh), Image.LANCZOS) if code in ("usa", "gbr", "kor", "chn", "tur", "pak", "aus", "phl", "bra", "lie", "sgp", "nor", "isl", "auh", "mex", "ott", "sov", "raj", "unb", "nzl", "fji", "tuv", "hwi") else flag(code, fw, fh)
+    f = flag(code, int(fh * 1.5), fh).resize((fw, fh), Image.LANCZOS) if code in ("usa", "gbr", "kor", "chn", "tur", "pak", "aus", "phl", "bra", "lie", "sgp", "nor", "isl", "auh", "mex", "ott", "sov", "raj", "unb", "nzl", "fji", "tuv", "hwi", "can", "kwt", "vnm", "hkg", "isr") else flag(code, fw, fh)
     flag_full = Image.new("RGB", (Wc, Hc), "white")
     flag_full.paste(f, (int(cx - rx), int(cy - ry)))
     mask = Image.new("L", (Wc, Hc), 0)
