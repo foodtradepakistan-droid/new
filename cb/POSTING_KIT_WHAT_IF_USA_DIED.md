@@ -5,6 +5,8 @@
 |---|---|---|
 | `What_If_USA_Died_Every_Country_Reacts_16x9.mp4` | 1920×1080, 4:40 | YouTube, Facebook |
 | `Thumb_WD_A_Title.jpg` / `Thumb_WD_B_China.jpg` / `Thumb_WD_C_France.jpg` | 1280×720 | YouTube thumbnail A/B/C |
+| `What_If_USA_Died_Every_Country_Reacts_9x16.mp4` | 1080×1920, 4:40 | TikTok, YouTube (vertical), Reels clips |
+| `Cover_WD_A_Title_9x16.jpg` | 1080×1920 | TikTok / Reels cover |
 | `What_If_USA_Died_Every_Country_Reacts.srt` | captions | YouTube + Facebook subtitles (captions get indexed for search) |
 
 **Before uploading:** keep the file name as it is. `What_If_USA_Died_Every_Country_Reacts_16x9.mp4` already contains the main keyword, which YouTube reads as a small signal.
@@ -70,10 +72,11 @@ It's a comedy "what if", but every reaction is built on real facts: trade, the U
 
 📌 Facts used: US trade with Canada & Mexico, remittances, NATO defence spending, US troops in Japan & South Korea, the 1951 US–Philippines treaty, H-1B visas, US aid to Israel, AUKUS, the Cuba embargo, and the US dollar's share of world reserves and currency trading.
 
-#WhatIf #Countryballs #USA
+#WhatIf #Countryballs #USA #EveryCountryReacts #Polandball #America #Geography #Animation #Funny #Comedy #WorldReacts #Geopolitics #History #Countries #Mapping
 ```
 - The first two lines show in search results: the primary keyword is in line 2, and the sponsor link is on line 1, where the video says it is.
-- The **first three hashtags** appear above the title. Keep it to these three.
+- The **first three hashtags** (#WhatIf #Countryballs #USA) appear above the title, so keep them in that order.
+- Stop at **15 hashtags**. If there are more, YouTube ignores all of them.
 - Chapters start at 0:00 and each is 10 s or longer, so YouTube shows them as chapters ("key moments") in search.
 
 ### Tags (348 / 500 characters; paste as one line)
@@ -137,10 +140,43 @@ Upload the SRT as captions, because most Facebook viewers watch muted. Tag the p
 
 ---
 
-## ✂️ Shorts / Reels / TikTok clip ideas (cut from the 16:9 video)
-These need a 9:16 re-render first. Ask and I'll make them.
-| Clip | Hook text | Timestamp |
+## 📱 9:16 VERTICAL VERSION (`What_If_USA_Died_Every_Country_Reacts_9x16.mp4`)
+The full video is **4:40**. That changes where it can go:
+| Platform | Length limit | What to do |
 |---|---|---|
+| **TikTok** | 10 min | Post the full 9:16 video ✅ |
+| **YouTube** | Shorts ≤ 3 min | Upload as a normal vertical video (it won't count as a Short). Better: post the clips below as Shorts and link the full video |
+| **Instagram Reels** | 3 min | Post a clip (below), or the full video as a regular post |
+| **Facebook Reels** | 90 s | Post a clip (below) |
+
+### TikTok caption (full video)
+```
+What if the USA suddenly died? 🇺🇸💀 Wait for the ending 😂 Which country would miss America most? 👇
+#countryballs #whatif #usa #geography #fyp #polandball
+```
+Use the cover `Cover_WD_A_Title_9x16.jpg`. Turn on auto-captions. Mention Sparkwit as "link in bio" (TikTok captions don't make links clickable) and switch on the **Content disclosure → Paid partnership** toggle.
+
+### Instagram Reels caption
+```
+What if the USA died? Every country reacts 🇺🇸💀 Wait for the plot twist 😂
+Which country would miss America most? 👇
+#countryballs #polandball #whatif #usa #america #geography #animation #funnyvideos #memes #history #countries #worldmap #geopolitics #comedy #reels
+```
+
+### Clips to cut from the 9:16 video (no re-render needed: trim in CapCut / YouTube editor)
+| Clip | Hook text (on-screen + title) | Timestamp | Extra hashtags |
+|---|---|---|---|
+| Hook + news + title | "What if USA died? 💀" | 0:00–0:24 | `#America` |
+| China "Finally #1" → panic | "China's reaction 💀" | 0:57–1:13 | `#China` |
+| France takes back the statue | "France when USA dies 😂" | 1:39–1:56 | `#France #StatueOfLiberty` |
+| Russia "not celebrating" | "Russia is NOT celebrating 🙃" | 1:12–1:25 | `#Russia` |
+| Philippines reaction | "Philippines when USA dies 🇵🇭" | 2:42–2:55 | `#Philippines #Pinoy` |
+| Plot twist food coma | "Wait for it…" | 4:13–4:29 | `#PlotTwist` |
+
+**YouTube Shorts hashtags:** `#Shorts #Countryballs #WhatIf #USA #Polandball #Funny #Animation #Geography`
+In the Short, link the full video with **Related video**. It's the strongest way to send Shorts viewers to the long video.
+
+---|---|---|
 | France takes back the statue | "France when USA dies 😂" | 1:38–1:55 |
 | China "Finally #1" → panic | "China's reaction 💀" | 0:56–1:12 |
 | Plot twist food coma | "Wait for it…" | 4:13–4:28 |
