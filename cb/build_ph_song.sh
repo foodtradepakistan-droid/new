@@ -9,7 +9,7 @@ tl=json.load(open('ph_song_timeline.json'));g=json.load(open('geo/phl.json'))
 keep={k:[[[round(x,3),round(y,3)] for x,y in p] for p in v] for k,v in g.items() if k in('PHL:L','PHL:V','PHL:M','MYS','IDN','TWN','VNM','CHN','BRN')}
 open('ph_song_data.js','w').write('window.SONG2='+json.dumps(tl,ensure_ascii=False)+';\nwindow.GEO={};\nwindow.PHGEO='+json.dumps(keep,separators=(',',':'))+';\n')
 PY
-sed 's#<script src="song2_data.js"></script>#<script src="ph_song_data.js"></script>#' song2_head.part > ph_song.html && cat ph_song_body.part >> ph_song.html
+sed 's#<script src="song2_data.js"></script>#<script src="ph_song_data.js"></script>#' song2_head.part > ph_song.html && python3 -c "b=open('ph_song_body.part').read();t=open('ph_thumbs.part').read();i=b.rindex('</script>');open('ph_song.html','a').write(b[:i]+t+b[i:])"
 [ "$1" = "html" ] && exit 0
 END=$(python3 -c "import json;print(json.load(open('ph_song_timeline.json'))['end'])"); NF=$(python3 -c "print(int($END*30))")
 mkdir -p seg

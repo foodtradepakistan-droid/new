@@ -6,15 +6,15 @@
 | `Where_the_Heart_Beats_Home_16x9.mp4` | 1920×1080, 3:02 | YouTube main video, Facebook feed |
 | `Where_the_Heart_Beats_Home_9x16.mp4` | 1080×1920, 3:02 | Shorts, TikTok, Reels, FB Reels |
 | `ph_song.srt` | lyrics, timed to the song | YouTube subtitles (upload as English) |
-| `Thumb_PH_A_7641Islands.jpg` / `Thumb_PH_B_ForEveryOFW.jpg` / `Thumb_PH_C_OnlyPinoys.jpg` | 1280×720 | YouTube thumbnails A/B/C |
-| `Cover_PH_A/B/C_…_9x16.jpg` | 1080×1920 | Shorts / TikTok / Reels covers |
+| `Thumb_PH_A_7641Islands.jpg` / `Thumb_PH_B_ComingHome.jpg` / `Thumb_PH_C_OnlyPinoys.jpg` | 1280×720 | YouTube thumbnails A/B/C |
+| `Cover_PH_A_7641Islands_9x16.jpg` / `Cover_PH_B_ComingHome_9x16.jpg` / `Cover_PH_C_OnlyPinoys_9x16.jpg` | 1080×1920 | Shorts / TikTok / Reels covers |
 
 ## 🧪 A/B: 3 hooks
 | Variant | Hook | Pulls in |
 |---|---|---|
-| **A: "7,641 Islands, One Home ❤"** | Pride + geography | Search, Filipino pride, students |
-| **B: "For Every OFW: Uuwi Rin Tayo ❤"** | Emotion, homesickness | OFWs and their families (very shareable) |
-| **C: "Only Pinoys Will Get This"** | Curiosity, in-group humor | Browse/suggested, TikTok, FB |
+| **A: "7,641 Islands · 1 Home ❤" (happy-crying ball, gold map)** | Pride + geography | Search, Filipino pride, students |
+| **B: "Coming Home 🥹" (OFW in the city → Lola on the beach)** | Emotion, homesickness | OFWs and their families (very shareable) |
+| **C: "Only Pinoys Get This 😂" (Tito on videoke, Lola with the tsinelas)** | Curiosity, in-group humor | Browse/suggested, TikTok, FB |
 
 Test **one change at a time**; wait 48–72 h or 1,000+ views per variant. My bet: **B wins on Facebook, C on TikTok, A on YouTube search.**
 
