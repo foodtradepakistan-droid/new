@@ -279,6 +279,32 @@ def flag(code, W, H):
         d.rectangle([0, H * .2 - 6, W, H * .2 + 6], fill="black"); d.rectangle([0, H * .8 - 6, W, H * .8 + 6], fill="black")
         cx, cy = W / 2, H * .45
         d.chord([cx - H * .2, cy - H * .14, cx + H * .2, cy + H * .14], 180, 360, fill="white"); d.polygon(star_pts(cx, H * .62, H * .09, rot=-90), fill="white")
+    elif code == "idn":
+        d.rectangle([0, 0, W, H / 2], fill="#CE1126")
+    elif code == "pol":
+        d.rectangle([0, H / 2, W, H], fill="#DC143C")
+    elif code == "vnm":
+        d.rectangle([0, 0, W, H], fill="#DA251D"); d.polygon(star_pts(W / 2, H / 2, H * .3), fill="#FFFF00")
+    elif code == "can":
+        d.rectangle([0, 0, W, H], fill="white"); d.rectangle([0, 0, W * .25, H], fill="#D80621"); d.rectangle([W * .75, 0, W, H], fill="#D80621")
+        cx, cy, r = W / 2, H * .5, H * .3
+        pts = [(0, -1), (.12, -.72), (.3, -.8), (.24, -.38), (.52, -.6), (.6, -.48), (.88, -.52), (.8, -.28), (.98, -.18), (.62, .1), (.7, .3), (.1, .26), (.08, .7), (-.08, .7), (-.1, .26), (-.7, .3), (-.62, .1), (-.98, -.18), (-.8, -.28), (-.88, -.52), (-.6, -.48), (-.52, -.6), (-.24, -.38), (-.3, -.8), (-.12, -.72)]
+        d.polygon([(cx + x * r, cy + y * r) for x, y in pts], fill="#D80621")
+    elif code == "mys":
+        for i in range(14):
+            d.rectangle([0, i * H / 14, W, (i + 1) * H / 14], fill="#CC0001" if i % 2 == 0 else "white")
+        cw, ch = W * .5, H * 8 / 14
+        d.rectangle([0, 0, cw, ch], fill="#010066")
+        d.ellipse([cw * .12, ch * .18, cw * .12 + ch * .64, ch * .82], fill="#FFCC00")
+        d.ellipse([cw * .2, ch * .22, cw * .2 + ch * .58, ch * .78], fill="#010066")
+        d.polygon(star_pts(cw * .72, ch * .5, ch * .2, inner=.5), fill="#FFCC00")
+    elif code == "are":
+        d.rectangle([0, 0, W, H / 3], fill="#00732F"); d.rectangle([0, H * 2 / 3, W, H], fill="#000000"); d.rectangle([0, 0, W * .27, H], fill="#FF0000")
+    elif code == "tls":
+        d.rectangle([0, 0, W, H], fill="#DC241F")
+        d.polygon([(0, 0), (W * .5, H / 2), (0, H)], fill="#FFC726")
+        d.polygon([(0, 0), (W * .33, H / 2), (0, H)], fill="black")
+        d.polygon(star_pts(W * .12, H * .5, H * .13, rot=-60), fill="white")
     return im
 
 

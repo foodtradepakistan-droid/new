@@ -16,7 +16,7 @@ SAY = [("Mosaddegh", "Mo-sah-degh"), ("Khamenei", "Kha-meh-nay-ee"), ("Qasem", "
 
 
 def spoken(t):
-    for a, b in SAY:
+    for a, b in getattr(_m, "SAY", []) + SAY:
         t = t.replace(a, b)
     return t
 

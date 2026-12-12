@@ -2,7 +2,7 @@ import os, itertools
 from multiprocessing import Pool
 import balls
 from balls import ball
-from script import C
+import importlib, os as _os; C = importlib.import_module(_os.environ.get("SCRIPT", "script")).C
 balls.SS = 3
 R = 260
 os.makedirs("sprites", exist_ok=True)
