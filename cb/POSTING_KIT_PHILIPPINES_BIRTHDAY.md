@@ -4,8 +4,8 @@
 | File | Format | Use |
 |---|---|---|
 | `Philippines_Birthday_Party_16x9.mp4` | 1920×1080, 11:07 | YouTube main video, Facebook |
-| `Thumb_BDAY_A_OnlyOneCame.jpg` / `Thumb_BDAY_B_WorstExcuses.jpg` / `Thumb_BDAY_C_WhoShowedUp.jpg` | 1280×720 | YouTube thumbnails A/B/C |
-| `Cover_BDAY_A_OnlyOneCame_9x16.jpg` / `Cover_BDAY_B_WorstExcuses_9x16.jpg` / `Cover_BDAY_C_WhoShowedUp_9x16.jpg` | 1080×1920 | Shorts / TikTok / Reels covers for the clips |
+| `Thumb_BDAY_A_OnlyOneCame.jpg` / `Thumb_BDAY_B_EveryoneSaidNo.jpg` / `Thumb_BDAY_C_WhoShowedUp.jpg` | 1280×720 | YouTube thumbnails A/B/C |
+| `Cover_BDAY_A_OnlyOneCame_9x16.jpg` / `Cover_BDAY_B_EveryoneSaidNo_9x16.jpg` / `Cover_BDAY_C_WhoShowedUp_9x16.jpg` | 1080×1920 | Shorts / TikTok / Reels covers for the clips |
 
 **Story:** Philippines turns 128 (Independence Day, June 12) and invites all 195 countries. Everyone says yes... then 21 countries call with ridiculous excuses (USA, China, Japan, Korea, India, UK, France, Germany, Italy, Spain, Russia, Canada, Australia, Brazil, UAE, Singapore, Indonesia vs Malaysia, Vietnam, Switzerland, Poland, New Zealand). At 11:58 PM there's a knock... it's **Timor-Leste**, who took a boat and swam the last part, because the Philippines sent peacekeepers when Timor-Leste was born. Ending gag: everyone shows up the next morning, and Italy arrives 15 hours late.
 
@@ -13,7 +13,7 @@
 | Variant | Hook | Pulls in |
 |---|---|---|
 | **A: "195 INVITED · ONLY 1 CAME"** (crying Philippines, empty party, "?" at the door) | Mystery + emotion | Browse/suggested (best CTR bet) |
-| **B: "WORST EXCUSES 😂"** (angry Philippines surrounded by excuse bubbles) | Comedy | Countryball fans, comments |
+| **B: "EVERYONE SAID NO 😭"** (angry Philippines, DECLINED excuse notifications) | Comedy | Countryball fans, comments |
 | **C: "ONLY ONE SHOWED UP... WHO?! 👀"** (happy-crying Philippines, silhouette guest) | Curiosity (who?) | Retention, clicks from the "who" question |
 
 Don't reveal Timor-Leste in the title or thumbnail: the mystery is the reason to watch to the end.
