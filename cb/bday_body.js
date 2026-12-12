@@ -209,7 +209,7 @@ function sceneCall(t,sh){const ls=SH[sh],code=callCode(sh),t0=ls[0].start;const 
  // bubbles
  ls.forEach(l=>{if(l.spk==='n')return;if(l.spk==='phl')spkBubble(l,t,330,540,{w:640,size:40});else{const bx=code==='idn'?(l.spk==='idn'?wx+ww*.25:wx+ww*.75):wx+ww/2;spkBubble(l,t,bx+ox,wy+wh*.6-230,{w:760,size:40})}});
  // excuse card
- const ec=ls[0].end+.2;if(t>ec){const k=eB(P(t,ec,.3));ctx.save();ctx.translate(960,1000);ctx.scale(k,k);const s1=`EXCUSE #${idx+1}: ${EXC[code]}`;const sz=fitSize(s1,50,1700);const w=tw(s1,sz)+80;rr(-w/2,-42,w,84,20,'#111','#ffd54a',5);txt(s1,0,2,sz,'#ffd54a',{stroke:false});ctx.restore()}
+ const ec=ls[0].end+.2;if(t>ec&&!window.NOEXC){const k=eB(P(t,ec,.3));ctx.save();ctx.translate(960,1000);ctx.scale(k,k);const s1=`EXCUSE #${idx+1}: ${EXC[code]}`;const sz=fitSize(s1,50,1700);const w=tw(s1,sz)+80;rr(-w/2,-42,w,84,20,'#111','#ffd54a',5);txt(s1,0,2,sz,'#ffd54a',{stroke:false});ctx.restore()}
  // gag overlays
  if(code==='chn'){const l=ls.find(q=>q.gag==='label');if(l&&t>l.start&&t<l.end+2){ctx.save();ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(0,0,1920,1080);const k=eB(P(t,l.start,.3));ctx.translate(560,480);ctx.scale(k,k);balloon(0,-60,140,'#ff4f7b',t,0,0);rr(-150,-40,300,70,10,'#fff','#000',4);txt('MADE IN CHINA',0,-4,38,'#c4142c',{stroke:false});ctx.restore()}}
  hud(t);
