@@ -34,7 +34,7 @@ function flagAR(k){const im=IMG['flag_'+k.split('_')[0]];return im&&im.width?im.
 function wflag(k,x,y,w,t,o={}){const {im,m}=fimg(k);if(!im)return;const h=w*flagAR(k);ctx.save();ctx.globalAlpha*=o.alpha??1;
   ctx.translate(x,y+h/2);ctx.scale(o.sx??1,o.sy??1);ctx.translate(0,-h/2);if(m==='f'){ctx.translate(0,h);ctx.scale(1,-1)}if(m==='m'){ctx.translate(w,0);ctx.scale(-1,1)}
   const N=36,amp=o.amp??.06;for(let i=0;i<N;i++){const u=i/N;const dy=Math.sin(u*6-t*3+x*.01)*h*amp*u*(m==='f'?-1:1);ctx.drawImage(im,u*im.width,0,im.width/N+1,im.height,u*w,dy,w/N+1,h)}
-  const g=ctx.createLinearGradient(0,0,w,0);for(let i=0;i<=6;i++)g.addColorStop(i/6,`rgba(0,0,0,${.12*(.5+.5*Math.sin(i*1.9-t*3))})`);ctx.fillStyle=g;ctx.fillRect(0,-h*.1,w,h*1.2);ctx.restore()}
+  const g=ctx.createLinearGradient(0,0,w,0);for(let i=0;i<=6;i++)g.addColorStop(i/6,`rgba(0,0,0,${.12*(.5+.5*Math.sin(i*1.9-t*3))})`);ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.restore()}
 // a flag on a pole that flips from kA to kB at t0 (vertical flip anim, or horizontal for _m)
 function pole(x,gy,hgt,kA,kB,t0,t,o={}){const w=o.w||hgt*.42;ctx.fillStyle='#d9dde3';ctx.fillRect(x-5,gy-hgt,10,hgt);ctx.fillStyle='#b8bcc4';ctx.fillRect(x+1,gy-hgt,4,hgt);ctx.fillStyle=GOLD;ctx.beginPath();ctx.arc(x,gy-hgt-8,11,0,7);ctx.fill();
   const p=t0===null||t0===undefined?0:P(t,t0,.7);const k=p<.5?kA:kB;const c=Math.abs(Math.cos(Math.PI*p));const hor=(kB||'').endsWith('_m')||(kA||'').endsWith('_m');
@@ -139,13 +139,13 @@ function sceneMapFlip(sh,t){ocean(t,true);const sc=WSC();const mc=mapCanvas('nig
   ctx.restore();const total=Math.round(lerp(0,193,cl(cnt/PINS.length)*(t>t1+.5?1:.999)));
   rr(W*.03,H*.05,520,100,20,'rgba(0,0,0,.65)',GOLD,4);txt('FLAGS FLIPPED',W*.03+30,H*.05+36,30,GOLD,{align:'left',stroke:false,font:'X'});txt(String(t>t1+.5?193:total),W*.03+30,H*.05+74,46,WHITE,{align:'left',stroke:false})}
 // ---------------------------------------------------------------- YARD (morning reactions)
-const CMPLAB={pol_f:['POLAND','UPSIDE DOWN'],idn:['INDONESIA',''],mco:['MONACO',''],can:['CANADA','RIGHT WAY UP'],can_f:['CANADA','UPSIDE DOWN'],irl_m:['IRELAND','MIRRORED'],irl:['IRELAND',''],civ:['IVORY COAST',''],rus_f:['RUSSIA','UPSIDE DOWN'],srb:['SERBIA','(NO COAT OF ARMS)'],gbr:['UK','RIGHT WAY UP'],gbr_f:['UK','UPSIDE DOWN']};
+const CMPLAB={pol_f:['POLAND','UPSIDE DOWN'],idn:['INDONESIA',''],mco:['MONACO',''],can:['CANADA','RIGHT WAY UP'],can_f:['CANADA','UPSIDE DOWN'],irl_m:['IRELAND','MIRRORED'],irl:['IRELAND',''],civ:['IVORY COAST',''],rus_f:['RUSSIA','UPSIDE DOWN'],srb:['SERBIA','(NO COAT OF ARMS)'],gbr:['UK','RIGHT WAY UP'],bra:['BRAZIL','RIGHT WAY UP'],bra_f:['BRAZIL','UPSIDE DOWN'],chn:['CHINA','RIGHT WAY UP'],chn_f:['CHINA','UPSIDE DOWN'],gbr_f:['UK','UPSIDE DOWN']};
 function cmpCard(sh,t){const cm=sh.cmp||[];let k=-1;cm.forEach((c,i)=>{if(t>=cueT(sh,c[2])-.1)k=i});if(k<0)return;const [a,b,cue]=cm[k];const tq=cueT(sh,cue)-.1;const end=k<cm.length-1?cueT(sh,cm[k+1][2])-.1:tq+7.5;if(t>end+.3)return;
-  const q=P(t,tq,.45)*(1-P(t,end,.3));const cx=W/2,cy=H*.24;ctx.save();ctx.globalAlpha=q;ctx.translate(cx,cy);ctx.scale(lerp(.8,1,eB(q)),lerp(.8,1,eB(q)));rr(-560,-150,1120,300,30,'rgba(10,10,20,.82)',GOLD,4);
+  const q=P(t,tq,.45)*(1-P(t,end,.3));const side=sh.cast.length===1;const cx=side?W*.71:W/2,cy=side?H*.6:H*.27,cs=side?.78:1;ctx.save();ctx.globalAlpha=q;ctx.translate(cx,cy);ctx.scale(cs*lerp(.8,1,eB(q)),cs*lerp(.8,1,eB(q)));rr(-560,-178,1120,328,30,'rgba(10,10,20,.82)',GOLD,4);
   const fw=300;flagCard(a,-300,-20,fw,{sy:a.endsWith('_f')?Math.max(.05,Math.abs(Math.cos(Math.PI*cl((t-tq-.4)/.6+1)))):1});flagCard(b,300,-20,fw);
   const eq=(a.split('_')[0]===b.split('_')[0])?'→':(a==='mco'?'≈':'=');txt(eq,0,-20,110,GOLD,{sw:10,scale:eB(P(t,tq+.5,.3))});
-  [[a,-300],[b,300]].forEach(([k_,x])=>{const lb=CMPLAB[k_]||[NAMES[k_.split('_')[0]]||'',''];txt(lb[0],x,108,40,WHITE,{sw:6});if(lb[1])txt(lb[1],x,-130,26,'#ffd27a',{stroke:false,font:'X'})});ctx.restore()}
-function sceneYard(sh,t){const gy=H*.82,L=sh.lines,l=curLine(t);morning(gy,t);const cast=sh.cast;const n=cast.length;const R=n===1?160:n===2?140:n===3?125:110;const pos={};cast.forEach(([c,x])=>pos[c]=x);sh._pos=pos;
+  [[a,-300],[b,300]].forEach(([k_,x])=>{const lb=CMPLAB[k_]||[NAMES[k_.split('_')[0]]||'',''];txt(lb[0],x,108,40,WHITE,{sw:6});if(lb[1])txt(lb[1],x,-152,26,'#ffd27a',{stroke:false,font:'X'})});ctx.restore()}
+function sceneYard(sh,t){const gy=H*.82,L=sh.lines,l=curLine(t);morning(gy,t);let cast=sh.cast;const n=cast.length;if(n===1&&(sh.cmp||[]).length)cast=[[cast[0][0],.27]];const R=n===1?160:n===2?140:n===3?125:110;const pos={};cast.forEach(([c,x])=>pos[c]=x);sh._pos=pos;
   if(sh.id==='c2_aus'){ladder(W*.86,gy,H*.5,.12);}
   cast.forEach(([c,px])=>{const x=W*px;const k0=fkey(c,sh.s+.01),k1=fkey(c,t);let t0=null,kA=k1,kB=k1;if(c==='irl'&&sh.id==='c2_fra'){t0=cueT(sh,'sideways#1');kA='irl';kB='irl_m'}
     pole(x+R*.55,gy-R*.2,H*.5,kA,kB,t0,t,{w:H*.2})});
