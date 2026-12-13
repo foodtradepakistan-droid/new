@@ -3,7 +3,7 @@
 set -e
 cd /home/user/new/cb
 if [ "$1" == "tts" ]; then SCRIPT=xmas_script PFX=xmas_ python3 tts.py; rm -f xmas_timeline_raw.json xmas_voice_raw.wav; SCRIPT=xmas_script python3 sprites.py; fi
-[ -f xmas_timeline_raw.json ] || python3 retime.py xmas_ '{"^(sept|oct|nov|simbang|party|noche|ny|jan|home)_": 0.5, "title_card": 0.6}'
+[ -f xmas_timeline_raw.json ] || python3 retime.py xmas_ '{"^(sept|oct|nov|simbang|party|noche|ny|jan|home)_": 1.0, "title_card": 0.8, "outro_end": 1.5}'
 python3 mk_xmas.py
 PAGE=xmas.html node render.js info 1920 1080 > xmas_info.json 2>/dev/null
 PFX=xmas_ BELLS=1 MOOD='{"hook":"warm","title":"sting","sept":"happy","oct":"happy","nov":"comedy","simbang":"warm","party":"comedy","noche":"warm2","ny":"party","jan":"comedy","home":"happy","outro":"party"}' python3 bday_audio.py

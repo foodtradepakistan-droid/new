@@ -45,7 +45,7 @@ function tv(x,y,w,h,fn){rr(x-14,y-14,w+28,h+28,20,'#111');ctx.save();ctx.beginPa
 function fruit12(x,y,s){const F=['🍇','🍊','🍈','🍎','🍐','🍑','🥥','🍒','🍉','🍋','🫐','🍏'];F.forEach((f,i)=>emo(f,x+((i%6)-2.5)*80*s,y+Math.floor(i/6)*80*s,64*s))}
 // ---------- scenes ----------
 function sHook(t,sh){const ls=SH[sh];room(t,{tod:'night',xmas:1,banner:'MALIGAYANG PASKO!',table:()=>{emo('🎁',800,650,90);emo('🎁',1000,660,80);emo('🍝',1180,660,80)},clock:[11,30]});
- B_('usa',700,760,130,t,{mood:'sad',look:'u',rot:1.45});santaHat(700,760,130,1.2);
+ B_('usa',700,760,130,t,{mood:'sad',look:'u',rot:1.45});
  const hop=Math.abs(Math.sin(t*Math.PI*1.6))*30;B_('phl',1150,690-hop,140,t,{mood:'happy',look:'l'});santaHat(1150,690-hop,140);
  bub(ls,t,{usa:[760,560,700],phl:[1150,520,640]});popTxt('DAY 115 😵',960,140,110,'#ff4f4f',ls[0].start+.3,t,{rot:-.04});
  const l4=ls[3];if(l4)popTxt('128 DAYS OF CHRISTMAS 🎄',960,140,90,'#ffd54a',wt(l4,'hundred'),t);vignette(.45)}
@@ -89,8 +89,8 @@ function sOct(t,sh){const ls=SH[sh];
 function sNov(t,sh){const ls=SH[sh];
  if(sh==='nov_traffic'){skyG('#ff9a5c','#ffd28a',600);ctx.fillStyle='#5a5f7a';for(let i=0;i<16;i++){const h=150+250*rnd(i*3);ctx.fillRect(i*125,600-h,110,h)}ground(600,'#4a4f5a','#2a2d35');ctx.fillStyle='#ffd54a';for(let x=0;x<1920;x+=160)ctx.fillRect(x,820,80,10);
   rr(80,120,240,90,10,'#0b6b2f','#fff',4);txt('EDSA',200,165,56,'#fff',{stroke:false});
-  for(let r=0;r<3;r++)for(let i=0;i<5;i++){const x=i*420-100+r*140+Math.sin(t*.3+i)*4,y=700+r*120;if(r===1&&i===2)continue;jeep(x,y,t*.1)}
-  jeep(960,820,t*.1);B_('usa',880,690,70,t,{mood:moodOf('usa',t,'normal',sh),look:'r',shadow:false});B_('phl',1050,690,72,t,{mood:moodOf('phl',t,'happy',sh),look:'l',shadow:false});santaHat(1050,690,72);
+  for(let r=0;r<3;r++)for(let i=0;i<5;i++){const x=i*420-100+r*140+Math.sin(t*.3+i)*4,y=700+r*120;if(r===1&&i===2)continue;jeep(x,y,t*.1,['BACLARAN','CUBAO','MONUMENTO','QUIAPO'][(i+r)%4])}
+  jeep(960,820,t*.1,'CHRISTMAS RUSH');B_('usa',880,690,70,t,{mood:moodOf('usa',t,'normal',sh),look:'r',shadow:false});B_('phl',1050,690,72,t,{mood:moodOf('phl',t,'happy',sh),look:'l',shadow:false});santaHat(1050,690,72);
   const n=Math.min(4,1+Math.floor((t-SHS[sh].s)/2));popTxt(`⏱️ ${n} HOURS`,1600,170,70,'#ff3b3b',SHS[sh].s+.5,t);bub(ls,t,{usa:[880,580,660],phl:[1050,580,640]})}
  else if(sh==='nov_bonus'){skyG('#fff1d6','#ffd9a8');ctx.fillStyle='#e8d4b0';ctx.fillRect(0,780,1920,300);[300,960,1620].forEach((x,i)=>xtree(x,780,.9+.2*(i===1),t));
   rr(560,60,800,110,20,'#e8102e','#fff',6);txt('MEGA CHRISTMAS SALE 50%',960,116,58,'#fff',{stroke:false});popTxt('💰 13TH MONTH PAY!',960,240,70,'#ffd54a',ls[0].start+.5,t);
@@ -147,10 +147,10 @@ function sParty(t,sh){const ls=SH[sh];
   const singer=sing2&&t>sing2.start?'phl':'usa';
   B_('usa',380,720,120,t,{mood:moodOf('usa',t,'happy',sh),look:'r'});santaHat(380,720,120);emo('🎤',480,740,60,.4);
   B_('phl',1560,720,120,t,{mood:moodOf('phl',t,'happy',sh),look:'l'});santaHat(1560,720,120);if(singer==='phl')emo('🎤',1460,740,60,-.4);
-  B_('tit',1780,900,90,t,{mood:moodOf('tit',t,'happy',sh),look:'l'});curlers(1780,900,90);
+  B_('tit',1760,840,90,t,{mood:moodOf('tit',t,'happy',sh),look:'l'});curlers(1760,840,90);
   if(sing&&t>sing.start&&t<(s62?s62.start:1e9))notes(t,380,560,4,'#ffd54a');if(sing2&&t>sing2.start&&t<(s100?s100.start:1e9))notes(t,1560,560,5,'#ffd54a');
   if(sc===62)popTxt('62 😬',960,180,120,'#ff3b3b',s62.start,t);if(sc===100)popTxt('💯 PERFECT!',960,180,120,'#ffd54a',s100.start,t);
-  bub(ls,t,{usa:[420,560,640],phl:[1540,560,640],tit:[1700,760,560]})}
+  bub(ls,t,{usa:[420,560,640],phl:[1540,560,640],tit:[1680,720,560]})}
  else{room(t,{tod:'day',xmas:1,banner:'MALIGAYANG PASKO!',clock:[9,0],table:false});
   ctx.fillStyle='#6b4423';ctx.fillRect(1250,300,420,520);ctx.strokeStyle='#3a2410';ctx.lineWidth=6;ctx.strokeRect(1250,300,420,520);ctx.fillStyle='#000';ctx.fillRect(1456,310,8,500);
   ctx.save();ctx.beginPath();ctx.rect(1450,310,20,500);ctx.clip();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(1460,520,9,0,7);ctx.fill();ctx.beginPath();ctx.arc(1460,555,9,0,7);ctx.fill();ctx.restore();
