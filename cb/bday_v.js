@@ -7,6 +7,7 @@ function targetX(l){if(!l)return 960;if(window.SPKX){if(l.spk==='n')return null;
 const CAMK=LINES.map(l=>[l.start-.15,l]);
 function camX(t){let prev=960,cur=960,t0=0;for(const[s,l]of CAMK){if(s>t)break;const x=targetX(l);if(x==null)continue;prev=cur;cur=x;t0=s}const k=eIO(P(t,t0,.6));const x=lerp(prev,cur,k);return cl(x,VW/2,1920-VW/2)}
 function drawScene(t){const sh=shotAt(t),r=ROOT[sh];const l=curLine(t);let shx=0,shy=0;if(l&&l.spk!=='n'&&/[A-Z]{4,}.*[!?]$/.test(l.text)&&t<l.start+.35){shx=Math.sin(t*95)*7;shy=Math.cos(t*80)*5}ctx.translate(shx,shy);
+ if(window.VSCENE)return VSCENE(t,sh,r);
  if(r==='hook')sceneHook(t,sh);else if(r==='title')sceneTitle(t,sh);else if(r==='plan')scenePlan(t,sh);else if(r==='invite')sceneInvite(t,sh);else if(r==='chat')sceneChat(t,sh);else if(r==='prep')scenePrep(t,sh);
  else if(/^c[a-z]{3}$/.test(r))sceneCall(t,sh);else if(r==='montage')sceneMontage(t,sh);else if(r==='sad')sceneSad(t,sh);else if(r==='knock')sceneKnock(t,sh);else if(r==='reveal')sceneReveal(t,sh);else if(r==='flash')sceneFlash(t,sh);else if(r==='party')sceneParty(t,sh);else if(r==='moral')sceneMoral(t,sh);else if(r==='next')sceneNext(t,sh);else sceneOutro(t,sh)}
 function subCard(t){// dialogue subtitle for the current (or just finished) character line

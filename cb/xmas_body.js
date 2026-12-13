@@ -218,6 +218,7 @@ E('cheer',SH.ny_jump.find(l=>/Happy New Year/.test(l.text)).start);E('horn',SH.n
 E('boing',SH.jan_over.find(l=>l.gag==='faint').start);E('doorbell',SHS.home_ita.s+.2);E('jingle',SHS.home_sept.s+.4);
 window.EVENTS=EVS;window.END=TL.end;
 window.VHEAD=['128 DAYS OF','CHRISTMAS 🎄'];
+window.VSCENE=(t,sh,r)=>({hook:sHook,title:sTitle,sept:sSept,oct:sOct,nov:sNov,simbang:sSimbang,party:sParty,noche:sNoche,ny:sNY,jan:sJan,home:sHome,outro:sOutro})[r](t,sh);
 window.VLABELF=(t,sh,r)=>{if(r==='title'||r==='outro')return '';const d=DAYSHOT[sh]??DAY[r];if(d==null)return '';if(d==='FEB')return '🇮🇹 FEBRUARY?!';if(r==='home')return '🇺🇸 BACK IN AMERICA · DAY 1';return `🎄 DAY ${d}/128 · USA ENERGY ${energyAt(t)}%`};
 render=function(t){ctx.save();const sh=shotAt(t),r=ROOT[sh];ctx.clearRect(0,0,W,H);const l=curLine(t);let shx=0,shy=0;if(l&&l.spk!=='n'&&/[A-Z]{4,}.*[!?]$/.test(l.text)&&t<l.start+.35){shx=Math.sin(t*95)*7;shy=Math.cos(t*80)*5}ctx.translate(shx,shy);
  ({hook:sHook,title:sTitle,sept:sSept,oct:sOct,nov:sNov,simbang:sSimbang,party:sParty,noche:sNoche,ny:sNY,jan:sJan,home:sHome,outro:sOutro})[r](t,sh);
