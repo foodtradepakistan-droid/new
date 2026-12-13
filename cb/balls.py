@@ -15,7 +15,7 @@ def star_pts(cx, cy, r, rot=-90, inner=0.382):
 
 
 # ---------------- flags (drawn into a WxH image) ----------------
-ALIAS = {"gbrw": "gbr", "gerw": "ger", "ott": "tur", "fraw": "fra", "usaw": "usa"}
+ALIAS = {"tit": "phl", "kid": "phl", "gbrw": "gbr", "gerw": "ger", "ott": "tur", "fraw": "fra", "usaw": "usa"}
 
 
 def flag(code, W, H):

@@ -3,7 +3,9 @@ import json, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
 
 SR = 44100
-info = json.load(open('bday_info.json')); tl = json.load(open('bday_timeline.json'))
+import os
+PFX = os.environ.get('PFX', 'bday_'); BELLS = os.environ.get('BELLS') == '1'
+info = json.load(open(PFX + 'info.json')); tl = json.load(open(PFX + 'timeline.json'))
 END = info['END']; N = int((END + 2) * SR); rng = np.random.default_rng(3)
 lp = lambda x, f, o=2: sosfilt(butter(o, f, 'low', fs=SR, output='sos'), x)
 hp = lambda x, f, o=2: sosfilt(butter(o, f, 'high', fs=SR, output='sos'), x)
@@ -80,9 +82,17 @@ def shaker():
 
 K, S_, H_, HO = kick(), snare(), hat(), hat(True)
 
+
+def sleigh():
+    n = int(.12 * SR); t = np.arange(n) / SR
+    x = sum(np.sin(2 * np.pi * f * t + rng.uniform(0, 6)) for f in (5200, 6300, 7400, 8100)) * .25 + hp(rng.standard_normal(n), 6000) * .3
+    return x * np.exp(-t * 30) * .3
+
+
 # ---------- moods per shot ----------
 MOOD = dict(hook='mystery', title='sting', plan='happy', invite='happy', chat='happy', prep='happy', montage='comedy2', sad='sad', knock='tension',
             reveal='warm', flash='warm', party='party', moral='warm2', next='comedy', outro='party')
+if os.environ.get('MOOD'): MOOD = json.loads(os.environ['MOOD'])
 shots = []
 for l in tl['lines']:
     if not shots or shots[-1][0] != l['shot']:
@@ -127,6 +137,9 @@ def style(m, t0, t1):
                 if b % 2 == 1:
                     for k in range(4):
                         add(out, marimba(nf(ch[0] + 24 + mel[(b * 4 + k) % 8]), .3), t + (2 + k * .5) * beat, .1)
+            if BELLS and m in ('happy', 'party', 'comedy', 'comedy2'):
+                for k in range(8):
+                    add(out, sleigh(), t + k * beat / 2, .5 if k % 2 == 0 else .3)
             # drums
             add(dr, K, t, .7); add(dr, K, t + 2 * beat, .6)
             if m == 'party': add(dr, K, t + beat, .55); add(dr, K, t + 3 * beat, .55)
@@ -178,7 +191,7 @@ music = music + drums * .55
 music[: int(.5 * SR)] *= np.linspace(0, 1, int(.5 * SR))
 fo = int(3 * SR); e = int(END * SR); music[e - fo:e] *= np.linspace(1, 0, fo); music[e:] = 0
 music /= np.max(np.abs(music)) + 1e-9
-sf.write('bday_music.wav', (music * .8).astype(np.float32), SR)
+sf.write(PFX + 'music.wav', (music * .8).astype(np.float32), SR)
 
 # ---------- SFX ----------
 fx = np.zeros(N)
@@ -271,11 +284,22 @@ def boom():
     return lp(rng.standard_normal(n), 400) * 1.5 * np.exp(-t * 3) + np.pad(kick(), (0, n - len(kick())))
 
 
+def bell():
+    return sum(tone(f, 3.0, dec=1.2) * a for f, a in [(392, .5), (784, .25), (1176, .12), (523, .1)])
+
+
+def jingle():
+    out = np.zeros(int(1.2 * SR))
+    for k in range(8):
+        x = sleigh() * 3; i = int(k * .13 * SR); out[i:i + len(x)] += x[:len(out) - i]
+    return out
+
+
 SFX = dict(ring=ring(), whoosh=whoosh(), stamp=stamp(), boing=boing(), pop=pop(), msg=msg(), horn=horn(), knock=knock(), door=door(), cheer=cheer(),
-           ding=ding(), doorbell=doorbell(), launch=launch(), fall=fall(), boom=boom())
-GAIN = dict(ring=.5, whoosh=.35, stamp=.9, boing=.45, pop=.5, msg=.45, horn=.55, knock=1.0, door=.6, cheer=.7, ding=.5, doorbell=.6, launch=.5, fall=.5, boom=.8)
+           ding=ding(), doorbell=doorbell(), launch=launch(), fall=fall(), boom=boom(), bell=bell(), jingle=jingle())
+GAIN = dict(ring=.5, whoosh=.35, stamp=.9, boing=.45, pop=.5, msg=.45, horn=.55, knock=1.0, door=.6, cheer=.7, ding=.5, doorbell=.6, launch=.5, fall=.5, boom=.8, bell=.6, jingle=.6)
 for e in info['EVENTS']:
     add(fx, SFX[e['type']], e['t'], GAIN[e['type']] * e.get('v', 1))
 fx /= max(1, np.max(np.abs(fx)))
-sf.write('bday_sfx.wav', fx.astype(np.float32), SR)
+sf.write(PFX + 'sfx.wav', fx.astype(np.float32), SR)
 print('segments:', [(m, round(a, 1)) for m, a, _ in segs])

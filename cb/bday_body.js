@@ -65,18 +65,18 @@ function room(t,o={}){const tod=o.tod||'day';const wc=WALL[tod];let g=ctx.create
  if(o.rain){ctx.strokeStyle='rgba(200,220,255,.6)';ctx.lineWidth=2;for(let i=0;i<60;i++){const x=116+((rnd(i)*408+t*80)%408),y=176+((rnd(i*2)*318+t*700)%318);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-6,y+22);ctx.stroke()}}
  ctx.restore();ctx.strokeStyle='#6b4423';ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(320,176);ctx.lineTo(320,494);ctx.moveTo(116,335);ctx.lineTo(524,335);ctx.stroke();
  // banner + decorations
- const sad=o.sad||0;banderitas(40,t,40,1);
- ctx.save();ctx.translate(960,230);ctx.rotate(sad*.06);rr(-460,-55,920,110,24,'#FCD116','#7a5a00',6);txt('HAPPY BIRTHDAY, PILIPINAS! 🎉'.replace(' 🎉',''),0,2,64,'#CE1126',{sw:10,sc:'#fff'});ctx.restore();
- const bc=['#ff4f7b','#4fc3ff','#ffd54a','#7cff6b','#b07cff','#ff9a3c'];[[640,420],[700,380],[600,360],[1290,400],[1350,360],[1240,350]].forEach(([x,y],i)=>balloon(x,y,48,bc[i],t,sad,i));
+ const sad=o.sad||0;if(!o.xmas)banderitas(40,t,40,1);
+ ctx.save();ctx.translate(960,230);ctx.rotate(sad*.06);rr(-460,-55,920,110,24,'#FCD116','#7a5a00',6);txt(o.banner||'HAPPY BIRTHDAY, PILIPINAS!',0,2,64,'#CE1126',{sw:10,sc:'#fff'});ctx.restore();
+ const bc=['#ff4f7b','#4fc3ff','#ffd54a','#7cff6b','#b07cff','#ff9a3c'];if(o.xmas)xmasDeco(t,o);else [[640,420],[700,380],[600,360],[1290,400],[1350,360],[1240,350]].forEach(([x,y],i)=>balloon(x,y,48,bc[i],t,sad,i));
  clockFace(1460,420,62,...(o.clock||[6,0]));
  // floor
  g=ctx.createLinearGradient(0,820,0,1080);g.addColorStop(0,'#c98a55');g.addColorStop(1,'#8d5a33');ctx.fillStyle=g;ctx.fillRect(0,820,1920,260);ctx.strokeStyle='rgba(60,30,10,.35)';ctx.lineWidth=3;for(let y=860;y<1080;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1920,y);ctx.stroke()}
  // door + videoke
  door(1700,390,o.door||{});
- videoke(1530,700,.62,t,o.vk||{off:o.dark});
+ if(!o.xmas)videoke(1530,700,.62,t,o.vk||{off:o.dark});
  // table
  ctx.fillStyle='#f4f4f4';ctx.beginPath();ctx.roundRect(560,690,800,40,10);ctx.fill();ctx.fillStyle='#e9e9ef';ctx.fillRect(570,730,780,120);ctx.fillStyle='#0038A8';ctx.fillRect(570,820,780,14);ctx.fillStyle='#CE1126';ctx.fillRect(570,834,780,14);
- lumpia(660,680,.9);lechonP(850,640,.8,o.cold);cake(1060,610,.85,o.candle??1,o.lit??1,t);pancit(1210,676,.85);haloHalo(1300,668,.8,o.melt||0);
+ if(o.table)o.table(t);else if(o.table!==false){lumpia(660,680,.9);lechonP(850,640,.8,o.cold);cake(1060,610,.85,o.candle??1,o.lit??1,t);pancit(1210,676,.85);haloHalo(1300,668,.8,o.melt||0)}
  if(o.chairs)chairs(t,o.chairs.x||640,960,o.chairs.n||6,o.chairs.xs||130,o.chairs.dec);
  if(o.dark){ctx.fillStyle=`rgba(5,5,25,${o.dark})`;ctx.fillRect(0,0,1920,1080);if(o.candleGlow){const gg=ctx.createRadialGradient(1060,520,10,1060,520,420);gg.addColorStop(0,`rgba(255,190,90,${.35*o.candleGlow})`);gg.addColorStop(1,'rgba(255,190,90,0)');ctx.fillStyle=gg;ctx.fillRect(0,0,1920,1080)}}
 }
@@ -120,13 +120,13 @@ const EVS=[];function E(type,t,v=1){EVS.push({type,t:+t.toFixed(3),v})}
 const DECL=[];// [code, t]
 CALLS.forEach(s=>{const ls=SH[s],c=callCode(s);E('ring',ls[0].start-1.25);E('whoosh',ls[0].start-.6);const st=ls.find(l=>l.stamp);if(st){E('stamp',st.end+.35);DECL.push([c,st.end+.35])}ls.forEach(l=>{if(/[A-Z]{3,}.*[!?]/.test(l.text)&&l.spk==='phl')E('boing',l.start)});
  if(c==='pol'){const r=ls.find(l=>l.gag==='rocket'),k=ls.find(l=>l.gag==='crash');E('launch',r.start);E('fall',k.start);E('boom',k.start+1)}if(c==='deu'){const g=ls.find(l=>l.gag==='stamp');E('stamp',g.start+1.2)}if(c==='jpn')ls.filter(l=>l.gag==='bow').forEach(l=>E('whoosh',l.start,.5))});
-SH.chat_yes.filter(l=>l.msg).forEach(l=>E('msg',l.start-.05));
+if(SH.chat_yes){SH.chat_yes.filter(l=>l.msg).forEach(l=>E('msg',l.start-.05));
 {const l=ln('plan_list',0);['Lechon','Pancit','Lumpia','Check'].forEach((w,i)=>E('pop',wt(l,w,w==='Check'?2:0)))}
 E('pop',wt(ln('plan_list',1),'videoke'));
 E('horn',SHS.title_card.s+.2);E('whoosh',SHS.title_card.s);
 {const l=ln('knock_door',0);E('knock',wt(l,'knock',0));E('knock',wt(l,'Knock',1)>l.start?wt(l,'Knock',1):wt(l,'knock',1))}
 E('door',SHS.reveal_tls.s+.6);E('cheer',SH.party_go[1].start);E('horn',SH.party_go[1].start+.3);E('ding',SH.sad_sing[1].start);E('doorbell',SHS.next_door.s+1.4);E('boing',SH.next_ita[0].start);
-for(let i=0;i<14;i++)E('msg',SH.montage_chat[1].start+i*.42,.7);
+for(let i=0;i<14;i++)E('msg',SH.montage_chat[1].start+i*.42,.7);}
 window.EVENTS=EVS;window.END=TL.end;
 // ---------- HUD counter ----------
 function stillComing(t){let n=195;DECL.forEach(([c,tt])=>{if(t>=tt)n--});const m=SH.montage_chat;if(t>m[1].start){n=Math.round(lerp(n,0,eIO(P(t,m[1].start,m[2].start+1-m[1].start))))}return n}
