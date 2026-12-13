@@ -19,6 +19,10 @@ ALIAS = {"gbrw": "gbr", "gerw": "ger", "ott": "tur", "fraw": "fra", "usaw": "usa
 
 
 def flag(code, W, H):
+    if code.endswith("_f"):
+        return flag(code[:-2], W, H).transpose(Image.FLIP_TOP_BOTTOM)
+    if code.endswith("_m"):
+        return flag(code[:-2], W, H).transpose(Image.FLIP_LEFT_RIGHT)
     code = ALIAS.get(code, code)
     im = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(im)
@@ -169,6 +173,13 @@ def flag(code, W, H):
     elif code == "ger":
         for i, c in enumerate(["#111111", "white", "#DD0000"]):
             d.rectangle([0, i * H / 3, W, (i + 1) * H / 3], fill=c)
+    elif code == "pol":
+        d.rectangle([0, 0, W, H / 2], fill="white"); d.rectangle([0, H / 2, W, H], fill="#DC143C")
+    elif code in ("idn", "mco"):
+        d.rectangle([0, 0, W, H / 2], fill="#E8112D" if code == "idn" else "#CE1126"); d.rectangle([0, H / 2, W, H], fill="white")
+    elif code == "civ":
+        for i, c in enumerate(["#F77F00", "white", "#009E60"]):
+            d.rectangle([i * W / 3, 0, (i + 1) * W / 3, H], fill=c)
     elif code == "srb":
         for i, c in enumerate(["#C6363C", "#0C4076", "white"]):
             d.rectangle([0, i * H / 3, W, (i + 1) * H / 3], fill=c)
@@ -498,7 +509,7 @@ def ball(code, R, look=(0, 0), mood="normal", acc=None, squash=1.0, eye_scale=1.
     rx, ry = r * (2 - squash) ** .5, r * squash
     # flag sized to ball bbox (slightly wider than tall like real flags)
     fw, fh = int(2 * rx), int(2 * ry)
-    f = flag(code, int(fh * 1.5), fh).resize((fw, fh), Image.LANCZOS) if code in ("usa", "gbr", "kor", "chn", "tur", "pak", "aus", "phl", "bra", "lie", "sgp", "nor", "isl", "auh", "mex", "ott", "sov", "raj", "unb", "nzl", "fji", "tuv", "hwi", "can", "kwt", "vnm", "hkg", "isr", "cub") else flag(code, fw, fh)
+    f = flag(code, int(fh * 1.5), fh).resize((fw, fh), Image.LANCZOS) if code.split("_")[0] in ("usa", "gbr", "kor", "chn", "tur", "pak", "aus", "phl", "bra", "lie", "sgp", "nor", "isl", "auh", "mex", "ott", "sov", "raj", "unb", "nzl", "fji", "tuv", "hwi", "can", "kwt", "vnm", "hkg", "isr", "cub") else flag(code, fw, fh)
     flag_full = Image.new("RGB", (Wc, Hc), "white")
     flag_full.paste(f, (int(cx - rx), int(cy - ry)))
     mask = Image.new("L", (Wc, Hc), 0)
