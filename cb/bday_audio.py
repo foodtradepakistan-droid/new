@@ -295,9 +295,29 @@ def jingle():
     return out
 
 
+def buzzer():
+    n = int(.9 * SR); t = np.arange(n) / SR
+    return lp(np.sign(np.sin(2 * np.pi * 220 * t)) * .4 + np.sign(np.sin(2 * np.pi * 223 * t)) * .3, 3000) * np.minimum(1, (0.9 - t) / .05) * .6
+
+
+def bounce():
+    n = int(.18 * SR); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * 95 * t) * np.exp(-t * 30) + lp(rng.standard_normal(n), 600) * np.exp(-t * 60) * .5) * 1.2
+
+
+def swish():
+    n = int(.5 * SR); t = np.arange(n) / SR
+    return bp(rng.standard_normal(n), 2500, 8000) * np.sin(np.pi * t / .5) ** 2 * .5
+
+
+def whistle():
+    n = int(.7 * SR); t = np.arange(n) / SR
+    return np.sin(2 * np.pi * (2800 + 120 * np.sin(2 * np.pi * 35 * t)) * t) * np.minimum(1, t / .02) * np.minimum(1, (.7 - t) / .05) * .35
+
+
 SFX = dict(ring=ring(), whoosh=whoosh(), stamp=stamp(), boing=boing(), pop=pop(), msg=msg(), horn=horn(), knock=knock(), door=door(), cheer=cheer(),
-           ding=ding(), doorbell=doorbell(), launch=launch(), fall=fall(), boom=boom(), bell=bell(), jingle=jingle())
-GAIN = dict(ring=.5, whoosh=.35, stamp=.9, boing=.45, pop=.5, msg=.45, horn=.55, knock=1.0, door=.6, cheer=.7, ding=.5, doorbell=.6, launch=.5, fall=.5, boom=.8, bell=.6, jingle=.6)
+           ding=ding(), doorbell=doorbell(), launch=launch(), fall=fall(), boom=boom(), bell=bell(), jingle=jingle(), buzzer=buzzer(), bounce=bounce(), swish=swish(), whistle=whistle())
+GAIN = dict(ring=.5, whoosh=.35, stamp=.9, boing=.45, pop=.5, msg=.45, horn=.55, knock=1.0, door=.6, cheer=.7, ding=.5, doorbell=.6, launch=.5, fall=.5, boom=.8, bell=.6, jingle=.6, buzzer=.55, bounce=.8, swish=.6, whistle=.5)
 for e in info['EVENTS']:
     add(fx, SFX[e['type']], e['t'], GAIN[e['type']] * e.get('v', 1))
 fx /= max(1, np.max(np.abs(fx)))
