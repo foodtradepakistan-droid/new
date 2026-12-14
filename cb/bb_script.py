@@ -19,8 +19,15 @@ def add(shot, spk, text, pre=0.25, **kw):
     L.append(dict(block=shot.split('_')[0], phase=shot, shot=shot, spk=spk, text=text, pre=pre, **kw))
 
 
+# ================= COLD OPEN (flash-forward) =================
+add("cold_ring", "n", "USA drives in... goes up for the dunk...", pre=0.8, gag="dunk")
+add("cold_ring", "n", "...and the whole ring falls off the electric post.", pre=0.3, gag="fall")
+add("cold_ring", "usa", "WHAT?!", mood="angry")
+add("cold_ring", "lol", "That ring is older than me!", mood="angry")
+add("cold_ring", "n", "Wait. How did we even get here? Let's rewind.", pre=0.5, gag="rewind")
+
 # ================= HOOK =================
-add("hook_face", "n", "Two countries. One ball. And a question that started a war in the comments.", pre=1.0)
+add("hook_face", "n", "Two countries. One ball. And a question that started a war in the comments.", pre=1.2)
 add("hook_face", "usa", "Basketball is AMERICAN! I invented it!", mood="angry")
 add("hook_face", "phl", "And I LOVE it more than you!", mood="angry")
 add("hook_face", "can", "Order! Order! We settle this the fair way. Seven rounds. One winner.", mood="normal")
@@ -153,3 +160,13 @@ add("ver_end", "n", "And just like every barangay game... it ended when Lola sai
 # ================= OUTRO =================
 add("outro_end", "n", "So who's the bigger basketball lover? Philippines or USA? Tell us in the comments!", pre=1.2)
 add("outro_end", "n", "And if you've ever played basketball in flip-flops... like and subscribe!")
+
+
+# punchlines: quick zoom + boom + reaction
+PUNCH = {"You flop ALL the time.": "😂", "Not for years.": "💀", "Sorry.": "🍁", "We have a videoke cam.": "🎤🔥", "Ours have a chicken.": "🐔",
+         "Multi-purpose!": "😂", "...Respect.": "🫡", "...I know.": "💀", "Your grandma is scarier than my coach.": "😱", "Bronze is also shiny.": "🥉💀",
+         "Heart doesn't fit in a trophy case.": "💀", "That's family.": "😂", "That ring is older than me!": "💀", "Height is just a number.": "😏",
+         "Only if you play in flip-flops.": "🩴🔥", "NO!": "😂", "Tsinelas.": "🩴"}
+for l in L:
+    if l["text"] in PUNCH:
+        l["punch"] = PUNCH[l["text"]]
