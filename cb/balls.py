@@ -223,6 +223,44 @@ def flag(code, W, H):
     elif code == "per":
         for i, c in enumerate(["#D91023", "white", "#D91023"]):
             d.rectangle([i * W / 3, 0, (i + 1) * W / 3, H], fill=c)
+    elif code == "nga":
+        for i, c in enumerate(["#008751", "white", "#008751"]):
+            d.rectangle([i * W / 3, 0, (i + 1) * W / 3, H], fill=c)
+    elif code == "egy":
+        for i, c in enumerate(["#CE1126", "white", "#000000"]):
+            d.rectangle([0, i * H / 3, W, (i + 1) * H / 3], fill=c)
+        cx, cy, s = W / 2, H / 2, H * .13
+        gold, dk = "#C09300", "#7a5c00"
+        d.polygon([(cx - s * 1.6, cy - s * .55), (cx - s * .45, cy - s * .2), (cx - s * .5, cy + s * .25), (cx - s * 1.25, cy + s * .05)], fill=gold, outline=dk)
+        d.polygon([(cx + s * 1.6, cy - s * .55), (cx + s * .45, cy - s * .2), (cx + s * .5, cy + s * .25), (cx + s * 1.25, cy + s * .05)], fill=gold, outline=dk)
+        d.ellipse([cx - s * .25, cy - s * 1.0, cx + s * .25, cy - s * .55], fill=gold, outline=dk)
+        d.polygon([(cx - s * .5, cy - s * .55), (cx + s * .5, cy - s * .55), (cx + s * .42, cy + s * .55), (cx, cy + s * .8), (cx - s * .42, cy + s * .55)], fill=gold, outline=dk)
+        d.rectangle([cx - s * .28, cy - s * .35, cx + s * .28, cy + s * .35], fill="white", outline=dk)
+        d.rectangle([cx - s * .28, cy - s * .05, cx + s * .28, cy + s * .35], fill="#CE1126")
+        d.rectangle([cx - s * .6, cy + s * .8, cx + s * .6, cy + s * 1.0], fill=gold, outline=dk)
+    elif code == "zaf":
+        d.rectangle([0, 0, W, H / 2], fill="#E03C31")
+        d.rectangle([0, H / 2, W, H], fill="#001489")
+        b = H * .2  # half-width of the white-bordered green band
+        cxm = W * .45
+        d.polygon([(0, -b * .2), (cxm - b * .55 + b * 2.0, H / 2 - b), (W, H / 2 - b), (W, H / 2 + b), (cxm - b * .55 + b * 2.0, H / 2 + b), (0, H + b * .2), (0, H - b * .2 - b * 1.4), (0, b * 1.4)], fill="white")
+        g = b * .6
+        d.polygon([(0, -g * .9), (cxm + g * 1.1, H / 2 - g), (W, H / 2 - g), (W, H / 2 + g), (cxm + g * 1.1, H / 2 + g), (0, H + g * .9), (0, H - g * 1.0), (cxm - g * 1.5, H / 2), (0, g * 1.0)], fill="#007749")
+        d.polygon([(0, H * .16), (W * .34, H / 2), (0, H * .84)], fill="#FFB81C")
+        d.polygon([(0, H * .23), (W * .28, H / 2), (0, H * .77)], fill="black")
+    elif code == "ken":
+        for i, c in enumerate(["#000000", "#BB0000", "#006600"]):
+            d.rectangle([0, i * H / 3, W, (i + 1) * H / 3], fill=c)
+        d.rectangle([0, H / 3 - H * .03, W, H / 3 + H * .03], fill="white")
+        d.rectangle([0, 2 * H / 3 - H * .03, W, 2 * H / 3 + H * .03], fill="white")
+        cx, cy = W / 2, H / 2
+        lw = max(2, int(H * .012))
+        for sgn in (-1, 1):
+            d.line([cx - sgn * H * .17, cy - H * .36, cx + sgn * H * .17, cy + H * .36], fill="white", width=lw * 2)
+        d.ellipse([cx - H * .12, cy - H * .34, cx + H * .12, cy + H * .34], fill="#BB0000", outline="black", width=lw)
+        d.chord([cx - H * .12, cy - H * .34, cx + H * .12, cy + H * .34], 100, 260, fill="black")
+        d.chord([cx - H * .12, cy - H * .34, cx + H * .12, cy + H * .34], -80, 80, fill="black")
+        d.ellipse([cx - H * .03, cy - H * .07, cx + H * .03, cy + H * .07], fill="white")
     elif code == "chl":
         d.rectangle([0, 0, W, H / 2], fill="white"); d.rectangle([0, H / 2, W, H], fill="#D52B1E"); d.rectangle([0, 0, H / 2, H / 2], fill="#0039A6")
         d.polygon(star_pts(H / 4, H / 4, H * .12), fill="white")
@@ -446,6 +484,18 @@ def accessory(d, img, kind, R, cx, cy, look=(0, 0)):
             for k in range(4):
                 x, y = cx + side * R * 1.0, cy - R * .2 + k * R * .25
                 d.ellipse([x - R * .17, y - R * .15, x + R * .17, y + R * .15], fill="#f4f1e8", outline="#9a9488", width=max(1, lw // 2))
+    elif kind == "nemes":
+        top = cy - R * 1.05
+        d.polygon([(cx - R * .95, cy - R * .45), (cx - R * .7, top + R * .05), (cx, top - R * .08), (cx + R * .7, top + R * .05), (cx + R * .95, cy - R * .45), (cx + R * 1.12, cy + R * .25), (cx + R * .86, cy + R * .3), (cx + R * .8, cy - R * .4), (cx - R * .8, cy - R * .4), (cx - R * .86, cy + R * .3), (cx - R * 1.12, cy + R * .25)], fill="#e9c14a", outline="black")
+        for k in range(1, 6):
+            y = top + k * R * .12
+            d.line([cx - R * .8, y, cx + R * .8, y], fill="#1d3f8a", width=max(2, int(R * .045)))
+        for sd in (-1, 1):
+            for k in range(5):
+                y = cy - R * .3 + k * R * .12
+                d.line([cx + sd * R * .82, y, cx + sd * R * 1.08, y + R * .02], fill="#1d3f8a", width=max(2, int(R * .04)))
+        d.rectangle([cx - R * .82, cy - R * .5, cx + R * .82, cy - R * .4], fill="#c9a227", outline="black")
+        d.ellipse([cx - R * .07, top - R * .02, cx + R * .07, top + R * .2], fill="#c9a227", outline="black")
     elif kind == "cap":
         d.chord([cx - R * .8, cy - R * 1.15, cx + R * .8, cy - R * .45], 180, 360, fill="#2d3e2a", outline="black", width=lw)
         d.polygon([(cx + R * .2, cy - R * .8), (cx + R * 1.15, cy - R * .78), (cx + R * 1.05, cy - R * .7), (cx + R * .2, cy - R * .7)], fill="#1f2b1d", outline="black")
