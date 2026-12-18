@@ -4,8 +4,10 @@ import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
 
 SR = 44100
-info = json.load(open("battle_info.json"))
-tl = json.load(open("battle_timeline.json"))["lines"]
+import os
+PFX = os.environ.get("PFX", "battle_")
+info = json.load(open(PFX + "info.json"))
+tl = json.load(open(PFX + "timeline.json"))["lines"]
 END = info["END"]
 N = int((END + 1) * SR)
 rng = np.random.default_rng(11)
@@ -200,11 +202,29 @@ def nuke():
     x = np.sin(2 * np.pi * np.cumsum(22 + 50 * np.exp(-t * 4)) / SR) * np.exp(-t * .9) * 1.2 + lp(noise(n), 400, 4) * 3 * np.exp(-t * 1.0) + hp(noise(n), 1000) * np.exp(-t * 6) * .6
     return verb(x)
 
+def engine():
+    n = int(2.4 * SR); t = np.arange(n) / SR
+    f = 45 + 110 * np.minimum(1, t / 1.6) ** .7 + 6 * np.sin(2 * np.pi * 7 * t)
+    x = saw(1, n) * 0 + np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * .4 + np.sin(2 * np.pi * np.cumsum(f * 2) / SR) * .3
+    return lp(x, 1800) * np.minimum(1, t / .05) * np.minimum(1, (2.4 - t) / .4) * .8
+def splat():
+    n = int(.9 * SR); t = np.arange(n) / SR
+    x = lp(noise(n), 900) * np.exp(-t * 7) * 1.2 + np.sin(2 * np.pi * (180 - 120 * t) * t) * np.exp(-t * 9) * .6
+    for k in range(12): add(x, bp(noise(int(.04 * SR)), 600, 3000) * .4, rng.uniform(.05, .6), rng.uniform(.2, .7))
+    return x
+def stick():
+    n = int(.5 * SR); t = np.arange(n) / SR
+    return hp(noise(n), 1500) * np.exp(-t * 50) * 1.2 + np.sin(2 * np.pi * 900 * t) * np.exp(-t * 35) * .5 + np.sin(2 * np.pi * (90 + 120 * np.exp(-t * 30)) * t) * np.exp(-t * 12) * .6
+def bong():
+    n = int(4.5 * SR); t = np.arange(n) / SR
+    x = sum(np.sin(2 * np.pi * f * t) * np.exp(-t * k) * a for f, k, a in [(164.8, .6, .7), (329.6, 1.0, .35), (412, 1.4, .25), (494, 1.8, .2), (659, 2.5, .12), (82.4, .5, .3)])
+    return verb(x * np.minimum(1, t / .005))
+
 FX = dict(whoosh=lambda: whoosh(.6), swoosh=lambda: whoosh(.35), boom=boom, slam=slam, hit=hit, pop=pop, thud=thud, tick=tick,
           ding=ding, riser=riser, thunder=thunder, cheer=cheer, bell=bell, horn=horn, go=go, shutter=shutter, rumble=rumble,
-          crumble=crumble, fire=fire, vuvu=vuvu, stumps=stumps, eagle=eagle, charge=charge, beam=beam, nuke=nuke)
+          crumble=crumble, fire=fire, vuvu=vuvu, stumps=stumps, eagle=eagle, charge=charge, beam=beam, nuke=nuke, engine=engine, splat=splat, stick=stick, bong=bong)
 GAIN = dict(whoosh=.5, swoosh=.35, boom=.7, slam=.85, hit=.6, pop=.45, thud=.6, tick=.35, ding=.25, riser=.5, thunder=.6, cheer=.3,
-            bell=.35, horn=.4, go=.35, shutter=.6, rumble=.6, crumble=.55, fire=.4, vuvu=.45, stumps=.5, eagle=.35, charge=.5, beam=.5, nuke=1.0)
+            bell=.35, horn=.4, go=.35, shutter=.6, rumble=.6, crumble=.55, fire=.4, vuvu=.45, stumps=.5, eagle=.35, charge=.5, beam=.5, nuke=1.0, engine=.45, splat=.6, stick=.6, bong=.7)
 sfx = np.zeros(N); cache = {}
 for e in info["EVENTS"]:
     k = e["type"]
@@ -212,6 +232,6 @@ for e in info["EVENTS"]:
     x = cache[k]
     add(sfx, x, e["t"] - (len(x) / SR if k == "riser" else 0), GAIN[k] * e["v"])
 def norm(x, p=.9): return x / (np.max(np.abs(x)) + 1e-9) * p
-sf.write("battle_music.wav", norm(music, .8).astype(np.float32), SR)
-sf.write("battle_sfx.wav", norm(sfx, .9).astype(np.float32), SR)
+sf.write(PFX + "music.wav", norm(music, .8).astype(np.float32), SR)
+sf.write(PFX + "sfx.wav", norm(sfx, .9).astype(np.float32), SR)
 print("audio ok", round(N / SR, 1))

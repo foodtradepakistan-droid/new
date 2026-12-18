@@ -261,6 +261,18 @@ def flag(code, W, H):
         d.chord([cx - H * .12, cy - H * .34, cx + H * .12, cy + H * .34], 100, 260, fill="black")
         d.chord([cx - H * .12, cy - H * .34, cx + H * .12, cy + H * .34], -80, 80, fill="black")
         d.ellipse([cx - H * .03, cy - H * .07, cx + H * .03, cy + H * .07], fill="white")
+    elif code == "can":
+        d.rectangle([0, 0, W, H], fill="white")
+        d.rectangle([0, 0, W / 4, H], fill="#D80621"); d.rectangle([W * 3 / 4, 0, W, H], fill="#D80621")
+        cx, cy, k = W / 2, H * .53, H / 100
+        leaf = [(0, -42), (-7, -28), (-14, -31), (-10, -8), (-22, -20), (-26, -13), (-38, -15), (-33, -2), (-38, 1), (-18, 14), (-21, 22), (-2, 19), (-2, 38), (2, 38), (2, 19), (21, 22), (18, 14), (38, 1), (33, -2), (38, -15), (26, -13), (22, -20), (10, -8), (14, -31), (7, -28)]
+        d.polygon([(cx + x * k, cy + y * k) for x, y in leaf], fill="#D80621")
+    elif code == "jam":
+        d.rectangle([0, 0, W, H], fill="#009B3A")
+        d.polygon([(0, 0), (W / 2, H / 2), (0, H)], fill="black"); d.polygon([(W, 0), (W / 2, H / 2), (W, H)], fill="black")
+        b = H * .1
+        d.polygon([(0, 0), (b * 1.2, 0), (W, H - b * .8), (W, H), (W - b * 1.2, H), (0, b * .8)], fill="#FED100")
+        d.polygon([(W, 0), (W, b * .8), (b * 1.2, H), (0, H), (0, H - b * .8), (W - b * 1.2, 0)], fill="#FED100")
     elif code == "chl":
         d.rectangle([0, 0, W, H / 2], fill="white"); d.rectangle([0, H / 2, W, H], fill="#D52B1E"); d.rectangle([0, 0, H / 2, H / 2], fill="#0039A6")
         d.polygon(star_pts(H / 4, H / 4, H * .12), fill="white")
