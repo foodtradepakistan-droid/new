@@ -522,4 +522,47 @@ function render(t){for(const k in POS)delete POS[k];ctx.setTransform(1,0,0,1,0,0
   function TA3S(){return A3+1.55}
   EV.sort((a,b)=>a.t-b.t);window.EVENTS=EV;window.END=END;
   BG=makeBG();FL=makeFloor();})();
+
+// =================================================================== THUMBNAILS / COVERS
+function bgCover(dark=0){const s=Math.max(W/BGW,H*.62/BHZ);const w=BGW*s;ctx.drawImage(BG,(W-w)/2,H*.62-BHZ*s,w,BGH*s);ctx.drawImage(FL,0,0,FL.width,FL.height,-W,H*.62,3*W,H*.62);if(dark){ctx.fillStyle=`rgba(0,0,0,${dark})`;ctx.fillRect(0,0,W,H)}}
+function hero(c,x,y,R,mood,look,col){ctx.save();glow(x,y,R*2.2,col,.55);ctx.shadowColor=col;ctx.shadowBlur=R*.35;ball(c,x,y,R,{mood,look,shadow:false},1.3);ctx.restore()}
+function badgeVS(x,y,r,rot=-.08){glow(x,y,r*2.6,'#ffc83d',.8);ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.beginPath();for(let i=0;i<18;i++){const a=i*Math.PI/9,q=i%2?r*.74:r;ctx.lineTo(Math.cos(a)*q,Math.sin(a)*q)}ctx.closePath();ctx.fillStyle='#ffc83d';ctx.fill();ctx.lineWidth=r*.06;ctx.strokeStyle='#000';ctx.stroke();txt('VS',0,r*.04,r*.86,'#fff',{sw:r*.13});ctx.restore()}
+function chipT(s,x,y,sz,bg='#000',fg='#fff',bd='#ffc83d'){const w=tw(s,sz,'X')+sz*1.4;ctx.save();ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=20;rr(x-w/2,y-sz*.8,w,sz*1.6,sz*.8,bg,bd,sz*.1);ctx.restore();txt(s,x,y+sz*.04,sz,fg,{font:'X',stroke:false})}
+function splitPanels(diag){// red top/left, green bottom/right with seam
+  ctx.save();ctx.beginPath();if(V){ctx.moveTo(0,0);ctx.lineTo(W,0);ctx.lineTo(W,H*.44);ctx.lineTo(0,H*.6)}else{ctx.moveTo(0,0);ctx.lineTo(W*.58,0);ctx.lineTo(W*.42,H);ctx.lineTo(0,H)}ctx.closePath();ctx.clip();
+  let g=ctx.createLinearGradient(0,0,W*.6,H*.6);g.addColorStop(0,'rgba(255,90,60,.95)');g.addColorStop(1,'rgba(107,10,18,.92)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  TA.forEach((c,i)=>{const im=IMG['flag_'+c];ctx.globalAlpha=.14;ctx.drawImage(im,(i%2)*W/2,Math.floor(i/2)*H/2,W/2,H/2)});ctx.restore();
+  ctx.save();ctx.beginPath();if(V){ctx.moveTo(0,H*.62);ctx.lineTo(W,H*.46);ctx.lineTo(W,H);ctx.lineTo(0,H)}else{ctx.moveTo(W*.6,0);ctx.lineTo(W,0);ctx.lineTo(W,H);ctx.lineTo(W*.44,H)}ctx.closePath();ctx.clip();
+  g=ctx.createLinearGradient(W,H,W*.4,H*.3);g.addColorStop(0,'rgba(47,211,111,.95)');g.addColorStop(1,'rgba(5,58,28,.92)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  TF.forEach((c,i)=>{const im=IMG['flag_'+c];ctx.globalAlpha=.14;ctx.drawImage(im,(i%2)*W/2,Math.floor(i/2)*H/2,W/2,H/2)});ctx.restore();
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle='#ffd27a';ctx.shadowColor='#ffc83d';ctx.shadowBlur=40;ctx.lineWidth=V?12:9;ctx.beginPath();if(V){ctx.moveTo(0,H*.61);ctx.lineTo(W,H*.45)}else{ctx.moveTo(W*.59,0);ctx.lineTo(W*.43,H)}ctx.stroke();ctx.restore()}
+window.THUMB=function(id){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);const t=1.3;
+ if(id==='A'){bgCover(.2);splitPanels();
+  if(!V){[['ind',140,300,95],['jpn',330,250,95],['pak',455,340,88]].forEach(([c,x,y,R])=>hero(c,x,y,R,'angry','r','#ff6a3a'));hero('chn',260,500,175,'angry','r','#ff6a3a');
+    [['egy',1140,300,95],['zaf',950,250,95],['ken',825,340,88]].forEach(([c,x,y,R])=>hero(c,x,y,R,'angry','l','#4dff8a'));hero('nga',1020,500,175,'angry','l','#4dff8a');
+    txt('ASIA',260,105,140,'#fff',{sw:20,rot:-.05,glow:'#ff3a1a'});txt('AFRICA',1010,105,128,'#fff',{sw:20,rot:-.05,glow:'#1aff6a'});badgeVS(640,380,112);chipT('WHO WINS? 🤔',640,640,52)}
+  else{hero('chn',300,640,230,'angry','r','#ff6a3a');[['ind',650,560,120],['jpn',870,640,110],['pak',720,800,105]].forEach(([c,x,y,R])=>hero(c,x,y,R,'angry','r','#ff6a3a'));
+    hero('nga',780,1330,230,'angry','l','#4dff8a');[['egy',430,1250,120],['zaf',210,1330,110],['ken',360,1480,105]].forEach(([c,x,y,R])=>hero(c,x,y,R,'angry','l','#4dff8a'));
+    txt('ASIA',W/2,230,260,'#fff',{sw:30,rot:-.06,glow:'#ff3a1a'});txt('AFRICA',W/2,1660,230,'#fff',{sw:30,rot:-.06,glow:'#1aff6a'});badgeVS(W/2,H*.535,190);chipT('WHO WINS? 🤔',W/2,H*.955,58)}}
+ if(id==='B'){bgCover(.35);embersUp(t,'#ff7a3a',60,5,.8);embersUp(t,'#5dff9a',60,9,.8);
+  const by=V?H*.6:H*.66,R=V?190:165,xa=V?W*.2:W*.17,xf=V?W*.8:W*.83,jx=W/2;
+  aura(xa,by,R,'#ff6a3a',t,1);aura(xf,by,R,'#4dff8a',t,1);beam(xa+R*.7,jx,by,V?100:80,'#ff3a1a','#ffb040',t,1);beam(xf-R*.7,jx,by,V?100:80,'#10c050','#9dff60',t,-1);
+  hero('chn',xa,by,R,'angry','r','#ff6a3a');hero('nga',xf,by,R,'angry','l','#4dff8a');glow(jx,by,V?300:230,'#ffffff',1);glow(jx,by,V?520:420,'#ffc83d',.6);sparks(t,t-.25,jx,by,V?520:420,'255,240,200',40,.7);
+  const es=V?330:250;ctx.save();ctx.shadowColor='#000';ctx.shadowBlur=30;ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.save();ctx.translate(W*(V?.3:.33),by-(V?420:255));ctx.scale(-1,1);ctx.filter='hue-rotate(-110deg) saturate(1.6) brightness(1.1)';ctx.font=`${es}px B`;ctx.fillText('🐉',0,0);ctx.restore();
+  ctx.translate(W*(V?.7:.67),by-(V?410:250));ctx.font=`${es*.9}px B`;ctx.fillText('🦁',0,0);ctx.restore();
+  if(!V){txt('DRAGON',W*.2,90,104,'#ff7a4a',{sw:16,rot:-.05});txt('vs',W/2,95,80,'#ffc83d',{sw:12});txt('LION',W*.82,90,104,'#5dff9a',{sw:16,rot:-.05});chipT('ASIA vs AFRICA • FINAL ROUND',W/2,H*.93,40)}
+  else{txt('DRAGON',W/2,200,190,'#ff7a4a',{sw:26,rot:-.05});txt('vs',W/2,345,110,'#ffc83d',{sw:16});txt('LION',W/2,480,200,'#5dff9a',{sw:26,rot:-.05});chipT('ASIA vs AFRICA',W/2,H*.86,64);chipT('☠️ FINAL ROUND',W/2,H*.93,48,'#c0201a')}}
+ if(id==='C'){bgCover(.15);const s=V?1.5:.95;ctx.save();
+  const gy=V?H*.74:H*.92;ctx.translate(V?0:W*.05,0);
+  // wall + china (left), pyramid impact, egypt (right)
+  const wx=V?W*.42:W*.4;ctx.save();ctx.translate(wx,gy);ctx.scale(s,s);greatWall(0,0,470,1,t);ctx.restore();
+  hero('chn',V?W*.17:W*.16,gy-(V?215:140),V?210:135,'smug','r','#ff6a3a');
+  const ix=wx+105*s,iy=gy-300*s;sparks(t,t-.2,ix,iy,V?600:380);dustPuff(t,t-.35,ix+40,iy,V?520:340,'230,200,150',18,1.6);
+  for(let i=0;i<14;i++){const a=-1.4+2.2*rnd(i*3.3),d=(V?140:90)+(V?330:220)*rnd(i*5.1);const bs=(V?36:24)+(V?44:30)*rnd(i*2.2);ctx.save();ctx.translate(ix+Math.cos(a)*d+40,iy+Math.sin(a)*d);ctx.rotate(rnd(i)*3);ctx.fillStyle=rnd(i*4)>.5?'#e2b56a':'#b9873f';ctx.fillRect(-bs/2,-bs/2,bs,bs);ctx.strokeStyle='#000';ctx.lineWidth=3;ctx.strokeRect(-bs/2,-bs/2,bs,bs);ctx.restore()}
+  glow(ix+80,iy,V?260:170,'#ffd27a',.7);pyramid(ix+(V?210:140),iy-(V?10:5),V?260:170,-Math.PI/2+.12,1);
+  hero('egy',V?W*.78:W*.8,gy-(V?215:140),V?190:125,'angry','l','#4dff8a');glow(ix,iy,V?180:120,'#ffffff',.9);ctx.restore();
+  if(!V){{const sz=fitSize('PYRAMID vs GREAT WALL',110,W*.92);const w1=tw('PYRAMID ',sz),w2=tw('vs ',sz),w3=tw('GREAT WALL',sz),x0=W/2-(w1+w2+w3)/2;ctx.save();ctx.translate(W/2,92);ctx.rotate(-.04);ctx.translate(-W/2,-92);txt('PYRAMID',x0+tw('PYRAMID',sz)/2,92,sz,'#ffd27a',{sw:16});txt('vs',x0+w1+tw('vs',sz)/2,92,sz*.75,'#fff',{sw:12});txt('GREAT WALL',x0+w1+w2+w3/2,92,sz,'#ff6a4a',{sw:16});ctx.restore()}chipT('ASIA vs AFRICA • WHO WINS?',W*.5,H*.93,40)}
+  else{txt('PYRAMID',W/2,210,190,'#ffd27a',{sw:26,rot:-.05});txt('vs',W/2,350,110,'#fff',{sw:16});txt('GREAT WALL',W/2,480,150,'#ff6a4a',{sw:24,rot:-.05});chipT('ASIA vs AFRICA • WHO WINS?',W/2,H*.93,50)}}
+ vignette(.45);ctx.save();ctx.globalCompositeOperation='soft-light';ctx.fillStyle='rgba(255,150,90,.12)';ctx.fillRect(0,0,W,H);ctx.restore()};
 </script></body></html>

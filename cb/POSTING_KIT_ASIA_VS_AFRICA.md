@@ -28,3 +28,13 @@ Asia vs Africa in an all-out countryball battle! Japan vs Kenya, China vs Egypt,
 
 ## Pinned comment
 Team ASIA 🔴 or Team AFRICA 🟢? Rematch next — which countries should fight? 👇
+
+## Thumbnails (1280×720) & covers (1080×1920)
+Rebuild: `node battle_thumbs.js`
+| | Thumbnail | Cover (Shorts / TikTok / Reels) | Best with title |
+|---|---|---|---|
+| A | `Thumb_AA_A_Versus.jpg` | `Cover_AA_A_Versus_9x16.jpg` | ASIA vs AFRICA — Countryball Battle 🔥 |
+| B | `Thumb_AA_B_DragonLion.jpg` | `Cover_AA_B_DragonLion_9x16.jpg` | 8 Countryballs. 4 Rounds. ONE Continent Wins. |
+| C | `Thumb_AA_C_PyramidWall.jpg` | `Cover_AA_C_PyramidWall_9x16.jpg` | Asia vs Africa but it's a Countryball war 😳 |
+
+Suggested A/B test: start with A (clearest), test B against it (most spectacle); C is the curiosity hook.
