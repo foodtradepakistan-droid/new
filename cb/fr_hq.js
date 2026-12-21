@@ -153,3 +153,9 @@ render=function(t){T_NOW=t;ctx.save();const sh=shotAt(t),r=ROOT[sh];ctx.clearRec
  const i=SHORD.indexOf(sh),s0=SHS[sh].s;if(i>0&&ROOT[sh]!==ROOT[SHORD[i-1]]&&!SH[sh].some(z=>z.rnd)&&t-s0<.45){const q=P(t,s0,.45);ctx.save();ctx.translate(960,540);ctx.rotate(-.3);['#0055A4','#ffffff','#EF4135'].forEach((c,k)=>{ctx.fillStyle=c;ctx.fillRect(lerp(-1300,2600,eIO(q))+k*400-1200,-1400,420,2800)});ctx.restore()}
  const fi=1-P(t,0,.5),fo=P(t,TL.end-2.2,2);if(fi>0||fo>0){ctx.fillStyle=`rgba(0,0,0,${Math.max(fi,fo)})`;ctx.fillRect(0,0,W,H)}};
 window.render=render;
+
+// ---------- 9:16 hooks (used by bday_v.js) ----------
+window.VSCENE=(t,sh,r)=>{T_NOW=t;frScene(t,sh,r)};
+window.VHEAD=['USA & PHILIPPINES','VISIT FRANCE 🇫🇷'];
+window.VLABELF=(t,sh,r)=>{const d=DAYS2[r];if(!d||sh==='end_ph'||sh==='end_ita')return r==='end'?'🇵🇭 FRANCE VISITS MANILA':'';const n=ruleAt(t);return n?`RULE #${n}: ${TOPIC2[n]} · DAY ${d}/7`:`DAY ${d}/7`};
+window.VOVERLAY=(t)=>{quizFx(t);ruleSlam(t)};

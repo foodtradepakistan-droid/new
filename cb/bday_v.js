@@ -24,6 +24,7 @@ render=function(t){ctx.clearRect(0,0,W,H);const sh=shotAt(t),r=ROOT[sh];
  ctx.save();ctx.globalAlpha=.5;confetti(t,.6,9);ctx.restore();
  // scene
  const cx=camX(t);ctx.save();ctx.translate(0,SY);ctx.beginPath();ctx.rect(0,0,1080,SHh);ctx.clip();ctx.scale(SS,SS);ctx.translate(-(cx-VW/2),0);drawScene(t);ctx.restore();
+ if(window.VOVERLAY){const k=1080/1920;ctx.save();ctx.beginPath();ctx.rect(0,SY,1080,SHh);ctx.clip();ctx.translate(0,SY+(SHh-1080*k)/2);ctx.scale(k,k);VOVERLAY(t);ctx.restore()}
  ctx.strokeStyle='#ffd54a';ctx.lineWidth=6;ctx.strokeRect(-4,SY,1088,SHh);
  // header
  const HD=window.VHEAD||['195 INVITED.','ONLY 1 CAME 🥺'];txt(HD[0],540,72,74,'#fff',{sw:12});txt(HD[1],540,160,84,'#ffd54a',{sw:13});
