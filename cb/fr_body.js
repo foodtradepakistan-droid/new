@@ -65,7 +65,7 @@ function sHook(t,sh){const ls=SH[sh];paris(t,{tod:'sunset',tx:1500});emo('✈️
  const sp=ls.find(l=>/Spoiler/.test(l.text));if(sp)popTxt('SPOILER: IT WAS VERY HARD 😅',960,140,74,'#ffd54a',sp.start,t,{rot:-.03})}
 function sTitle(t,sh){const t0=SHS[sh].s;paris(t,{tod:'night',tx:960,ts:.95});ctx.fillStyle='rgba(0,10,40,.4)';ctx.fillRect(0,0,1920,1080);tricolor(0,0,1920,30,t);
  const k=eB(P(t,t0+.2,.5));U(t,560,800,130*k,{mood:'happy'});F(t,960,820,140*k,{mood:'smug',look:'c'});Pp(t,1360,800,120*k,{mood:'happy',look:'l'});
- txt('COUNTRYBALLS',960,170,60,'#fff',{sw:10,scale:eB(P(t,t0,.4))});txt('WELCOME TO FRANCE',960,300,140,'#fff',{sw:20,scale:eB(P(t,t0+.25,.45)),glow:'#4f8bff'});popTxt('🇺🇸 + 🇵🇭 → 🇫🇷   9 rules nobody told them',960,420,50,'#ffd54a',t0+.9,t)}
+ txt('COUNTRYBALLS',960,170,60,'#fff',{sw:10,scale:eB(P(t,t0,.4))});txt('WELCOME TO FRANCE',960,300,140,'#fff',{sw:20,scale:eB(P(t,t0+.25,.45)),glow:'#4f8bff'});popTxt('🇺🇸 + 🇵🇭 → 🇫🇷   11 rules nobody told them',960,420,50,'#ffd54a',t0+.9,t)}
 function sBakery(t,sh){const ls=SH[sh];shopInterior(t,'BOULANGERIE','#1d3a8a');counter();for(let i=0;i<6;i++)baguette(420+i*110,560,.5,-.6);for(let i=0;i<5;i++)emo('🥐',1120+i*90,590,70);emo('🥖',1500,500,90);
  F(t,1300,470,100,{look:'l'});U(t,560,800,120);Pp(t,1650,800,100,{look:'l'});const po=gagT(sh,'po');if(t>po+2.2)emo('🥐',lerp(1300,1650,P(t,po+2.2,.6)),lerp(560,700,P(t,po+2.2,.6)),80);
  const bj=ls.find(l=>/BONJOUR/.test(l.text));if(bj)popTxt('👋 SAY "BONJOUR" FIRST!',960,250,64,'#ffd54a',wt(bj,'BONJOUR'),t);bub(ls,t,{fra:[1300,360,640],usa:[560,640,700],phl:[1600,650,620]})}

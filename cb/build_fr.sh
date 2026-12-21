@@ -6,7 +6,7 @@ if [ "$1" == "tts" ]; then SCRIPT=fr_script PFX=fr_ python3 tts.py; rm -f fr_tim
 python3 fr_retime.py
 python3 mk_fr.py
 PAGE=fr.html node render.js info 1920 1080 > fr_info.json 2>/dev/null
-PFX=fr_ MOOD='{"cold":"comedy2","hook":"happy","title":"sting","r1":"comedy","r2":"happy","r3":"comedy","r4":"warm","r5":"comedy2","r6":"comedy","r7":"happy","r8":"warm","r9":"comedy","end":"party","outro":"party"}' python3 bday_audio.py
+PFX=fr_ MOOD='{"cold":"comedy2","hook":"happy","title":"sting","r1":"comedy","rb":"happy","r2":"happy","r3":"comedy","r4":"warm","r5":"comedy2","r6":"comedy","rn":"comedy2","r7":"happy","r8":"warm","r9":"comedy","end":"party","outro":"party"}' python3 bday_audio.py
 ffmpeg -y -loglevel error -i fr_voice.wav -i fr_music.wav -i fr_sfx.wav -filter_complex "[0]aresample=44100,asplit=2[v][sc];[1]volume=0.32[m];[m][sc]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=350[md];[v]highpass=f=60,acompressor=threshold=0.15:ratio=3:attack=5:release=80,equalizer=f=3000:t=q:w=1:g=2[vc];[2]volume=0.6[fx];[vc][md][fx]amix=inputs=3:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11" -ar 48000 -c:a pcm_s16le fr_mix.wav
 [ "$1" == "audio" ] && exit 0
 sed 's#<script src="fr_body.js"></script>#<script src="fr_body.js"></script><script src="bday_v.js"></script>#' fr.html > fr_v.html
