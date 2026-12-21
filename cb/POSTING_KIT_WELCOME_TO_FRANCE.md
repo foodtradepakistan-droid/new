@@ -158,7 +158,7 @@ Quick poll: what's the WORST thing to do in France?
 | 2 | **La Bise** (how many kisses?! + mano po) | 1:10–1:47 | `How many cheek kisses in France?! 😘 vs the Filipino "mano po" 🙏 #france #culture` |
 | 3 | **France vs Balut** (France faints) | 4:16–4:53 | `I showed a French person BALUT 🥚💀 #balut #pinoy #france #countryballs` |
 | 4 | **Napoleon quiz** | 4:54–5:31 | `Was Napoleon actually short? 🤔👑 Most people get this wrong! #history #quiz` |
-| 5 | **Italy is late again** | 7:30–end | `Italy is ALWAYS late 🛵😂 #countryballs` |
+| 5 | **Italy is late again** | 7:33–end | `Italy is ALWAYS late 🛵😂 #countryballs` |
 
 Post one clip a day after the main video, always linked to it with **Related video**.
 
@@ -199,5 +199,5 @@ USA & Philippines vs FRANCE 🇫🇷 Save this before your Paris trip! 🥐🧀�
 
 ## 📊 What to check after 48 hours
 - **CTR above 6%:** the thumbnail works. Keep the test winner.
-- **Retention at the 3 quiz moments** (about 2:30, 5:10 and 5:45): bumps there mean viewers are playing along.
+- **Retention at the 3 quiz moments** (2:35, 5:06 and 5:50): bumps there mean viewers are playing along.
 - **The first 15 seconds:** if a lot of viewers drop off here, the cold open needs a stronger first frame.
