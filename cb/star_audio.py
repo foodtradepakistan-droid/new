@@ -145,5 +145,15 @@ tick_ = lambda: np.sin(2 * np.pi * 2100 * T_(.05)) * np.exp(-T_(.05) * 70) * .5
 LOOP = {'windloop', 'waveloop', 'fire', 'crickets'}
 for i, e in enumerate(info['EVENTS']): k, v = e['type'], e['v']; pf(one(k, v), e['t'], 1 if k in LOOP else v, 0 if k in LOOP or k in ('church', 'surge', 'boomlight') else .5 * np.sin(i * 2.4))
 fx = np.tanh(fx * .9); fx[:, int((END - 1.5) * SR):int(END * SR)] *= np.linspace(1, 0, int(END * SR) - int((END - 1.5) * SR)); fx[:, int(END * SR):] = 0; sf.write('star_sfx.wav', fx.T.astype(np.float32), SR)
-subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'star_voice.wav', '-i', 'star_music.wav', '-i', 'star_sfx.wav', '-filter_complex', '[0]aresample=48000,highpass=f=70,acompressor=threshold=0.12:ratio=3:attack=5:release=90,equalizer=f=3200:t=q:w=1.1:g=2.5,volume=1.7,pan=stereo|c0=c0|c1=c0,asplit=2[v][sc];[1]aresample=48000,volume=0.62[m];[m][sc]sidechaincompress=threshold=0.03:ratio=5:attack=25:release=420[md];[2]aresample=48000,volume=0.55[f];[v][md][f]amix=inputs=3:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=13', '-ar', '48000', '-t', str(END), 'star_mix.wav'], check=True)
+def master():
+    """voice-led mix; fixed gain to -14.5 LUFS so quiet scenes stay quiet"""
+    import re
+    fc = '[0]aresample=48000,highpass=f=70,acompressor=threshold=0.12:ratio=3:attack=5:release=90,equalizer=f=3200:t=q:w=1.1:g=2.5,volume=1.7,pan=stereo|c0=c0|c1=c0,asplit=2[v][sc];[1]aresample=48000,volume=0.62[m];[m][sc]sidechaincompress=threshold=0.03:ratio=5:attack=25:release=420[md];[2]aresample=48000,volume=0.55[f];[v][md][f]amix=inputs=3:normalize=0'
+    inp = ['-i', 'star_voice.wav', '-i', 'star_music.wav', '-i', 'star_sfx.wav']
+    e = subprocess.run(['ffmpeg', '-y', '-hide_banner', *inp, '-filter_complex', fc + ',ebur128[o]', '-map', '[o]', '-ar', '48000', '-c:a', 'pcm_f32le', 'star_pre.wav'], capture_output=True, text=True).stderr
+    g = -14.5 - float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1])
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'star_pre.wav', '-af', f'volume={g:.2f}dB,alimiter=limit=0.84:attack=4:release=60:level=false', '-t', str(END), 'star_mix_new.wav'], check=True); os.replace('star_mix_new.wav', 'star_mix.wav'); os.remove('star_pre.wav'); print('gain', round(g, 2))
+
+
+master()
 v, sr = sf.read('star_voice.wav'); m = mus.mean(0); print('music rms by shot (dB):', ' '.join(f"{s}:{20 * np.log10(np.sqrt(np.mean(m[int(a * SR):int(b * SR)] ** 2)) + 1e-6):.0f}" for s, a, b in info['SHOTS']))
