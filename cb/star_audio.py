@@ -93,12 +93,12 @@ def cue(a, b, fn, fi=.5, fo=1.0):
 
 A = lambda s: SHOT[s][0]; Z = lambda s: SHOT[s][1]; ln = lambda s, i: [l for l in tl['lines'] if l['shot'] == s][i]; gag = lambda s, g: next(l for l in tl['lines'] if l['shot'] == s and l.get('gag') == g)
 MIN = [[45, 57, 60, 64], [41, 57, 60, 65], [48, 55, 60, 64], [43, 55, 59, 62]]; SN = [[45, 57, 60, 64], [45, 57, 60, 66], [41, 57, 60, 65], [40, 56, 59, 64]]
-TD = gag('cold_gone', 'dark')['start'] - 2.3
-cue(0, TD, lambda a, b: (bed(a + .3, b, 84, CH, 'warm', .85), theme(a + .8, 84, lambda m, d: bell_(m + 12, 2.4), .3)), .2, .05)
+TD = ln('cold_star', 2)['end'] + 1.25
+cue(0, TD - 1.0, lambda a, b: (bed(a + .3, b, 84, CH, 'warm', .85), theme(a + .8, 84, lambda m, d: bell_(m + 12, 2.4), .3)), .2, .05)
 def dark(a, b):
     put(strings(33, b - a, 260, .8), a, .26); put(strings(40, b - a, 300, 1.2), a, .13)
     for k in np.arange(a + 1.4, b, 1.1): put(timp(33), k, .3); put(timp(33), k + .26, .18)
-cue(TD + .3, A('title_card'), dark, .1, .3)
+cue(TD - 1.05, TD, lambda a, b: bed(a, b, 60, [[48, 60, 64, 67]], 'epic', .8), .02, .03); cue(TD + .3, A('title_card'), dark, .1, .3)
 def ttl(a, b): bed(a + .25, a + 3.2, 80, [[48, 60, 64, 67]], 'epic', 1.0); theme(a + .3, 150, lambda m, d: bell_(m + 12, 2.0), .34, upto=5)
 cue(A('title_card') - .1, Z('title_card') + .2, ttl, .05, .9)
 cue(A('vil_plaza') + .4, A('vil_parol'), lambda a, b: bed(a, b, 104, SN, 'sneak')); cue(A('vil_parol'), A('vil_clue'), lambda a, b: (bed(a, b, 76, CH, 'warm', .9), theme(a + .4, 76, lambda m, d: piano(nf(m + 12), 2.4), .2)))

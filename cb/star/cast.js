@@ -49,7 +49,7 @@ export function pose(g, t, o) { // o:{mood,talk,yaw,look,hop,roll,sleep}
   const m = o.mood || 'normal', tk = o.talk || 0, id = g.code.charCodeAt(0) + g.code.charCodeAt(1), b = g.b, R = g.R;
   const br = Math.sin(t * 2 + id) * .012, sq = tk * .055 + br; b.scale.set(R * (1 + sq * .5), R * (1 - sq), R * (1 + sq * .5)); b.position.y = R * (1 - sq) + (o.hop || 0);
   b.rotation.set((o.pitch || 0) - tk * .04, o.yaw || 0, (o.roll || 0) + Math.sin(t * 1.3 + id) * .018);
-  const bl = ((t * .31 + rnd(id)) % 1) < .035 ? .08 : 1, L = { angry: .8, smug: .62, sad: .86, cry: .8, shock: 1.16, happy: .98, normal: .95 }[m] ?? 1;
+  const bl = ((t * .31 + rnd(id)) % 1) < .035 ? .13 : 1, L = { angry: .8, smug: .62, sad: .86, cry: .8, shock: 1.16, happy: .98, normal: .95 }[m] ?? 1;
   g.eyes.forEach((e, i) => {
     const d = i ? 1 : -1, k = e.userData.k; e.scale.set(k * (m === 'shock' ? 1.1 : 1), k * L * bl, k); e.q.position.x = cl(o.lx || 0, -1, 1) * .055; e.q.position.y = (o.ly || 0) * .06; e.q.scale.setScalar(m === 'shock' ? .74 : m === 'cry' || m === 'sad' ? 1.08 : 1);
     const bz = { angry: d * .42, sad: d * -.36, cry: d * -.42, smug: i ? .28 : -.05, shock: d * -.12 }[m] ?? d * -.06; e.br.rotation.z = bz; e.br.position.y = ({ angry: -.1, shock: .13, happy: .05, smug: i ? .08 : -.08, cry: .02 }[m] ?? 0) / Math.max(.3, L * bl); e.br.scale.y = 1 / Math.max(.3, L * bl);
