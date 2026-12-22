@@ -152,7 +152,7 @@ def master():
     inp = ['-i', 'star_voice.wav', '-i', 'star_music.wav', '-i', 'star_sfx.wav']
     e = subprocess.run(['ffmpeg', '-y', '-hide_banner', *inp, '-filter_complex', fc + ',ebur128[o]', '-map', '[o]', '-ar', '48000', '-c:a', 'pcm_f32le', 'star_pre.wav'], capture_output=True, text=True).stderr
     g = -14.5 - float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1])
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'star_pre.wav', '-af', f'volume={g:.2f}dB,alimiter=limit=0.84:attack=4:release=60:level=false', '-t', str(END), 'star_mix_new.wav'], check=True); os.replace('star_mix_new.wav', 'star_mix.wav'); os.remove('star_pre.wav'); print('gain', round(g, 2))
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'star_pre.wav', '-af', f'volume={g:.2f}dB,alimiter=limit=0.74:attack=4:release=60:level=false', '-t', str(END), 'star_mix_new.wav'], check=True); os.replace('star_mix_new.wav', 'star_mix.wav'); os.remove('star_pre.wav'); print('gain', round(g, 2))
 
 
 master()
