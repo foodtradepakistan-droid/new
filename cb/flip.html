@@ -47,11 +47,12 @@ function us(g,w,h){for(let i=0;i<13;i++){g.fillStyle=i%2?'#fff':'#B22234';g.fill
 function bands(...b){return(g,w,h)=>{const n=b.reduce((a,x)=>a+x[1],0);let y=0;for(const[c,k]of b){g.fillStyle=c;g.fillRect(0,y,w,h*k/n+1);y+=h*k/n}}}
 const F={phl:mk(1200,600,phl(519)),phlB:mk(600,600,phl(330)),usa:mk(1140,600,us),usaB:mk(600,600,us),idnB:mk(600,600,bands(['#CE1126',1],['#fff',1])),thaB:mk(600,600,bands(['#A51931',1],['#F4F5F8',1],['#2D2A4A',2],['#F4F5F8',1],['#A51931',1])),vnmB:mk(600,600,(g,w,h)=>{g.fillStyle='#DA251D';g.fillRect(0,0,w,h);g.fillStyle='#FFCD00';star(g,w/2,h*.55,h*.3,-Math.PI/2)})};
 function wave(img,x,y,w,h,t,flip=1,o={}){ // x,y = hoist-top; flip 1 (blue up) .. -1 (red up)
- const n=60,amp=(o.amp??.045)*h,s=Math.abs(flip)<.02?.02:flip,ch=h*Math.abs(s),cy=y+h/2;ctx.save();
- for(let i=0;i<n;i++){const u=i/n,dy=Math.sin(u*7-t*6)*amp*Math.min(1,u*3),sh=Math.cos(u*7-t*6)*Math.min(1,u*3);
-  ctx.save();ctx.translate(x+u*w,cy+dy);ctx.scale(1,Math.sign(s));ctx.drawImage(img,u*img.width,0,img.width/n,img.height,0,-ch/2,w/n+1.2,ch);ctx.restore();
-  ctx.fillStyle=sh>0?`rgba(255,255,255,${sh*.14})`:`rgba(0,0,0,${-sh*.26})`;ctx.fillRect(x+u*w,cy+dy-ch/2,w/n+1.2,ch)}
- ctx.strokeStyle=INK;ctx.lineWidth=o.lw??9;ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<=n;i++){const u=i/n;ctx.lineTo(x+u*w,cy-ch/2+Math.sin(u*7-t*6)*amp*Math.min(1,u*3))}for(let i=n;i>=0;i--){const u=i/n;ctx.lineTo(x+u*w,cy+ch/2+Math.sin(u*7-t*6)*amp*Math.min(1,u*3))}ctx.closePath();ctx.stroke();ctx.restore()}
+ const n=300,amp=(o.amp??.045)*h,s=Math.abs(flip)<.02?.02:flip,ch=h*Math.abs(s),cy=y+h/2;ctx.save();
+ for(let i=0;i<n;i++){const u=i/n,dy=Math.sin(u*7-t*6)*amp*Math.min(1,u*3),sl=(Math.sin((u+1/n)*7-t*6)*Math.min(1,(u+1/n)*3)*amp-dy)/(w/n);
+  ctx.save();ctx.transform(1,sl,0,1,x+u*w,cy+dy);ctx.scale(1,Math.sign(s));ctx.drawImage(img,u*img.width,0,img.width/n,img.height,0,-ch/2,w/n+1.2,ch);ctx.restore();
+}
+ const gr=ctx.createLinearGradient(x,0,x+w,0);for(let i=0;i<=40;i++){const u=i/40,sh=Math.cos(u*7-t*6)*Math.min(1,u*3);gr.addColorStop(u,sh>0?`rgba(255,255,255,${(sh*.14).toFixed(3)})`:`rgba(0,0,0,${(-sh*.26).toFixed(3)})`)}
+ ctx.strokeStyle=INK;ctx.lineWidth=o.lw??9;ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<=n;i++){const u=i/n;ctx.lineTo(x+u*w,cy-ch/2+Math.sin(u*7-t*6)*amp*Math.min(1,u*3))}for(let i=n;i>=0;i--){const u=i/n;ctx.lineTo(x+u*w,cy+ch/2+Math.sin(u*7-t*6)*amp*Math.min(1,u*3))}ctx.closePath();ctx.fillStyle=gr;ctx.fill();ctx.stroke();ctx.restore()}
 function pole(x,y0,y1,w=20){rr(x-w/2,y0,w,y1-y0,w/2,'#c9ced6',INK,6);circ(x,y0,w*1.05,INK);circ(x,y0,w*.75,GOLD)}
 const flipAt=(t,t0,d=.34)=>Math.cos(Math.PI*eIO(P(t,t0,d)));
 // ---- countryball: mood normal|angry|happy|smug|shock|sad ; flip as above; o: look[x,y], squash, rot, hat, shades(0..1 drop)
