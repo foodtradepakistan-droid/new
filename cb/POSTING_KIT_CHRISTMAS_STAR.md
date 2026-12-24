@@ -1,23 +1,38 @@
-# 🌟 The Christmas Star That Vanished (3D film): Posting Kit
+# 🌟 The Christmas Star That Vanished: Full SEO Posting Kit
 
-**File:** `The_Christmas_Star_That_Vanished_16x9.mp4` · 1920×1080 · 10:02 · 24 fps
+| File | Use for |
+|---|---|
+| `The_Christmas_Star_That_Vanished_16x9.mp4` (10:02) | YouTube |
+| `The_Christmas_Star_That_Vanished_9x16.mp4` (10:02) | Facebook, TikTok |
 
-**Story:** On Christmas Eve, the village's giant star disappears six hours before Noche Buena. Philippines and USA chase the thief across the islands in Lola's flying jeepney, collecting three clues. *(Don't reveal the ending in the title, description or comments.)*
+Never reveal who took the star in a title, description, cover or reply.
 
-## 🧪 Title + thumbnail test
-| | Title | Thumbnail |
+---
+## ⏰ WHEN TO POST (Christmas Eve plan, Philippine time)
+| Time (Dec 24) | US Eastern | Post |
 |---|---|---|
-| **A** ← default | **Who Stole Christmas in the Philippines? 🌟 (3D Countryballs Film)** | `Thumb_STAR_A_WhoTookTheStar.jpg` |
-| **B** | **"Mama, Follow the Star" 🥹 A Filipino Christmas Story** | `Thumb_STAR_B_MamaFollowTheStar.jpg` |
-| **C** | **USA Didn't Know Filipino Santa Uses CARABAOS 😂🎄** | `Thumb_STAR_C_TheyCanFly.jpg` |
+| **As soon as you can, by 6 PM** | by 5 AM Dec 24 | 16:9 on YouTube |
+| **8 PM** | 7 AM Dec 24 | 9:16 on Facebook |
+| **9 PM** | 8 AM Dec 24 | 9:16 on TikTok |
+| **Dec 25, 9 AM** | 8 PM Dec 24 | Share the YouTube link again (US evening) + one Short |
 
-B should do best with OFW families and on Facebook. A is the safest for YouTube.
+The story happens on Christmas Eve, so today matters more than the perfect hour.
 
-## 📝 Description
+---
+## ▶️ YOUTUBE (16:9)
+
+### Titles (A/B/C test)
+- **A (start with this):** `Who Stole Christmas in the Philippines? 🌟 Countryballs 3D`
+- **B:** `Mama, Follow the Star 🥹 A Filipino Christmas Story (OFW)`
+- **C:** `USA's First Filipino Christmas Eve Goes VERY Wrong 😂🇵🇭`
+
+### Description
 ```
-It's Christmas Eve in the Philippines, and the biggest star in the village has VANISHED. 🌟 No star, no Noche Buena. Philippines and USA have six hours, three clues and one flying jeepney to find out who took it...
+Who stole Christmas in the Philippines? 🌟 In this 3D countryballs Christmas film, the biggest parol in the village vanishes six hours before Noche Buena. Philippines and USA chase the thief in Lola's flying jeepney.
 
-Watch until the end. ❤️ For every OFW, and every family waiting for someone to come home.
+From the giant lanterns of Pampanga, to lechon in Cebu, to durian in Davao: a Filipino Christmas story for every OFW, and every family waiting for someone to come home. Watch until the end. ❤️
+
+💬 Who are you missing this Christmas? Write their name in the comments.
 
 ⏱️ CHAPTERS
 0:00 The star goes dark
@@ -25,7 +40,7 @@ Watch until the end. ❤️ For every OFW, and every family waiting for someone 
 0:56 The first clue
 1:23 Never argue with carolers
 2:10 The flying jeepney
-2:37 San Fernando, Pampanga: the giant lantern
+2:37 Pampanga: the giant lantern
 3:46 Cebu: questioning the lechon
 4:48 Storm!
 5:03 Davao: durian and a good neighbor
@@ -36,54 +51,112 @@ Watch until the end. ❤️ For every OFW, and every family waiting for someone 
 8:40 Noche Buena
 9:45 Maligayang Pasko!
 
-💬 Who are you missing this Christmas? Write their name below. ❤️
+🇵🇭 FILIPINO CHRISTMAS FACTS IN THIS FILM
+• What is a parol? A star lantern that stands for the Star of Bethlehem.
+• Why is San Fernando, Pampanga famous? It is called the Christmas Capital of the Philippines, home of the Giant Lantern Festival.
+• What is Noche Buena? The family feast at midnight on Christmas Eve.
+• How many islands are in the Philippines? 7,641.
 
-🇵🇭 REAL THINGS IN THIS FILM
-• The parol (star lantern) stands for the Star of Bethlehem.
-• San Fernando, Pampanga is known as the Christmas Capital of the Philippines, home of the Giant Lantern Festival.
-• The Philippines has 7,641 islands.
-• More than two million Filipinos work overseas.
-• Mount Apo in Mindanao is the country's highest mountain.
+🔔 Subscribe for more countryballs stories about the Philippines, the USA and the world.
 
-Original 3D animation, story and music.
+Original story, 3D animation and music. Character voices made with AI.
 
-#Philippines #OFW #PaskongPinoy #Countryballs #NocheBuena #Parol #ChristmasFilm #3DAnimation
+#Philippines #Countryballs #PaskongPinoy
 ```
 
-## 🏷️ Tags
+### Tags (paste as one line)
 ```
-countryballs, countryballs 3d, philippines christmas, filipino christmas, paskong pinoy, ofw, ofw christmas, ofw story, noche buena, parol, giant lantern festival, san fernando pampanga, christmas film, christmas animation, 3d animation, countryballs philippines, countryballs usa, filipino short film, lechon cebu, davao durian, jeepney, carabao, christmas story, sad christmas story, maligayang pasko
+countryballs, countryballs 3d, countryballs philippines, countryballs usa, philippines christmas, filipino christmas, paskong pinoy, ofw christmas, ofw story, noche buena, parol, giant lantern festival, pampanga, christmas film, christmas animation, 3d animation, christmas story, maligayang pasko, pasko 2026, philippines vs usa, filipino animation, jeepney
 ```
 
-## ⚙️ Settings
-- Category: **Film & Animation**. Made for kids: **No**. Altered or synthetic content: **Yes** (AI voices).
-- **Mid-roll ads:** **2:36** (before Pampanga) and **5:02** (before Davao). **Don't put any after 5:59**: an ad there would break the emotional part.
-- **End screen:** last 10 seconds (from 9:52), with The Longest Christmas + Subscribe.
+### Settings
+- **Category:** Film & Animation · **Language:** English · **Audience:** Not made for kids
+- **Altered content:** Yes (the voices are AI)
+- **Playlist:** `Filipino Christmas Countryballs` (add The Longest Christmas)
+- **Mid-roll ads:** 2:36 and 5:02 only
+- **End screen:** from 9:52, The Longest Christmas + Subscribe
+- **Card:** at 5:39, link the Birthday Party video
 
-**📌 Pinned comment**
+### Pinned comment
 ```
 Who are you missing this Christmas? Write their name here. ❤️🌟
-(And did you guess who took the star? No spoilers! 🤫)
+And did you guess who took the star? No spoilers! 🤫
 ```
 
-## 📘 Facebook caption (OFW)
+---
+## 📘 FACEBOOK (9:16)
+**Caption A (OFW, use first)**
 ```
 Para sa lahat ng OFW, at sa bawat pamilyang naghihintay. 🌟
-"We're not waiting for presents. We're waiting for people."
-Panoorin hanggang dulo. 🥹 I-tag ang taong gusto mong makasama ngayong Noche Buena. ❤️🇵🇭
-#OFW #PaskongPinoy #NocheBuena
+May kumuha ng pinakamalaking parol sa baryo, anim na oras bago mag-Noche Buena...
+Panoorin hanggang dulo. 🥹 I-tag ang taong gusto mong makasama ngayong Pasko. ❤️🇵🇭
+#PaskongPinoy #OFW #NocheBuena
+```
+**Caption B (funny)**
+```
+USA: "Carabaos can't FLY!" 😂
+Philippines: "It's Christmas."
+Who took the star? Type your guess, no spoilers! 🌟🇵🇭🇺🇸
+#Countryballs #PaskongPinoy #Philippines
+```
+**First comment:** `Sino ang nami-miss mo ngayong Pasko? Isulat ang pangalan nila dito. ❤️`
+
+If you schedule it through a tool instead of posting it in the app or on the website, check the length limit first.
+
+## 🎵 TIKTOK (9:16)
+```
+Someone stole Christmas in the Philippines 😱🌟 Wait for the ending 🥹 #countryballs #paskongpinoy #ofw #philippines #nochebuena
+```
+**Text on the cover:** `WHO TOOK THE STAR?`
+If the app won't take 10 minutes, upload from tiktok.com on a computer.
+
+## 📱 YOUTUBE SHORTS
+Shorts can be 3 minutes at most, so don't upload the full 9:16 film there. Cut these from the 9:16 file, and set the full film as the related video:
+
+| Clip | Time | Title |
+|---|---|---|
+| Flying jeepney | 1:50–2:21 | `Filipino Santa Uses CARABAOS 😂 #shorts` |
+| Questioning the lechon | 3:46–4:08 | `USA Investigates the LECHON 🐷😂 #shorts` |
+| A good neighbor | 5:25–5:39 | `"A neighbor is a neighbor" ❤️🇵🇭 #shorts` |
+
+---
+## 🎨 3 COVER PROMPTS FOR NANO BANANA
+Attach the matching `Thumb_STAR` image as the reference. For a vertical cover, change `16:9` to `9:16` and `on the left` to `at the top`.
+
+### A: WHO TOOK THE STAR? (attach Thumb_STAR_A)
+```
+Create a 16:9 YouTube thumbnail, premium 3D animated movie poster quality, using the attached image as the reference for the characters. Characters are round glossy 3D countryballs with no arms and no legs, huge shiny expressive eyes with bright reflections.
+
+Center right, very large: the Philippines ball in a fluffy red Santa hat, mouth wide open in shock, looking up at an EMPTY glowing metal ring on top of a village church where a giant star should be. Its flag: white triangle on the left with a yellow sun, blue on top, red on the bottom. Behind it: the USA ball in a blue cap with sunglasses on top, equally shocked, and an angry grandmother Philippines ball with round gold glasses and a white hair bun.
+
+Background: a Filipino village at night on Christmas Eve, bamboo houses, coconut palms, small colorful star lanterns, big moon, a few sparks falling from the empty ring. Warm golden light from the houses, cool blue moonlight on the edges, strong rim light, glossy reflections, shallow depth of field, very saturated colors.
+
+Huge bold 3D text on the left, exactly: "WHO TOOK THE STAR?" White and golden yellow letters, thick dark red outline, slight shadow. Text must not cover any face. Keep the bottom right corner empty. No other text, no logos, no watermark.
 ```
 
-## ✂️ Shorts clips
-| Clip | Time | Caption |
-|---|---|---|
-| Flying jeepney | 1:50–2:20 | `Santa has reindeer. Filipinos have THIS 😂🎄` |
-| Questioning the lechon | 3:46–4:08 | `The most serious investigation of all time 🐷` |
-| Durian + a good neighbor | 5:03–5:39 | `"A neighbor is a neighbor." ❤️` |
-| Every light in the country | 7:16–8:08 | `They lit up the whole country for one boy 🥹🌟` |
+### B: MAMA, FOLLOW THE STAR (attach Thumb_STAR_B)
+```
+Create a 16:9 YouTube thumbnail, emotional 3D animated movie poster, using the attached image as the reference for the character. One small round glossy 3D countryball with no arms and no legs, a child with spiky black hair, a red scarf and huge wet shiny eyes, one tear on the cheek, hopeful small smile.
 
-## ⏰ When to post
-- **Best: Thu Dec 24, 9 AM Philippine time** (Wed Dec 23, 8 PM Eastern). The film takes place on Christmas Eve.
-- If you're ready sooner: **Wed Dec 23, 6 PM Philippine time.**
-- Then post the "every light" Short on **Dec 24, 8 PM Philippine time**, just before Noche Buena.
-- Your France video can stay on **Dec 26**.
+It is the Philippines flag: white triangle on the left with a yellow sun, blue on top, red on the bottom. The child is very large on the right, on a grassy hill at night. Right behind it, a giant glowing golden Filipino star lantern in a white ring, light rays spilling over the grass and lighting the edge of its face. The child looks up at a passenger airplane with lit windows flying low across the dark blue sky. Far below, a tiny island coast with thousands of warm lights.
+
+Mood: hopeful, tender, cinematic. Golden light against deep blue night, soft glow, floating light particles, glossy reflections, shallow depth of field.
+
+Bold 3D text on the left in three lines, exactly: "MAMA, FOLLOW THE STAR". White and warm gold letters, thick navy outline. Text must not cover the face or the airplane. Keep the bottom right corner empty. No other text, no logos, no watermark.
+```
+
+### C: THEY CAN FLY?! (attach Thumb_STAR_C)
+```
+Create a 16:9 YouTube thumbnail, funny high-energy 3D animated movie poster, using the attached image as the reference for the characters and the vehicle. Characters are round glossy 3D countryballs with no arms and no legs and huge shiny eyes.
+
+A colorful Filipino jeepney covered in Christmas lights flies across a starry night sky, pulled by two chubby water buffaloes with glowing red noses, red harnesses and golden bells, running on the clouds toward the camera. On the jeepney roof: the Philippines ball in a red Santa hat laughing with joy (flag: white triangle on the left with a yellow sun, blue on top, red on the bottom), and next to it the USA ball in a blue cap, screaming in terror with giant eyes.
+
+Dynamic low angle, one buffalo very close to the camera, motion blur on the clouds, trail of golden sparkles behind the jeepney, huge full moon, tiny glowing Philippine islands far below. Vivid saturated colors, strong rim light, glossy reflections.
+
+Huge bold 3D text at the top left, exactly: "THEY CAN FLY?!" White and golden yellow letters, thick dark red outline, slightly tilted. Text must not cover any face. Keep the bottom right corner empty. No other text, no logos, no watermark.
+```
+
+**If it isn't right, reply with one of these:**
+- `Keep everything the same, but make the eyes bigger and glossier.`
+- `Keep everything the same, but fix the Philippines flag: white triangle on the left, blue on top, red on the bottom.`
+- `Keep everything the same, but spell the text exactly: "..."`
